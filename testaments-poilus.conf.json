@@ -63,7 +63,7 @@
   ],
   "collectionCustomCss": "testaments-poilus",
   "collectionCustomFonts": "testaments-poilus",
-  "collectionCustomJs": "elec",
+  "collectionCustomJs": "testaments-poilus",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",

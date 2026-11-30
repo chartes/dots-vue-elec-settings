@@ -652,8 +652,8 @@ if (!document.getElementById('elec-bande-style')) {
     'figure.elec-bande .elec-bande-vues{flex:1;overflow-y:auto;padding:.4rem;display:flex;flex-direction:column;gap:.5rem}',
     '.document-views figure.elec-bande img{width:100%;max-width:100%;max-height:none;height:auto;border:2px solid transparent;border-radius:2px;opacity:.75;cursor:zoom-in}',
     '.document-views figure.elec-bande img.elec-bande-courante{border-color:#5f004d;opacity:1}',
-    'figure.elec-bande figcaption.elec-bande-libelle{padding:.3rem .4rem;font:12px/1.3 var(--font-primary,Roboto),Arial,sans-serif;color:#555;border-top:1px solid #eee}',
-    'figure.elec-bande.elec-bande-repliee{width:auto;bottom:auto} figure.elec-bande.elec-bande-repliee .elec-bande-vues,figure.elec-bande.elec-bande-repliee figcaption{display:none}',
+    'figure.elec-bande .elec-bande-libelle{padding:.3rem .4rem;font:12px/1.3 var(--font-primary,Roboto),Arial,sans-serif;color:#555;border-top:1px solid #eee}',
+    'figure.elec-bande.elec-bande-repliee{width:auto;bottom:auto} figure.elec-bande.elec-bande-repliee .elec-bande-vues,figure.elec-bande.elec-bande-repliee .elec-bande-libelle{display:none}',
     'body.elec-bande-droite .document-views #article{margin-right:calc(var(--elec-bande-l,260px) + 1.5rem)}',
     'body.elec-bande-gauche .document-views #article{margin-left:calc(var(--elec-bande-l,260px) + 1.5rem)}',
     '@media (max-width:760px){figure.elec-bande{position:static;width:auto;max-height:60vh;margin:0 0 1rem}',
@@ -695,7 +695,7 @@ function monterBande (fig) {
     b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); fn() })
     barre.append(b); return b
   }
-  const libelle = document.createElement('figcaption')
+  const libelle = document.createElement('div')   // pas une figcaption : la visionneuse de dots-vue en ferait la légende figée de toutes les images
   libelle.className = 'elec-bande-libelle'
   fig.textContent = ''
   fig.append(barre, vues, libelle)

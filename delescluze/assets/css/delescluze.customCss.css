@@ -100,7 +100,7 @@
 /* Titres soulignés (span.title_underline, <title rend="underline">) : italique dans l'édition,
    soulignés et droits dans la transcription, comme theme/delescluze.css (2026-09-29). */
 #main #article .title_underline { font-style: italic; text-decoration: none; }
-#main #article .dl-mode-tr:checked ~ * .title_underline { font-style: normal; text-decoration: underline; }
+#main #article:has(.dl-mode-tr:checked) .title_underline { font-style: normal; text-decoration: underline; }
 
 /* Références bibliographiques : appel en ligne <a class="bibl"> dans les notes
    (template tei:ref[@type='bibl'] de delescluze-edition.xsl). Les entrées de
@@ -135,7 +135,7 @@
 /* --------------------------------------------------------------------------
    8. États « Édition » / « Transcription » (autopilote 2026-09-11, B6)
    Remplace la bascule JavaScript de l'ancien site (displaySection) :
-   deux boutons radio émis par la XSL en tête du contenu de chaque page.
+   deux boutons radio émis par la XSL en tête du document logique.
    Édition : formes régularisées, suppressions masquées.
    Transcription : formes originales, suppressions barrées.
    -------------------------------------------------------------------------- */
@@ -149,16 +149,11 @@
 #main #article .dl-mode:checked + label { background: #5f004d; color: #fff; }
 #main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
 
-#main #article .dl-mode-ed:checked ~ .orig,
-#main #article .dl-mode-ed:checked ~ * .orig,
-#main #article .dl-mode-ed:checked ~ del,
-#main #article .dl-mode-ed:checked ~ * del { display: none; }
-#main #article .dl-mode-tr:checked ~ .reg,
-#main #article .dl-mode-tr:checked ~ * .reg { display: none; }
-#main #article .dl-mode-tr:checked ~ * del { text-decoration: line-through; }
-/* 2026-11-02 : les notes sont après les pages, hors de la portée des boutons (frères de .dl-mode) :
-   une date de note s'affichait en régularisée ET en forme originale (« Écrit le 30 décembre 1851 »
-   puis « Écrit le 30 X.bre 1851 »). Une seule forme, selon le mode de la lettre. */
+#main #article:not(:has(.dl-mode-tr:checked)) .orig,
+#main #article:not(:has(.dl-mode-tr:checked)) del { display: none; }
+#main #article:has(.dl-mode-tr:checked) .reg { display: none; }
+#main #article:has(.dl-mode-tr:checked) del { text-decoration: line-through; }
+/* Notes et apparat suivent le texte : leur forme suit également le sélecteur du document. */
 #main #article:has(.dl-mode-tr:checked) .footnotes .reg { display: none; }
 #main #article:not(:has(.dl-mode-tr:checked)) .footnotes .orig { display: none; }
 /* 2026-11-02 : le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes, comme dans les autres corpus. */
@@ -268,7 +263,7 @@
 
 /* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
 #main #article .add { text-decoration: none; }
-#main #article .dl-mode-tr:checked ~ * .add { display: none; }
+#main #article:has(.dl-mode-tr:checked) .add { display: none; }
 
 /* Tableaux de comptes (.account) */
 #main #article section.page table { border-collapse: separate; border: 1px solid black; margin: 8px 0; width: 50%; font-size: inherit; }

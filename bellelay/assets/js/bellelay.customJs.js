@@ -137,6 +137,22 @@ if (!window.bellelayAnnotations) {
     }
     return chercher(app._instance)
   }
+  // store Redux de Mirador. app._instance n'existe qu'avec le serveur de développement de Vue : dans l'application
+  // construite (dev.chartes, prod), il est vide et l'arbre des composants Vue est inaccessible. On remonte alors
+  // l'arbre React de Mirador depuis son DOM jusqu'au fournisseur Redux (props.store), présent dans les deux cas.
+  const storeDeLaPage = () => {
+    const parVue = miradorDeLaPage()?.miradorStore
+    if (parVue) return parVue
+    for (const el of document.querySelectorAll('.mirador-viewer, .mirador-viewer *')) {
+      const cle = Object.keys(el).find(k => k.startsWith('__reactFiber$'))
+      if (!cle) continue
+      for (let f = el[cle]; f; f = f.return) {
+        const s = f.memoizedProps?.store
+        if (s && typeof s.getState === 'function' && typeof s.dispatch === 'function' && s.getState().windows) return s
+      }
+    }
+    return null
+  }
   const bouton = () => document.querySelector('#article details.bl-annotations-feuillet')
   const stores = new WeakSet()
   let bulle = null
@@ -188,7 +204,7 @@ if (!window.bellelayAnnotations) {
   }
   // met la visionneuse dans l'état du bouton (ouvert = zones affichées) ; rien tant que la fenêtre n'est pas prête
   const accorder = () => {
-    const store = miradorDeLaPage()?.miradorStore
+    const store = storeDeLaPage()
     if (store) accorderStore(store)
   }
   const accorderStore = store => {

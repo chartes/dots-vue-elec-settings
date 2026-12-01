@@ -1,6 +1,7 @@
 {
   "collectionId": "ducange",
   "mediaTypeEndpoint": "html",
+  "facsimileViewer": "image",
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Du Cange"

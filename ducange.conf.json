@@ -118,7 +118,7 @@
     "searchType": {
       "default": "notice",
       "options": {
-        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1 },
+        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1, "autocomplete": { "minTermLength": 3, "size": 10, "children": true } },
         "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
       }
     }

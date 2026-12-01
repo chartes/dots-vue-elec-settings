@@ -1,8 +1,8 @@
 // Cartulaires : comportements des pages. Chargé par dots-vue via "collectionCustomJs": "cartulaires". Les comportements
 // communs (tableaux triables et filtrables, arrivée sur une ancre, bibliographie…) sont ceux du JS générique de l'ÉLEC,
 // importé ci-dessous ; ce fichier n'ajoute que ce qui est propre à l'Inventaire général des chartes de Saint-Denis :
-// l'export PDF d'une notice ou d'une période et l'export EAD d'une notice (boutons posés par cartulaires-inventaire.xsl
-// dans les métadonnées de la notice ; porte-documents retiré le 2026-11-26). Repris le 2026-11-24 du JS du projet saint-denis, supprimé quand l'Inventaire et les pages du site
+// l'export PDF et l'export EAD d'une notice (boutons posés dans le panneau « Notice » de dots-vue, bloc 4, depuis le
+// 2026-12-01 ; porte-documents retiré le 2026-11-26) et la liste des notices d'un terme (bloc 3). Repris le 2026-11-24 du JS du projet saint-denis, supprimé quand l'Inventaire et les pages du site
 // sont passés dans la collection « Chartes médiévales de l'abbaye de Saint-Denis » des cartulaires. Sans bouton
 // .elec-pdf dans la page, ces blocs ne font rien : les autres cartulaires gardent le seul comportement commun.
 
@@ -222,4 +222,229 @@ if (!window.elecEad) {
     const b = event.target.closest('button.elec-ead')
     if (b) { event.preventDefault(); exporterEad(b) }
   })
+}
+
+// Styles des blocs 3 et 4 : la liste des notices est posée dans <body> et les exports dans le panneau « Notice » de
+// dots-vue, deux endroits que la CSS de corpus n'atteint pas (enveloppée dans @scope … to (.dots-ui)) ; style non
+// confiné, injecté une fois.
+function stylesInventaire () {
+  if (document.getElementById('isd-hors-scope')) return
+  const s = document.createElement('style')
+  s.id = 'isd-hors-scope'
+  s.textContent = [
+    '#isd-resultats{position:fixed;z-index:1000;top:9rem;right:1rem;width:min(28rem,calc(100vw - 2rem));max-height:calc(100vh - 11rem);',
+    'display:flex;flex-direction:column;background:#fff;border:1px solid #c9bfc6;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);',
+    'font:14px/1.45 Roboto,Arial,sans-serif;color:#222}',
+    '#isd-resultats header{display:flex;align-items:flex-start;gap:.5rem;padding:.6rem .8rem;border-bottom:1px solid #e4dde2;background:#f8f4f7}',
+    '#isd-resultats header p{margin:0;flex:1} #isd-resultats header b{color:#5f004d}',
+    '#isd-resultats header small{display:block;color:#555}',
+    '#isd-resultats header button{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:#5f004d}',
+    '#isd-resultats .isd-res-corps{overflow:auto;padding:.3rem .8rem .8rem}',
+    '#isd-resultats h4{margin:.7rem 0 .2rem;font-size:.82rem;font-weight:700;color:#555}',
+    '#isd-resultats ol{list-style:none;margin:0;padding:0}',
+    '#isd-resultats li a{display:block;padding:.25rem .3rem;border-radius:3px;color:#222;text-decoration:none}',
+    '#isd-resultats li a:hover{background:#f3edf2} #isd-resultats li a.courante{background:#5f004d;color:#fff}',
+    '#isd-resultats li a .isd-res-n{font-weight:700} #isd-resultats li a .isd-res-date{color:#777}',
+    '#isd-resultats li a.courante .isd-res-date{color:#eee}',
+    '.isd-exports-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}',
+    '.isd-exports-notice[hidden]{display:none}',
+    '.isd-exports-notice span{margin-right:.2rem}',
+    '.isd-exports-notice :is(button,a){padding:.1rem .5rem;font-size:.8rem;line-height:1.4;color:#5f004d;background:#fff;',
+    'border:1px solid #c9bfc6;border-radius:3px;cursor:pointer;text-decoration:none}',
+    '.isd-exports-notice :is(button,a):hover{background:#f3edf2;border-color:#5f004d}'
+  ].join('')
+  document.head.append(s)
+}
+
+// Aller à une notice sans recharger l'application (routeur de dots-vue, présent aussi dans un build de production).
+function allerA (refId) {
+  const routeur = document.querySelector('#app')?.__vue_app__?.config?.globalProperties?.$router
+  if (routeur) routeur.push({ path: location.pathname, query: { refId } })
+  else location.search = '?refId=' + encodeURIComponent(refId)
+}
+const refIdCourant = () => new URLSearchParams(location.search).get('refId')
+
+// 3. Liste des notices d'un terme (2026-12-01, Maxime : « les search c'est pas des search, regarde l'application de
+//    base »). Sur l'ancien site, cliquer un type d'auteur d'acte ou un type de document d'une notice affichait la liste
+//    des notices DU TOME portant ce terme dans ce champ (docsearch-term.xsp?r=ISD-vol1&f=lfauteursactes ; « roi de
+//    France » : 205 notices au t. I), rangées par période, chacune ouvrant sa notice. La XSL pose
+//    <button class="isd-terme" data-champ="auteur-acte|genreform" data-terme="…" data-champ-libelle="…"> ; la liste est
+//    tirée du TEI du tome (API DoTS, lu une fois par page), comparaison exacte du terme comme les champs de Pleade.
+const teiCache = new Map()
+function lireTei (api, ressource) {
+  if (!teiCache.has(ressource)) {
+    const p = fetch(api + '/document?resource=' + encodeURIComponent(ressource)).then(r => {
+      if (!r.ok) throw new Error('API DoTS : ' + r.status)
+      return r.text()
+    }).then(t => new DOMParser().parseFromString(t, 'application/xml'))
+    p.catch(() => teiCache.delete(ressource))
+    teiCache.set(ressource, p)
+  }
+  return teiCache.get(ressource)
+}
+const espaces = s => (s || '').replace(/\s+/g, ' ').trim()
+function champDeNotice (notice, libelle) { // <label>libellé</label><item>…</item> de la liste gloss de la notice
+  const l = Array.from(notice.getElementsByTagName('label')).find(x => espaces(x.textContent) === libelle)
+  const i = l && l.nextElementSibling
+  return i && i.localName === 'item' ? espaces(i.textContent) : ''
+}
+function noticesDuTerme (tei, champ, terme) {
+  const groupes = []
+  Array.from(tei.getElementsByTagName('div')).filter(d => d.getAttribute('type') === 'notice').forEach(n => {
+    const porte = Array.from(n.getElementsByTagName('term')).some(t => t.getAttribute('type') === champ && espaces(t.textContent) === terme)
+    if (!porte) return
+    let p = n.parentElement
+    while (p && !(p.localName === 'div' && p.getAttribute('type') !== 'notice' && Array.from(p.children).some(c => c.localName === 'head'))) p = p.parentElement
+    const periode = p ? espaces(Array.from(p.children).find(c => c.localName === 'head').textContent) : ''
+    if (!groupes.length || groupes[groupes.length - 1].periode !== periode) groupes.push({ periode, notices: [] })
+    groupes[groupes.length - 1].notices.push({
+      id: n.getAttribute('xml:id'),
+      // « n° 3 bis », « notice non numérotée » : la valeur du champ, telle que la donne la notice (et l'ancien site)
+      n: champDeNotice(n, 'Notice numéro') || ('n° ' + (n.getAttribute('n') || '')),
+      regeste: champDeNotice(n, 'Regeste bref') || espaces((n.getElementsByTagName('head')[0] || {}).textContent),
+      date: champDeNotice(n, 'Date revue par l’éditeur')
+    })
+  })
+  return groupes
+}
+function marquerCourante () {
+  const id = refIdCourant()
+  document.querySelectorAll('#isd-resultats li a').forEach(a => a.classList.toggle('courante', a.dataset.ref === id))
+  const c = document.querySelector('#isd-resultats li a.courante')
+  const corps = c && c.closest('.isd-res-corps')
+  if (corps) { // la notice en cours reste visible dans la liste (seule la liste défile, pas la page)
+    const r = c.getBoundingClientRect()
+    const z = corps.getBoundingClientRect()
+    if (r.top < z.top || r.bottom > z.bottom) corps.scrollTop += r.top - z.top - z.height / 3
+  }
+}
+// Arrivée sur le mot (2026-12-01, Maxime : « ça renvoyait directement au mot ») : sur l'ancien site, une notice ouverte
+// depuis la liste arrivait avec le terme cherché surligné (ead-fragment.xsp?c=…&qid=… → span.pl-hilite ; le défilement
+// jusqu'au mot y était prévu mais ne marchait pas, « FIXME » de module-ead-xslt.js). Ici : tant que la liste est ouverte,
+// chaque notice affichée a ce terme surligné, et la page descend jusqu'à lui (après le placement de dots-vue sur la
+// notice, d'où le délai).
+let termeActif = null
+function surlignerTerme (racine, defiler) {
+  document.querySelectorAll('button.isd-terme.isd-surligne').forEach(b => b.classList.remove('isd-surligne'))
+  if (!termeActif || !document.getElementById('isd-resultats')) return
+  const cible = Array.from((racine || document).querySelectorAll('button.isd-terme'))
+    .find(b => b.dataset.champ === termeActif.champ && b.dataset.terme === termeActif.terme)
+  if (!cible) return
+  cible.classList.add('isd-surligne')
+  if (defiler) setTimeout(() => cible.scrollIntoView({ block: 'center', behavior: 'smooth' }), 700)
+}
+async function listerTerme (b) {
+  stylesInventaire()
+  const ressource = ressourceCourante()
+  const champ = b.dataset.champ
+  const terme = b.dataset.terme
+  const libelle = b.dataset.champLibelle || (champ === 'auteur-acte' ? 'Type(s) d’auteur d’acte' : 'Types de documents')
+  const tome = (ressource || '').replace(/^ISD-vol(\d)$/, (m, v) => 'tome ' + ['', 'I', 'II', 'III'][v])
+  let panneau = document.getElementById('isd-resultats')
+  if (!panneau) {
+    panneau = document.createElement('aside')
+    panneau.id = 'isd-resultats'
+    panneau.setAttribute('aria-label', 'Notices portant ce terme')
+    document.body.append(panneau)
+  }
+  panneau.innerHTML = '<header><p></p><button type="button" title="Fermer la liste" aria-label="Fermer">×</button></header>' +
+    '<div class="isd-res-corps"><p>Recherche dans le ' + echapHtml(tome) + '…</p></div>'
+  panneau.querySelector('header p').innerHTML = echapHtml(libelle) + ' : <b>' + echapHtml(terme) + '</b><small></small>'
+  panneau.querySelector('header button').onclick = () => { panneau.remove(); termeActif = null; surlignerTerme() }
+  termeActif = { champ, terme }
+  surlignerTerme(b.closest('article') || document, false)
+  const corps = panneau.querySelector('.isd-res-corps')
+  try {
+    const api = apiDts()
+    if (!api || !ressource) throw new Error('adresse de l’API DoTS introuvable')
+    const groupes = noticesDuTerme(await lireTei(api, ressource), champ, terme)
+    const total = groupes.reduce((s, g) => s + g.notices.length, 0)
+    panneau.querySelector('header small').textContent = total + (total > 1 ? ' notices' : ' notice') + ' dans le ' + tome
+    corps.innerHTML = groupes.map(g => (g.periode ? '<h4>' + echapHtml(g.periode) + '</h4>' : '') + '<ol>' +
+      g.notices.map(n => '<li><a href="?refId=' + encodeURIComponent(n.id) + '" data-ref="' + echapHtml(n.id) + '">' +
+        '<span class="isd-res-n">' + echapHtml(n.n) + '</span> — ' + echapHtml(n.regeste) +
+        (n.date ? ' <span class="isd-res-date">' + echapHtml(n.date) + '</span>' : '') + '</a></li>').join('') + '</ol>').join('')
+    marquerCourante()
+  } catch (e) {
+    corps.textContent = 'Liste impossible : ' + e.message
+  }
+}
+
+if (!window.isdTermes) {
+  window.isdTermes = true
+  document.addEventListener('click', event => {
+    const b = event.target.closest('button.isd-terme')
+    if (b) { event.preventDefault(); listerTerme(b); return }
+    const a = event.target.closest('#isd-resultats li a[data-ref]')
+    if (a && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault()
+      allerA(a.dataset.ref)
+      setTimeout(marquerCourante, 50)
+    }
+  })
+  window.addEventListener('popstate', () => setTimeout(marquerCourante, 50))
+  // chaque notice qui entre dans la page (ouverte depuis la liste, ou précédente/suivante) : terme surligné, page au mot
+  aLAffichage('article.isd-notice', a => surlignerTerme(a, true))
+}
+
+// 4. Exports EAD et PDF dans le panneau « Notice » de dots-vue (2026-12-01, Maxime : « l'export EAD et PDF dans la
+//    notice, pas ici dans Exports » : ils étaient une ligne « Exports » du texte de la notice). Le panneau décrit le
+//    tome (métadonnées DTS de ISD-volN) ; sa ligne « Exports » (TEI, HTML) reçoit en plus, quand une notice est
+//    affichée (?refId=…), l'EAD et le PDF de cette notice, puis l'EAD du tome entier. Les boutons sont ceux des blocs 1
+//    et 2 ; la notice visée est relue dans l'adresse au moment du clic (le panneau peut rester ouvert d'une notice à
+//    l'autre).
+const RE_ISD = /^ISD-vol\d$/
+function poserExports (tr) {
+  const cle = tr.querySelector('.metadata-key')
+  const ressource = ressourceCourante()
+  if (!cle || espaces(cle.textContent) !== 'Exports' || !RE_ISD.test(ressource || '')) return
+  // la ligne « Exports » de dots-vue : un <td rowspan="N"> pour le libellé, puis une rangée par format (TEI, HTML) ;
+  // les exports de l'Inventaire sont deux rangées de plus après la dernière, le rowspan allongé d'autant
+  const cellule = cle.closest('td')
+  const n = parseInt(cellule.getAttribute('rowspan') || '1', 10)
+  let derniere = tr
+  for (let i = 1; i < n && derniere.nextElementSibling; i++) derniere = derniere.nextElementSibling
+  if (derniere.nextElementSibling?.classList.contains('isd-exports-ligne')) return
+  stylesInventaire()
+  const rangee = contenu => {
+    const r = document.createElement('tr')
+    r.className = tr.className + ' isd-exports-ligne'
+    const v = document.createElement('td')
+    v.append(contenu)
+    r.append(v, document.createElement('td'))
+    return r
+  }
+  const src = 'https://raw.githubusercontent.com/chartes/saint-denis/migration/ead/' + ressource + '.xml'
+  const notice = document.createElement('div')
+  notice.className = 'isd-exports-notice isd-exports-unite'
+  notice.innerHTML = '<span>Notice affichée :</span>' +
+    '<button type="button" class="elec-ead" title="Télécharger cette notice en EAD (reconstitution de l’EAD de l’ancien site)">EAD</button>' +
+    '<button type="button" class="elec-pdf" title="Obtenir cette notice en PDF">PDF</button>'
+  notice.querySelector('.elec-ead').dataset.eadSrc = src
+  notice.hidden = !refIdCourant()
+  const tome = document.createElement('div')
+  tome.className = 'isd-exports-notice isd-exports-tome'
+  tome.innerHTML = '<span>Tome entier :</span><a target="_blank" rel="noopener" title="EAD du tome (reconstitution de l’EAD de l’ancien site)">EAD</a>'
+  tome.querySelector('a').href = src
+  const lignes = [rangee(notice), rangee(tome)]
+  if (notice.hidden) lignes[0].hidden = true
+  derniere.after(...lignes)
+  cellule.setAttribute('rowspan', String(n + lignes.filter(l => !l.hidden).length))
+}
+if (!window.isdExports) {
+  window.isdExports = true
+  aLAffichage('.metadata-area tr', poserExports)
+  // avant les écouteurs des blocs 1 et 2 (phase de capture) : la notice visée est celle de l'adresse au moment du clic
+  document.addEventListener('click', event => {
+    const b = event.target.closest('.isd-exports-unite button')
+    if (!b) return
+    const ref = refIdCourant()
+    if (!ref) { event.preventDefault(); event.stopImmediatePropagation(); return }
+    if (b.classList.contains('elec-ead')) b.dataset.eadId = ref
+    else {
+      b.dataset.pdfRef = ref
+      const h = document.getElementById(ref)?.querySelector('h1, h2, h3')
+      b.dataset.pdfTitre = espaces(h ? h.textContent : ref)
+    }
+  }, true)
 }

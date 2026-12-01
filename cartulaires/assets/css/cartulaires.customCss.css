@@ -1528,20 +1528,27 @@ span.note-inline {
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice .large { font-style: italic; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice dfn.term { font-style: normal; }
 /* 2026-11-26 (Maxime) : en tête de notice, « Image de l'acte » et « Édition de l'acte » (copie et édition au Cartulaire
-   blanc), en haut à droite à la place des anciens outils ; porte-documents et PDF retirés. Exports EAD et PDF : boutons
-   dans les métadonnées (dd.isd-exports). */
+   blanc), en haut à droite à la place des anciens outils ; porte-documents et PDF retirés. Exports EAD et PDF : dans le
+   panneau « Notice » de dots-vue depuis le 2026-12-01 (style injecté par cartulaires.customJs.js, hors @scope). */
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice { position: relative; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens { float: right; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .3rem .8rem; text-indent: 0; }
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a,
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs dd.isd-exports button {
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a {
   padding: .1rem .5rem; font-size: .8rem; line-height: 1.4; color: #5f004d; background: #fff;
   border: 1px solid #c9bfc6; border-radius: 3px; cursor: pointer; text-decoration: none;
 }
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs dd.isd-exports button + button { margin-left: .3rem; }
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a:hover,
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs dd.isd-exports button:hover { background: #f3edf2; border-color: #5f004d; }
-@media print { :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens,
-  :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs dd.isd-exports { display: none; } }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a:hover { background: #f3edf2; border-color: #5f004d; }
+@media print { :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens { display: none; } }
+/* 2026-12-01 : terme de notice (type d'auteur d'acte, type de document) = bouton qui ouvre la liste des notices du tome
+   portant ce terme (cartulaires.customJs.js bloc 3), comme sur l'ancien site ; même allure que le lien d'avant. */
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice button.isd-terme {
+  padding: 0; border: 0; background: none; font: inherit; color: rgb(49, 91, 167); cursor: pointer; text-align: left;
+}
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice button.isd-terme:hover { text-decoration: underline; }
+/* 2026-12-01 : terme cherché, surligné dans la notice ouverte depuis la liste (bloc 3 du JS, classe isd-surligne), comme
+   sur l'ancien site (span.pl-hilite ; fond gris #E8E8E8 là-bas, jaune pâle ici pour se voir sur le fond de la notice). */
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice button.isd-terme.isd-surligne {
+  background: #fff0a0; box-shadow: 0 0 0 2px #fff0a0; border-radius: 2px;
+}
 /* ==== fin Inventaire ==== */
 /* 2026-10-02 : les rubriques de notice (« Édition du regeste », « Références données par
    l'Inventaire général »…) ne sont plus des titres mais des étiquettes, comme sur l'ancien site :

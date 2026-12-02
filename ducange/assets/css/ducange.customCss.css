@@ -232,6 +232,15 @@ a.next {
 	padding: 2px 2px 2px 3em;
 	min-height:31px;
 }
+/* écrans étroits : sans le retrait de html.css (.entry > * : 2em) ni celui de la ligne bibliographique */
+@media screen and (max-width: 1023px) {
+	:where(.entry) > * {
+		margin-left:0;
+	}
+	.entry_bibl {
+		padding-left:2px;
+	}
+}
 /* largeur des liens précédent/suivant */
 td.prev, td.next {
 	width:20ex;

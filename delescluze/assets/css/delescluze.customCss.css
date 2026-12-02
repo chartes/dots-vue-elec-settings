@@ -266,9 +266,13 @@
 #main #article:has(.dl-mode-tr:checked) .add { display: none; }
 
 /* Tableaux de comptes (.account) */
-#main #article section.page table { border-collapse: separate; border: 1px solid black; margin: 8px 0; width: 50%; font-size: inherit; }
-#main #article section.page td, #main #article section.page th { border: 1px solid black; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
+#main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
+#main #article section.page td, #main #article section.page th { border: 1px solid #d8d2c8; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
 #main #article section.page th[scope="colgroup"] { font-weight: bold; }
+/* Deux colonnes : les mêmes largeurs dans tous les tableaux, la 1re à la mesure du libellé le plus long
+   de l'édition (carnet 1, p. 6 : « 1/2 litre vin pour la journée (signe graphique) », 341 px), la 2e à celle des sommes */
+#main #article section.page table:not(:has(tr > :nth-child(3))) { display: table; width: 27.5em; max-width: 100%; }
+#main #article section.page table:not(:has(tr > :nth-child(3))) tr > :nth-child(2) { width: 5.2em; }
 
 /* Tableaux ordinaires de l'introduction (table.table de hteiml hors des pages de carnet) —
    2026-10-29, relecture de Maxime sur « Évaluation et état des carnets » (introduction-partie-4-2) :

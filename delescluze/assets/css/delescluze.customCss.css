@@ -34,6 +34,8 @@
   margin: 0 auto; }
 
 #main #article p { text-align: justify; }
+/* sans la marge basse des paragraphes de html.css (p.p : 1em) */
+:where(#article) p.p { margin-bottom: 0; }
 /* Aucun retrait de première ligne dans Delescluze, sur aucune page (demande du 2026-10-27) :
    les paragraphes restent alignés sur le titre et sur les lignes suivantes. */
 #main #article p, #main #article .p { text-indent: 0; }
@@ -334,7 +336,7 @@
 }
 
 /* Jour : la date en titre centré et gras (time.head) ; [dots] hteiml espace beaucoup les sections */
-#main #article section.page section.div { margin: 0 0 1em; padding: 0; }
+#main #article section.page section.div { margin: 0 0 2em; padding: 0; }
 /* 2026-11-26 (Maxime : « pourquoi les titres sont centrés ? ») : la règle visait section.page .head, donc aussi
    les titres de l'introduction (div type="page") ; seules les dates des jours restent centrées. */
 #main #article section.day > .head { text-align: center; font-weight: bold; }

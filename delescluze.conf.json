@@ -8,11 +8,14 @@
     "pageHeader": {
       "collectionBannerImg": "banner_delescluze.jpg",
       "collectionAltTitle": "Carnets de prison et correspondance privée d'Henri Delescluze",
-      "aboutButtonText": "À propos"
+      "aboutButtonText": "À propos",
+      "aboutOpenState": true
     },
     "descriptionSection": {
       "collectionDescription": "",
-      "customCollectionDescription": ""
+      "customCollectionDescription": {
+        "compName": "HomePageContent"
+      }
     },
     "listSection": {
       "displayMode": "toc",
@@ -42,7 +45,11 @@
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
+  "aboutPageSettings": [
+    { "tabName": "Les choix éditoriaux", "compName": "about4" },
+    { "tabName": "Crédits", "compName": "about1" },
+    { "tabName": "Mentions légales", "compName": "about2" }
+  ],
   "collectionCustomCss": "delescluze",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

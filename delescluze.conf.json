@@ -37,23 +37,12 @@
     "editByLevel": 2,
     "editByCiteType": [
       "page",
-      "mois",
-      "lettre",
-      "groupe"
+      "lettre"
     ],
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Crédits",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Mentions légales",
-      "compName": "about2"
-    }
-  ],
+  "aboutPageSettings": [],
   "collectionCustomCss": "delescluze",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

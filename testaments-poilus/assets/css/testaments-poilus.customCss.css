@@ -53,7 +53,7 @@
 .document-area #article .tp-mode-label {
   display: inline-block; margin: 0 .35rem 1rem 0; padding: .3rem .85rem;
   border: 1px solid #5f004d; border-radius: 3px; color: #5f004d;
-  font-family: Arial, Helvetica, sans-serif; font-size: .88rem; cursor: pointer;
+  font-family: var(--font-primary), sans-serif; font-size: .88rem; cursor: pointer;
 }
 .document-area #article .tp-mode:checked + .tp-mode-label { background: #5f004d; color: #fff; font-weight: 700; }
 .document-area #article .tp-mode:focus-visible + .tp-mode-label { outline: 2px solid #5f004d; outline-offset: 2px; }

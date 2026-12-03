@@ -1465,6 +1465,10 @@ span.note-inline {
 [collid="cartulaires"] #main #article :is(h3, h4).censier-titre { text-align: center; font-weight: normal; margin: 1.4em 2em .6em; line-height: 1.35; }
 [collid="cartulaires"] #main #article h3.censier-niveau-1 { font-variant: small-caps; font-size: 1.12em; letter-spacing: .02em; margin-top: 2em; }
 [collid="cartulaires"] #main #article h4.censier-niveau-2 { font-style: italic; font-size: 1em; }
+/* 2026-12-02 (Olivier) : titres de 2e niveau justifiés (certains font plusieurs lignes) ; la dernière ligne reste centrée. */
+[collid="cartulaires"] #main #article h4.censier-niveau-2 { text-align: justify; text-align-last: center; hyphens: auto; }
+/* 2026-12-03 (Olivier) : dates « anno Domini m° cc° … » : chiffres romains en petites capitales, mais pas le o en exposant. */
+[collid="cartulaires"] #main #article .sc sup.cartu-o { font-variant: normal; }
 /* 2026-11-22 (Olivier Canteaut) : le 1er paragraphe après un titre de censier a son alinéa, comme les autres. */
 [collid="cartulaires"] #main #article :is(h3, h4).censier-titre ~ p.noindent { text-indent: var(--indent); }
 /* 2026-11-22 : plan dépliable du censier (cartulaires.xsl, details.censier-plan). */
@@ -1494,6 +1498,12 @@ span.note-inline {
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .sd-folio { display: inline-block; margin: .15rem 0; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .sd-folio > summary { display: inline list-item; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .sd-folio-libelle { text-decoration: underline; text-underline-offset: 2px; }
+/* 2026-12-01 : paragraphe de notice qui porte une image dépliable (renvois « page N (tome N) », « Doublet p. 556 »,
+   « Au second tome du cartulaire blanc p. 523 ») : rendu en div.p par la XSL, car un <details> ferme un <p> HTML ;
+   mêmes marges et même alinéa que p.p. */
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area div.p { margin: 0 0 1rem; text-indent: 2rem; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area div.p.noindent { text-indent: 0; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area div.p .sd-folio { text-indent: 0; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .sd-folio[open] { display: block; margin: .6rem 0 1rem; }
 /* L'image est un folio complet (~500 ko, 2 000 px de haut) : on la borne à la colonne de texte
    et on la laisse défiler dans son cadre plutôt que d'étirer la page. */

@@ -34,6 +34,8 @@
   margin: 0 auto; }
 
 #main #article p { text-align: justify; }
+/* sans la marge basse des paragraphes de html.css (p.p : 1em) */
+:where(#article) p.p { margin-bottom: 0; }
 /* Aucun retrait de première ligne dans Delescluze, sur aucune page (demande du 2026-10-27) :
    les paragraphes restent alignés sur le titre et sur les lignes suivantes. */
 #main #article p, #main #article .p { text-indent: 0; }
@@ -141,12 +143,6 @@
    -------------------------------------------------------------------------- */
 
 #main #article .dl-mode { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-#main #article .dl-mode + label {
-  display: inline-block; margin: 0 .4rem .6rem 0; padding: .15rem .7rem;
-  border: 1px solid #5f004d; border-radius: 3px; color: #5f004d; background: #fff;
-  font: bold .85rem Arial, Helvetica, sans-serif; cursor: pointer;
-}
-#main #article .dl-mode:checked + label { background: #5f004d; color: #fff; }
 #main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
 
 #main #article:not(:has(.dl-mode-tr:checked)) .orig,
@@ -156,6 +152,15 @@
 /* Notes et apparat suivent le texte : leur forme suit également le sélecteur du document. */
 #main #article:has(.dl-mode-tr:checked) .footnotes .reg { display: none; }
 #main #article:not(:has(.dl-mode-tr:checked)) .footnotes .orig { display: none; }
+/* 2026-12-02 (réunion) : Édition = notes de commentaire seules ; Transcription = notes d'apparat seules.
+   Apparat : p.apparatus du pied + appels a.noteref[href*="-app-"] ; commentaire : div.page du pied + appels « -ed-note ». */
+#main #article:not(:has(.dl-mode-tr:checked)) .footnotes p.apparatus,
+#main #article:not(:has(.dl-mode-tr:checked)) a.noteref[href*="-app-"] { display: none; }
+#main #article:has(.dl-mode-tr:checked) .footnotes div.page,
+#main #article:has(.dl-mode-tr:checked) a.noteref[href*="-ed-note"] { display: none; }
+/* 2026-12-02 (réunion : « plus d'espacement avant et après l'appel de notes ») : la pastille de l'appel avait 4 px de
+   marge de chaque côté (en plus de son rembourrage) ; ramenée à 1 px. */
+#main #article a.noteref > sup { margin: 0 1px; }
 /* 2026-11-02 : le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes, comme dans les autres corpus. */
 #main #article .footnotes .underline { text-decoration: none; }
 
@@ -254,21 +259,19 @@
 #main #article section.page > .facsimile:not(:has(img)) { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin: 0 0 .6rem; }
 #main #article section.page > .facsimile:not(:has(img)) > p { margin: 0; font-size: 85%; line-height: 1.4; }
 
-/* Onglets Édition / Transcription : petites capitales, l'état actif en rouge gras (#text-menu) */
-#main #article .dl-mode + label {
-  display: inline-block; margin: 0 .6rem .8rem 0; padding: 0; border: none; background: none;
-  color: #000; font: normal 100% Arial, Helvetica, sans-serif; font-variant: small-caps; cursor: pointer;
-}
-#main #article .dl-mode:checked + label { color: #5f004d; font-weight: bold; background: none; }
 
 /* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
 #main #article .add { text-decoration: none; }
 #main #article:has(.dl-mode-tr:checked) .add { display: none; }
 
 /* Tableaux de comptes (.account) */
-#main #article section.page table { border-collapse: separate; border: 1px solid black; margin: 8px 0; width: 50%; font-size: inherit; }
-#main #article section.page td, #main #article section.page th { border: 1px solid black; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
+#main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
+#main #article section.page td, #main #article section.page th { border: 1px solid #d8d2c8; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
 #main #article section.page th[scope="colgroup"] { font-weight: bold; }
+/* Deux colonnes : les mêmes largeurs dans tous les tableaux, la 1re à la mesure du libellé le plus long
+   de l'édition (carnet 1, p. 6 : « 1/2 litre vin pour la journée (signe graphique) », 341 px), la 2e à celle des sommes */
+#main #article section.page table:not(:has(tr > :nth-child(3))) { display: table; width: 27.5em; max-width: 100%; }
+#main #article section.page table:not(:has(tr > :nth-child(3))) tr > :nth-child(2) { width: 5.2em; }
 
 /* Tableaux ordinaires de l'introduction (table.table de hteiml hors des pages de carnet) —
    2026-10-29, relecture de Maxime sur « Évaluation et état des carnets » (introduction-partie-4-2) :
@@ -330,7 +333,7 @@
 }
 
 /* Jour : la date en titre centré et gras (time.head) ; [dots] hteiml espace beaucoup les sections */
-#main #article section.page section.div { margin: 0 0 1em; padding: 0; }
+#main #article section.page section.div { margin: 0 0 2em; padding: 0; }
 /* 2026-11-26 (Maxime : « pourquoi les titres sont centrés ? ») : la règle visait section.page .head, donc aussi
    les titres de l'introduction (div type="page") ; seules les dates des jours restent centrées. */
 #main #article section.day > .head { text-align: center; font-weight: bold; }
@@ -521,15 +524,20 @@
    radio de chaque page (dl-mode-ed / dl-mode-tr, émis par la XSL) deviennent un sélecteur segmenté :
    deux segments accolés sous un même filet, l'état actif au rouge du corpus sur fond doux, l'autre en
    gris ; même comportement (CSS seule, pas de script). */
+/* 2026-12-03 : bloc unique pour les boutons Édition / Transcription (il y en avait trois, voir l'historique) ;
+   taille, graisse et interligne repris du 2e bloc, marge basse de l'ancienne règle « margin-bottom: .6rem ». */
 [collid="delescluze"] #main #article .dl-mode + label {
   display: inline-block;
-  margin: 0 0 1rem;
+  margin: 0 0 .6rem;
+  font-size: 100%;
+  font-weight: normal;
+  line-height: normal;
   padding: .25rem .9rem;
   border: 1px solid #d8d0c8;
   border-radius: 0;
   background: #fff;
   color: #6f6a65;
-  font: 500 .8rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+  font-family: var(--font-primary), sans-serif;
   font-variant: normal;
   letter-spacing: .03em;
   cursor: pointer;
@@ -551,7 +559,6 @@
    séparées par un filet fin. 2026-11-23 : fac-similé au-dessus du texte (colonnes de l'ÉLEC retirées). */
 [collid="delescluze"] #main #article section.page + section.page { border-top: 1px solid #ece7e2; padding-top: .9rem; }
 [collid="delescluze"] #main #article section.page :is(p, section, div, table):last-child { margin-bottom: 0; }
-[collid="delescluze"] #main #article .dl-mode + label { margin-bottom: .6rem; }
 /* ==== fin relecture 2026-10-29 ==== */
 
 /* ==== 2026-09-12, 19:30 : les 39 lignes du menu déroulant « Aller à la lettre » ont été
@@ -815,6 +822,8 @@
   text-align: center !important;
 }
 .document-area #article .titlestmt .editors { text-align: center; text-indent: 0; }
+/* 2026-12-02 (Maxime : « pas centré ») : une règle justify à deux #id l'emportait ; même spécificité + 1 classe. */
+.document-area #main #article .titlestmt .editors { text-align: center; text-indent: 0; }
 .document-area #article .titlestmt .editors-label { font-style: italic; color: #666; font-variant: normal; }
 .document-area #article .titlestmt .editor {
   font-size: clamp(1rem, 2.5vw, 1.15rem);

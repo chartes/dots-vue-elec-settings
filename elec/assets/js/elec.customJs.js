@@ -164,9 +164,9 @@ function voir (lien, event) {
   arriverSur(cible)
 }
 
-// Appeler fn sur chaque élément qui correspond à selecteur dès qu'il entre dans la page
-// (documents chargés après coup par dots-vue) : pour ce qui doit se faire à l'affichage.
-function aLAffichage (selecteur, fn) {
+// Appelle fn une fois sur chaque élément de selecteur, y compris ceux que dots-vue ajoute ensuite ;
+// exportée pour les corpus qui importent ce fichier.
+export function aLAffichage (selecteur, fn) {
   const vus = new WeakSet()
   const passe = () => document.querySelectorAll(selecteur).forEach(el => {
     if (vus.has(el)) return

@@ -4,20 +4,7 @@
 // n'ajoute que ce qui est propre à Bellelay : la présélection d'une fête dans l'index et l'ouverture de l'image
 // sur les pages du manuscrit.
 
-import '../../../elec/assets/js/elec.customJs.js'
-
-// Appeler fn sur chaque élément qui correspond à selecteur dès qu'il entre dans la page
-// (documents chargés après coup par dots-vue) : pour ce qui doit se faire à l'affichage.
-function aLAffichage (selecteur, fn) {
-  const vus = new WeakSet()
-  const passe = () => document.querySelectorAll(selecteur).forEach(el => {
-    if (vus.has(el)) return
-    vus.add(el)
-    fn(el)
-  })
-  new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
-  passe()
-}
+import { aLAffichage } from '../../../elec/assets/js/elec.customJs.js'
 
 // --- Index du manuscrit : présélection d'une fête depuis l'adresse (#fete=…) ---
 // Lien « Fête » d'une pièce : ?refId=legacy-indexmanuscrit#fete=… ouvre l'index filtré sur cette

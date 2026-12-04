@@ -6,20 +6,7 @@
 // sont passés dans la collection « Chartes médiévales de l'abbaye de Saint-Denis » des cartulaires. Sans bouton
 // .elec-pdf dans la page, ces blocs ne font rien : les autres cartulaires gardent le seul comportement commun.
 
-import '../../../elec/assets/js/elec.customJs.js'
-
-// Appeler fn sur chaque élément qui correspond à selecteur dès qu'il entre dans la page
-// (documents chargés après coup par dots-vue) : pour ce qui doit se faire à l'affichage.
-function aLAffichage (selecteur, fn) {
-  const vus = new WeakSet()
-  const passe = () => document.querySelectorAll(selecteur).forEach(el => {
-    if (vus.has(el)) return
-    vus.add(el)
-    fn(el)
-  })
-  new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
-  passe()
-}
+import { aLAffichage } from '../../../elec/assets/js/elec.customJs.js'
 
 // 1. Export PDF (2026-11-16, à la manière de l'ancien site : « obtenir cette
 //    unité de description en format PDF », seule ou « avec ses sous-unités »). Aucun appel réseau dans la XSL : elle pose

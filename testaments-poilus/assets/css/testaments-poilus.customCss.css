@@ -96,8 +96,12 @@
    Édition = rendu hteiml, repère en ligne. Vignettes masquées ; espace des sauts de ligne (tp-lb-sp). --- */
 .document-area #article article.testament .tp-page-facs-lien { display: none; }
 .document-area #article .tp-lb-sp::before { content: " "; }
+.document-area #article .tp-sp::before { content: " "; }
+.document-area #article .tp-mode-tr:checked ~ * del.tp-del + ins::before { content: " "; }
+.document-area #article .surplus::before { content: "‹"; }
+.document-area #article .surplus::after { content: "›"; }
 .document-area #article article.testament .tp-pb.tp-pb-facs { display: block; margin: 1em 0; }
-.document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0; }
+.document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0 .25em; }
 /* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » */
 [collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div {
   max-width: 38rem; margin: 1.5rem auto 2rem; padding: 2.2rem 2.8rem 2.4rem;
@@ -793,9 +797,6 @@
 
 /* Notice : numéro et date rapprochés (le <br> les met sur deux lignes). */
 [collid="testaments-poilus"] #article h2.tp-num { line-height: 1.15; }
-
-/* Date et lieu sont deux <span> collés dans la XSL : une virgule les sépare. */
-[collid="testaments-poilus"] #article .tp-docDate .placeName::before { content: ", "; }
 
 /* Page « Le projet » : signature à droite. */
 [collid="testaments-poilus"] #article .signed { text-align: right; }

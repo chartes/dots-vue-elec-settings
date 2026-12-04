@@ -45,9 +45,11 @@
     null
   ],
   "collectionCustomCss": "clem",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "metadataDisplayOrder": [
       "dct:title",
       "dct:creator",
@@ -67,7 +69,7 @@
       "dct:relation",
       "dots:resourceIIIFManifest"
     ],
-    "metadataRename": {
+  "metadataRename": {
       "dct:title": "Titre",
       "dct:creator": "Auteur",
       "dct:created": "Date du document",
@@ -85,7 +87,7 @@
       "dct:identifier": "Identifiant",
       "dct:relation": "Voir aussi"
     },
-    "excludeMetadata": {
+  "excludeMetadata": {
       "onlyDeclared": false,
       "fields": [
         "@id",

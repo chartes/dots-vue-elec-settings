@@ -84,9 +84,11 @@
   ],
   "collectionCustomCss": "cid",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "dublinCore.title"
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "dublinCore.title"
+    ]
+  },
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",

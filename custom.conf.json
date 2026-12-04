@@ -64,10 +64,12 @@
       { "tabName": "tabName3", "compName": "about3" }
     ],
     "excludeCollectionIds": [],
-    "topBreadcrumbButtonLabel": [
-      "dublinCore.creator",
-      "extensions.dots:shortTitle"
-    ],
+    "documentPageSettings": {
+      "topBreadcrumbButtonLabel": [
+        "dublinCore.creator",
+        "extensions.dots:shortTitle"
+      ]
+    },
     "namespaces": {
       "dts":    "https://dtsapi.org/v1.0#",
       "dct":    "http://purl.org/dc/terms/",

@@ -56,9 +56,11 @@
   ],
   "collectionCustomCss": "dubourg",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

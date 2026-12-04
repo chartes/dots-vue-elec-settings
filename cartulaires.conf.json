@@ -71,9 +71,6 @@
     ],
     "countByCiteType": []
   },
-  "documentPageSettings": {
-    "metadataTabLabel": "Notice bibliographique"
-  },
   "aboutPageSettings": [
     {
       "tabName": "Un corpus géographiquement homogène",
@@ -87,9 +84,11 @@
   "collectionCustomCss": "cartulaires",
   "collectionCustomJs": "cartulaires",
   "collectionCustomFonts": "cartulaires",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",

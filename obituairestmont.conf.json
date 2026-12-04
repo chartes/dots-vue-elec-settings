@@ -40,13 +40,15 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
- "aboutPageSettings": [
+  "aboutPageSettings": [
   ],
-    "collectionCustomCss": "obituairestmont",
+  "collectionCustomCss": "obituairestmont",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "metadataDisplayOrder": [
     "dct:title",
     "dct:creator:author",

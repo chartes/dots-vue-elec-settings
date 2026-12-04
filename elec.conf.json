@@ -66,7 +66,6 @@
       "allLabel": "Tous"
     }
   },
-
   "footerSettings": {
     "footerTitle": "ELEC",
     "footerSubtitles": [
@@ -77,13 +76,11 @@
       "biblissima": null
     }
   },
-
   "aboutPageSettings": [
     null,
     null,
     null
   ],
-
   "collectionCustomCss": "elec",
   "collectionCustomFonts": "elec",
   "collectionCustomJs": "elec",

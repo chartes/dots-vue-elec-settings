@@ -100,7 +100,7 @@
     "fields": []
   },
   "collectionCustomJs": "elec",
-"customRoutes": [
+  "customRoutes": [
     {
       "name": "Search",
       "path": "search",

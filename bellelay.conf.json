@@ -19,8 +19,7 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
-      "tocFromSingleResource": false,
+      "openState": true,
       "browseButtonText": "Découvrir l'édition",
       "singleResourceButtonText": "Ouvrir le document",
       "logo": "img-19.jpg"

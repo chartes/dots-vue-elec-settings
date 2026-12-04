@@ -798,8 +798,6 @@
 /* Notice : numéro et date rapprochés (le <br> les met sur deux lignes). */
 [collid="testaments-poilus"] #article h2.tp-num { line-height: 1.15; }
 
-/* Date et lieu : séparateur posé par la XSL quand le TEI n'en a pas. */
-
 /* Page « Le projet » : signature à droite. */
 [collid="testaments-poilus"] #article .signed { text-align: right; }
 

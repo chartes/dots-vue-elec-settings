@@ -46,7 +46,9 @@
     "editByLevel": 2,
     "editByCiteType": [
       "page",
-      "lettre"
+      "mois",
+      "lettre",
+      "groupe"
     ],
     "displayTopToc": true,
     "displayLeftToc": true

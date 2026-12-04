@@ -1,46 +1,61 @@
 <script setup>
+// URL du site qui sert la page (dev, sandbox…)
+const origin = window.location.origin
+const edition = { path: '/testaments-poilus' }
+const testament = { path: '/testaments-poilus/document/testaments-poilus-edition', query: { refId: 'will-005' } }
 </script>
 <template>
   <div class="about-content">
     <div>
-      <p class="p">
-        L’édition porte sur les testaments olographes et leurs enveloppes éventuelles, si elles sont de la main du Poilu. On a choisi d’ignorer pour ce projet les mentions d’enregistrement ajoutées à ces testaments lors du règlement des successions&#160;: seul est donc édité le texte autographe tel que délimité par le bâtonnage du juge. Ont aussi été écartées, à ce jour, de l’édition, les onze lettres missives testamentaires du corpus.
-      </p>
-      <p class="p">
-        Pour replacer ces testaments dans leur contexte, en les rattachant à la période où ils ont été écrits et non à celle où ils ont été ouverts, nous avons décidé de présenter l’édition par date d’écriture des testaments. Chaque testament a reçu un numéro d’ordre selon ce classement. Des menus de navigation horizontaux synchronisés, concernant les années, les mois puis les jours, permettent d’accéder aux testaments cherchés.
-      </p>
-      <p class="p">
-        L’édition inclut l’intégralité des images numériques des documents, qui ont été produites par les Archives nationales. Elle est séquencée par document&#160;: au sein de la même page web, la transcription ou l’édition du document sont données à côté des images numériques, qu’il s’agisse du testament ou de son enveloppe. On peut, en restant sur la même page web, feuilleter les pages du document.
-      </p>
-      <p class="p">
-        Chaque testament est introduit par une brève analyse donnant&#160;: sa date de temps et de lieu&#160;; le nom de son auteur, les circonstances et la date du décès du Poilu&#160;; une description matérielle du testament (type de papier, pagination, dimensions, matière de l’écriture)&#160;; sa cote aux Archives nationales.
-      </p>
-      <p class="p">
-        Nous avons fait le choix de livrer au lecteur deux versions de l’édition&#160;:
-      </p>
-      <ul>
-        <li>
-          Une transcription imitative du texte, permettant de respecter le plus fidèlement possible l’écriture et la mise en page du Poilu, et de rendre compte ainsi de la matérialité du texte&#160;;
-        </li>
-        <li>
-          Une édition du texte définitif, modernisée (orthographe) et normalisée (harmonisation de l’écriture des dates, de la ponctuation et de la présentation, et résolution des abréviations, correction des fautes de syntaxe), qui permet une lecture plus fluide. Pour cette dernière, nous avons suivi les règles d’édition de l’École des Chartes<sup><a id="appel-note1" href="#note1">1</a></sup>.
-        </li>
-      </ul>
-      <p class="p">
-        Les notes d’apparat critique, qui portent sur l’établissement du texte, ont été rattachées à la transcription, tandis que l’annotation historique, très succincte, relève de l’édition&#160;: l’essentiel des identifications est donné dans les index (index des testateurs et index des noms de lieux de décès).
-      </p>
-      <p class="p">
-        L’index des testateurs est en fait l’index des Poilus auteurs des testaments. Pour chacun d’eux sont indiqués son identité complète (nom, prénoms, dates d’existence)&#160;; son dernier domicile&#160;; son état matrimonial&#160;; son grade dans l’armée et ses éventuelles décorations&#160;; les circonstances et la date du décès&#160;; les sources utilisées pour élaborer la notice.
-      </p>
-      <p class="p">
-        L’index des noms de lieux de décès, qui permet de rapprocher des Poilus morts au même endroit, comprend les noms de lieux tels qu’ils figurent dans la <a href="https://www.memoiredeshommes.defense.gouv.fr/conflits-et-operations-2/premiere-guerre-mondiale/morts-pour-la-france-de-la-premiere-guerre-mondiale/faire-une-recherche" target="_blank" rel="noopener">base de données des morts pour la France de la Première Guerre mondiale</a> ou dans la minute de chaque testament. S’agissant le plus souvent de lieux-dits, ils ont fait l’objet d’une identification aussi précise que possible, chaque lieu-dit étant rattaché à sa commune d’origine. Le cas échéant, on a précisé la localisation actuelle (cas des communes fusionnées ou disparues). La géolocalisation des lieux de décès a par ailleurs été établie selon la norme WGS84 (<em>World Geodetic System 1984</em>), grâce à la base de données web <a href="http://www.geonames.org/" target="_blank" rel="noopener">Geonames</a>. Pour l’instant, de simples liens renvoient à cette application&#160;; ultérieurement nous proposerons une carte interactive pour l’accès à l’index des lieux de décès.
-      </p>
-      <p class="p">
-        Des liens actifs permettent de circuler entre l’édition des testaments, l’index des testateurs et l’index des lieux de décès.
-      </p>
-      <p class="p note" id="note1">
-        <a href="#appel-note1">1</a>. Christine Nougaret, Élisabeth Parinet, Florence Clavaud (collab.), <cite>L’édition critique des textes contemporains, XIX<sup>e</sup>-XXI<sup>e</sup> siècle</cite>, Paris, École nationale des chartes, 2015.
-      </p>
+<section class="div level2" id="cite"><h2 class="head">Citer la présente édition</h2><p class="p noindent">Pour citer la présente édition dans son ensemble, utiliser la mention
+                     suivante : <span class="bibl"><span class="respStmt"><span class="persName"><span class="surname">Nougaret</span> (<span class="forename">Christine</span>)</span>, <span class="persName"><span class="surname">Clavaud</span> (<span class="forename">Florence</span>)</span> (dirs.)</span>, <cite class="title">Testaments
+                           de guerre de Poilus parisiens (1914-1918) : une édition
+                           critique</cite>. Paris : <span class="publisher">École nationale des
+                           chartes</span>, <span class="date">2017-....</span> <span class="note">Édition numérique en ligne : <router-link :to="edition">{{ origin }}{{ $router.resolve(edition).href }}</router-link> (consulté le
+                           [date de consultation]).</span></span></p><p class="p">Pour citer une page de la présente édition, utiliser la mention suivante : <span class="bibl"><span class="respStmt"><span class="persName"><span class="surname">Nougaret</span> (<span class="forename">Christine</span>)</span>, <span class="persName"><span class="surname">Clavaud</span> (<span class="forename">Florence</span>)</span> (dirs.)</span>, <cite class="title">[Titre de la page citée]</cite>, dans <cite class="title">Testaments de guerre de Poilus parisiens (1914-1918) : une édition
+                           critique</cite>. Paris : <span class="publisher">École nationale des
+                           chartes</span>, <span class="date">2017-....</span> <span class="note">En
+                           ligne : [adresse web de la page citée] (consulté le [date de
+                           consultation]).</span></span></p><p class="p">Exemple : pour citer le testament n° 5 : <span class="bibl"><span class="respStmt"><span class="persName"><span class="surname">Nougaret</span> (<span class="forename">Christine</span>)</span>, <span class="persName"><span class="surname">Clavaud</span> (<span class="forename">Florence</span>)</span> (dirs.)</span>, <cite class="title">Testament n° 5 (Étienne Joseph Driancourt, 1<sup>er</sup> août 1914)</cite>, dans <cite class="title">Testaments de
+                           guerre de Poilus parisiens (1914-1918) : une édition
+                           critique</cite>. Paris : <span class="publisher">École nationale des
+                           chartes</span>, <span class="date">2017-....</span> <span class="note">En
+                           ligne : <router-link class="tp-renvoi-testament internalLink" :to="testament">{{ origin }}{{ $router.resolve(testament).href }}</router-link>
+                           (consulté le [date de consultation]).</span></span></p></section><section class="div level2" id="mentionsLegales-licence"><h2 class="head">Licence</h2><section class="div level3" id="div1-2-1"><p class="p">L’interface, les fonctionnalités, la forme et le contenu du présent site
+                        constituent, ensemble, <em class="bold">une œuvre protégée par les lois en
+                           vigueur sur la propriété intellectuelle</em>.</p></section><section class="div level3" id="div1-2-2"><h3 class="head">Réutilisation des images numériques</h3><p class="p noindent">Les reproductions des documents des Archives nationales sont destinées à un usage privé.
+                        Toute utilisation pour une publication, une exposition, une diffusion plus large doit faire l'objet d’une demande de réutilisation des données publiques (<a class="externalLink" href="http://www.archives-nationales.culture.gouv.fr/fr/web/guest/reutilisation-des-donnees-publiques">En savoir plus</a>).</p></section><section class="div level3" id="div1-2-3"><h3 class="head">Réutilisation de l’édition des testaments</h3><p class="p noindent">L’École nationale des chartes met à disposition cette ressource électronique
+                        structurée (introduction, édition proprement dite des testaments, index), protégée par le code de la propriété intellectuelle sur les
+                        bases de données (L341-1), selon les termes de la licence Creative Commons :
+                        « Paternité - Pas d’Utilisation Commerciale - Pas de Modification  2.0
+                        France ». Cette licence est disponible en ligne : <a class="externalLink" href="http://creativecommons.org/licenses/by-nc-nd/2.0/fr/">http://creativecommons.org/licenses/by-nc-nd/2.0/fr/</a> ou par
+                        courrier postal à Creative Commons, 171 Second Street, Suite 300, San
+                        Francisco, California 94105, USA.</p><p class="p"><span class="paragraphLabel">Paternité</span> : l’École nationale des chartes
+                        demande à ce que toute publication dérivée de ses ressources électroniques
+                        comporte : </p><ul class="none">
+                           <li>1) le nom de l’École nationale des chartes et son logo ainsi que la
+                              mention des auteurs de l’édition ;</li>
+                           <li>2) l’URI permettant d’accéder à la page citée, ou à défaut à la
+                              page d’accueil de ce site web ;</li>
+                           <li>3) la date du fichier source utilisé.</li>
+                        </ul><p class="p"><span class="paragraphLabel">Pas d’Utilisation Commerciale</span> : L’École
+                        nationale des chartes souhaite encourager l’utilisation et l’amélioration de
+                        ses ressources électroniques, pour les intérêts de l’enseignement et de la
+                        recherche. Toute autorisation au-delà du champ de cette licence doit être
+                        obtenue auprès de l’École nationale des chartes.</p><p class="p"><span class="paragraphLabel">Pas de modification</span> : Afin de mieux servir
+                        la communauté scientifique, l’École nationale des chartes s’engage à
+                        conserver et à toujours offrir publiquement la version la plus à jour de ses
+                        ressources électroniques par une URI pérenne. Elle s’engage à les corriger
+                        et à les améliorer, à intégrer les contributions qui lui sont soumises
+                        (après validation par un comité scientifique), et à référencer l’origine de
+                        ces contributions. Toute modification de la ressource qui ne serait pas
+                        reversée à la version de référence sous l’autorité éditoriale de l’École
+                        nationale des chartes doit faire l’objet de l’accord de celle-ci, afin de ne
+                        pas disperser les contributions et de permettre les meilleures conditions
+                        possibles de collaboration scientifique.</p><p class="p"> Tout litige soulevé par le non respect des termes de cette licence sera
+                        soumis à la juridiction des tribunaux de Paris.</p></section><section class="div level3" id="div1-2-4"><p class="p">Certains des fichiers XML/TEI correspondant aux contenus textuels de ce site
+                        (édition critique des documents, index) seront rendus téléchargeables
+                        ultérieurement.</p></section></section>
     </div>
   </div>
 </template>

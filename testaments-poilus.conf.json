@@ -8,7 +8,7 @@
     "pageHeader": {
       "collectionBannerImg": "banner_testaments-poilus.jpg",
       "collectionAltTitle": "Testaments de guerre de Poilus parisiens (1914-1918)",
-      "aboutButtonText": "À propos"
+      "aboutButtonText": "Le projet"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -25,11 +25,11 @@
   },
   "aboutPageSettings": [
     {
-      "tabName": "Accueil",
+      "tabName": "Crédits",
       "compName": "about1"
     },
     {
-      "tabName": "Choix éditoriaux",
+      "tabName": "Mentions légales",
       "compName": "about2"
     }
   ],
@@ -54,7 +54,9 @@
       "lieu",
       "partie",
       "sous-partie",
-      "section"
+      "section",
+      "Accueil",
+      "Crédits"
     ],
     "displayTopToc": true,
     "displayLeftToc": true

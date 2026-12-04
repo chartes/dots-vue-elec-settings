@@ -1,24 +1,10 @@
-// Cartulaires : comportements des pages. Chargé par dots-vue via "collectionCustomJs": "cartulaires". Les comportements
-// communs (tableaux triables et filtrables, arrivée sur une ancre, bibliographie…) sont ceux du JS générique de l'ÉLEC,
-// importé ci-dessous ; ce fichier n'ajoute que ce qui est propre à l'Inventaire général des chartes de Saint-Denis :
-// l'export PDF et l'export EAD d'une notice (boutons posés dans le panneau « Notice » de dots-vue, bloc 4, depuis le
-// 2026-12-01 ; porte-documents retiré le 2026-11-26) et la liste des notices d'un terme (bloc 3). Repris le 2026-11-24 du JS du projet saint-denis, supprimé quand l'Inventaire et les pages du site
-// sont passés dans la collection « Chartes médiévales de l'abbaye de Saint-Denis » des cartulaires. Sans bouton
-// .elec-pdf dans la page, ces blocs ne font rien : les autres cartulaires gardent le seul comportement commun.
+// Cartulaires : exports PDF et EAD d'une notice et liste des notices d'un terme (Inventaire des chartes de Saint-Denis) ;
+// les comportements communs viennent du JS de l'ÉLEC.
 
 import { aLAffichage } from '../../../elec/assets/js/elec.customJs.js'
 
-// 1. Export PDF (2026-11-16, à la manière de l'ancien site : « obtenir cette
-//    unité de description en format PDF », seule ou « avec ses sous-unités »). Aucun appel réseau dans la XSL : elle pose
-//    des <button class="elec-pdf"> ; un clic ouvre une fenêtre qui ne contient que ce qu'il faut imprimer, avec les
-//    feuilles de style de la page, un titre, l'adresse et la date, puis lance l'impression (le navigateur y propose
-//    « Enregistrer en PDF »). Les vignettes d'images restent repliées (libellé de la page, pas l'image).
-//      button.elec-pdf                       → l'unité qui le contient ([data-pdf], sinon article ou section) ;
-//      button.elec-pdf[data-pdf-ref="ID"]    → l'unité ID du même document, demandée à l'API DoTS ; data-pdf-titre ;
-//      button.elec-pdf[data-pdf-parent="ID"] → l'unité qui CONTIENT l'unité ID (une période et toutes ses notices) :
-//                                              DoTS sert chaque notice seule, la XSL ne voit pas sa section ; le parent
-//                                              et son titre sont demandés à l'API de navigation.
-//    L'adresse de l'API n'est pas connue du JS : on la lit dans les requêtes que la page a déjà faites vers /api/dts/.
+// 1. Export PDF : un button.elec-pdf ouvre une fenêtre d'impression de son unité, de l'unité data-pdf-ref
+//    ou du parent de data-pdf-parent ; l'adresse de l'API DTS est lue dans les requêtes déjà faites par la page.
 const RE_DTS = /\/api\/dts\/(document|navigation|collection)\b/
 const baseDts = u => u.replace(/(\/api\/dts)\/.*$/, '$1')
 function apiDts () {
@@ -26,7 +12,7 @@ function apiDts () {
   const r = performance.getEntriesByType('resource').map(e => e.name).reverse().find(u => RE_DTS.test(u))
   return r ? (window.elecApiDts = baseDts(r)) : null
 }
-if (window.PerformanceObserver && !window.elecObsDts) { // retient l'adresse dès la 1re requête de la page vers l'API
+if (window.PerformanceObserver && !window.elecObsDts) { // retient l'adresse dès la première requête vers l'API
   window.elecObsDts = new PerformanceObserver(l => l.getEntries().forEach(e => { if (RE_DTS.test(e.name)) window.elecApiDts = baseDts(e.name) }))
   try { window.elecObsDts.observe({ type: 'resource', buffered: true }) } catch (e) {}
 }
@@ -42,7 +28,7 @@ async function uniteDepuisApi (api, ressource, ref) {
   return d.getElementById('article') || d.body
 }
 const echapHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-// plusieurs unités dans une même page : identifiants (note1, notea…) rendus uniques, liens internes suivis
+// rend uniques les identifiants de plusieurs unités d'une même page et met à jour les liens internes
 function prefixerIds (racine) {
   racine.querySelectorAll('article[id]').forEach(u => {
     const p = u.id + '--'
@@ -58,8 +44,7 @@ function fenetreImpression (titre) {
   const w = window.open('', '_blank')
   if (!w) return null
   const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"], style')).map(n => n.outerHTML).join('\n')
-  // police de l'édition (posée par dots-vue sur l'article, pas sur body) ; la marge négative de .document-area
-  // (mise en page de dots-vue) ferait sortir le haut de la page
+  // police de l'article reportée sur body ; marge et décalage de .document-area annulés pour l'impression
   const police = getComputedStyle(document.querySelector('.document-area #article') || document.body).fontFamily
   w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base href="' + echapHtml(document.baseURI) + '">' +
     '<title>' + echapHtml(titre) + '</title>' + styles +
@@ -145,12 +130,8 @@ if (!window.elecPdf) {
   })
 }
 
-// 2. Export EAD d'une notice (2026-11-26, Maxime : « Export EAD / Export PDF dans les métadonnées » ; le porte-documents
-//    est retiré). La XSL pose dans les métadonnées <button class="elec-ead" data-ead-id="ISD-vol1_notice1"
-//    data-ead-src="…/ISD-vol1.xml">. L'EAD est la reconstitution du 16/11 (chartes/saint-denis, ead/, servie par
-//    raw.githubusercontent.com, CORS ouvert) : on y prend le composant <c id="ID">, placé dans un <ead> minimal (en-tête
-//    et identification du tome repris de l'EAD) ; le fichier ID.xml est proposé au téléchargement. Un tome n'est lu
-//    qu'une fois par page.
+// 2. Export EAD : un button.elec-ead télécharge le composant <c id="data-ead-id"> de l'EAD data-ead-src,
+//    placé dans un <ead> minimal ; chaque EAD est lu une fois par page.
 const EAD_NS = 'urn:isbn:1-931666-22-9'
 const eadCache = new Map()
 function lireEad (src) {
@@ -211,9 +192,7 @@ if (!window.elecEad) {
   })
 }
 
-// Styles des blocs 3 et 4 : la liste des notices est posée dans <body> et les exports dans le panneau « Notice » de
-// dots-vue, deux endroits que la CSS de corpus n'atteint pas (enveloppée dans @scope … to (.dots-ui)) ; style non
-// confiné, injecté une fois.
+// Styles des blocs 3 et 4, hors de portée de la CSS de collection : injectés une fois, sans @scope.
 function stylesInventaire () {
   if (document.getElementById('isd-hors-scope')) return
   const s = document.createElement('style')
@@ -244,7 +223,7 @@ function stylesInventaire () {
   document.head.append(s)
 }
 
-// Aller à une notice sans recharger l'application (routeur de dots-vue, présent aussi dans un build de production).
+// Ouvre une notice par le routeur de dots-vue, sinon en rechargeant la page.
 function allerA (refId) {
   const routeur = document.querySelector('#app')?.__vue_app__?.config?.globalProperties?.$router
   if (routeur) routeur.push({ path: location.pathname, query: { refId } })
@@ -252,12 +231,8 @@ function allerA (refId) {
 }
 const refIdCourant = () => new URLSearchParams(location.search).get('refId')
 
-// 3. Liste des notices d'un terme (2026-12-01, Maxime : « les search c'est pas des search, regarde l'application de
-//    base »). Sur l'ancien site, cliquer un type d'auteur d'acte ou un type de document d'une notice affichait la liste
-//    des notices DU TOME portant ce terme dans ce champ (docsearch-term.xsp?r=ISD-vol1&f=lfauteursactes ; « roi de
-//    France » : 205 notices au t. I), rangées par période, chacune ouvrant sa notice. La XSL pose
-//    <button class="isd-terme" data-champ="auteur-acte|genreform" data-terme="…" data-champ-libelle="…"> ; la liste est
-//    tirée du TEI du tome (API DoTS, lu une fois par page), comparaison exacte du terme comme les champs de Pleade.
+// 3. Liste des notices d'un terme : un button.isd-terme liste, par période, les notices du tome dont le champ
+//    data-champ vaut exactement data-terme ; le TEI du tome est lu une fois par page.
 const teiCache = new Map()
 function lireTei (api, ressource) {
   if (!teiCache.has(ressource)) {
@@ -287,7 +262,7 @@ function noticesDuTerme (tei, champ, terme) {
     if (!groupes.length || groupes[groupes.length - 1].periode !== periode) groupes.push({ periode, notices: [] })
     groupes[groupes.length - 1].notices.push({
       id: n.getAttribute('xml:id'),
-      // « n° 3 bis », « notice non numérotée » : la valeur du champ, telle que la donne la notice (et l'ancien site)
+      // numéro tel que l'écrit la notice (« n° 3 bis », « notice non numérotée »)
       n: champDeNotice(n, 'Notice numéro') || ('n° ' + (n.getAttribute('n') || '')),
       regeste: champDeNotice(n, 'Regeste bref') || espaces((n.getElementsByTagName('head')[0] || {}).textContent),
       date: champDeNotice(n, 'Date revue par l’éditeur')
@@ -300,17 +275,14 @@ function marquerCourante () {
   document.querySelectorAll('#isd-resultats li a').forEach(a => a.classList.toggle('courante', a.dataset.ref === id))
   const c = document.querySelector('#isd-resultats li a.courante')
   const corps = c && c.closest('.isd-res-corps')
-  if (corps) { // la notice en cours reste visible dans la liste (seule la liste défile, pas la page)
+  if (corps) { // fait défiler la liste, et non la page, jusqu'à la notice en cours
     const r = c.getBoundingClientRect()
     const z = corps.getBoundingClientRect()
     if (r.top < z.top || r.bottom > z.bottom) corps.scrollTop += r.top - z.top - z.height / 3
   }
 }
-// Arrivée sur le mot (2026-12-01, Maxime : « ça renvoyait directement au mot ») : sur l'ancien site, une notice ouverte
-// depuis la liste arrivait avec le terme cherché surligné (ead-fragment.xsp?c=…&qid=… → span.pl-hilite ; le défilement
-// jusqu'au mot y était prévu mais ne marchait pas, « FIXME » de module-ead-xslt.js). Ici : tant que la liste est ouverte,
-// chaque notice affichée a ce terme surligné, et la page descend jusqu'à lui (après le placement de dots-vue sur la
-// notice, d'où le délai).
+// Tant que la liste est ouverte, le terme est surligné dans la notice affichée ; la page y descend
+// après un délai qui laisse dots-vue se placer sur la notice.
 let termeActif = null
 function surlignerTerme (racine, defiler) {
   document.querySelectorAll('button.isd-terme.isd-surligne').forEach(b => b.classList.remove('isd-surligne'))
@@ -371,23 +343,18 @@ if (!window.isdTermes) {
     }
   })
   window.addEventListener('popstate', () => setTimeout(marquerCourante, 50))
-  // chaque notice qui entre dans la page (ouverte depuis la liste, ou précédente/suivante) : terme surligné, page au mot
+  // chaque notice affichée : terme surligné et page descendue jusqu'à lui
   aLAffichage('article.isd-notice', a => surlignerTerme(a, true))
 }
 
-// 4. Exports EAD et PDF dans le panneau « Notice » de dots-vue (2026-12-01, Maxime : « l'export EAD et PDF dans la
-//    notice, pas ici dans Exports » : ils étaient une ligne « Exports » du texte de la notice). Le panneau décrit le
-//    tome (métadonnées DTS de ISD-volN) ; sa ligne « Exports » (TEI, HTML) reçoit en plus, quand une notice est
-//    affichée (?refId=…), l'EAD et le PDF de cette notice, puis l'EAD du tome entier. Les boutons sont ceux des blocs 1
-//    et 2 ; la notice visée est relue dans l'adresse au moment du clic (le panneau peut rester ouvert d'une notice à
-//    l'autre).
+// 4. Ligne « Exports » du panneau « Notice » de dots-vue : EAD et PDF de la notice affichée (blocs 1 et 2),
+//    puis EAD du tome entier ; la notice visée est lue dans l'adresse au moment du clic.
 const RE_ISD = /^ISD-vol\d$/
 function poserExports (tr) {
   const cle = tr.querySelector('.metadata-key')
   const ressource = ressourceCourante()
   if (!cle || espaces(cle.textContent) !== 'Exports' || !RE_ISD.test(ressource || '')) return
-  // la ligne « Exports » de dots-vue : un <td rowspan="N"> pour le libellé, puis une rangée par format (TEI, HTML) ;
-  // les exports de l'Inventaire sont deux rangées de plus après la dernière, le rowspan allongé d'autant
+  // ajoute deux rangées après les N rangées du <td rowspan="N"> du libellé et allonge le rowspan d'autant
   const cellule = cle.closest('td')
   const n = parseInt(cellule.getAttribute('rowspan') || '1', 10)
   let derniere = tr
@@ -422,7 +389,7 @@ function poserExports (tr) {
 if (!window.isdExports) {
   window.isdExports = true
   aLAffichage('.metadata-area tr', poserExports)
-  // avant les écouteurs des blocs 1 et 2 (phase de capture) : la notice visée est celle de l'adresse au moment du clic
+  // phase de capture, avant les blocs 1 et 2 : vise la notice de l'adresse au moment du clic
   document.addEventListener('click', event => {
     const b = event.target.closest('.isd-exports-unite button')
     if (!b) return

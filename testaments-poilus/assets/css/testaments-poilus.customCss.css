@@ -980,7 +980,7 @@
 /* Page d'un jour (jour-AAAA-MM-JJ) : le jour n'est pas un niveau d'édition (l'ajouter à editByCiteType
    vide la page du testament dessous), dots-vue y ajoute donc la TOC du reste du corpus. Elle est
    masquée dès que la page porte un testament. 2026-11-26 : la règle d'ici ne s'appliquait plus (la CSS de corpus
-   n'atteint plus .dots-ui depuis le 04/11) ; elle est dans le bloc 6 du JS commun (classe sans-sommaire-bas). */
+   n'atteint plus .dots-ui depuis le 04/11) ; elle est dans le script des Poilus (classe sans-sommaire-bas). */
 
 /* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
 #main #article {

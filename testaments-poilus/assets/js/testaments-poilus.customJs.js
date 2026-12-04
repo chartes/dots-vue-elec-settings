@@ -19,3 +19,12 @@ if (!document.getElementById('poilus-sans-image')) {
   ].join('\n')
   document.head.append(style)
 }
+
+// Le texte d'un testament porte la classe sans-sommaire-bas. Le sommaire de
+// DoTS Vue est en dehors de la portée de la feuille de style de la collection.
+if (!document.getElementById('poilus-sans-sommaire-bas')) {
+  const style = document.createElement('style')
+  style.id = 'poilus-sans-sommaire-bas'
+  style.textContent = '.document.wrapper:has(.sans-sommaire-bas) > .bottom-toc { display: none; }'
+  document.head.append(style)
+}

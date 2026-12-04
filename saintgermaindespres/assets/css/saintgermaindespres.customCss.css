@@ -171,9 +171,7 @@
 #main #article a.bookmark:hover { color: #5f004d; }
 
 /* ==== D14e-6 : les 64 images ====
-   2026-11-18 (Maxime) : plus d'agrandissement/réduction dans la page (<details> retiré de saintgermain.xsl) ;
-   chaque image sur Nakala est remplacée à l'affichage par la visionneuse TIFY (elec.customJs.js, bloc 5).
-   Sans script : l'image seule, à sa taille, bornée à la colonne (contre « img { max-height: 40vh } » de hteiml). */
+   Images affichées dans la colonne du texte, à leur taille dans la limite de la largeur disponible. */
 #main #article .sgdp-figure { display: block; margin: 1rem 0; }
 #main #article .sgdp-figure-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; }
 

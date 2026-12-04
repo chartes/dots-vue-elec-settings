@@ -51,7 +51,7 @@
     { "tabName": "Mentions légales", "compName": "about2" }
   ],
   "collectionCustomCss": "delescluze",
-  "collectionCustomJs": "elec",
+  "collectionCustomJs": "delescluze",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",

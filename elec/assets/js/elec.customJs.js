@@ -398,6 +398,23 @@ function poserCollid () {
 poserCollid()
 new MutationObserver(poserCollid).observe(document.head, { childList: true, subtree: true, characterData: true })
 
+const liensEditionDelescluze = new WeakMap()
+document.addEventListener('change', ({ target }) => {
+  if (!target.matches?.('[collid="delescluze"] #article .dl-mode')) return
+
+  const article = target.closest('#article')
+  const transcription = article.querySelector('.dl-mode-tr:checked')
+  article.querySelectorAll('a.linkToIndex, a.dl-renvoi, a.bibl').forEach(lien => {
+    if (transcription && lien.hasAttribute('href')) {
+      liensEditionDelescluze.set(lien, lien.getAttribute('href'))
+      lien.removeAttribute('href')
+    } else if (!transcription && liensEditionDelescluze.has(lien)) {
+      lien.setAttribute('href', liensEditionDelescluze.get(lien))
+      liensEditionDelescluze.delete(lien)
+    }
+  })
+})
+
 // 5. Visionneuse IIIF (TIFY, 2026-11-17) : une image marquée par la XSL (img.iiif-visionneuse, servie par
 //    un serveur d'images IIIF : …/iiif/<doi>/<sha1>/full/max/0/default.jpg, Saint-Germain-des-Prés et CID
 //    sur Nakala) est remplacée par TIFY, dans le corps du texte, à sa place.

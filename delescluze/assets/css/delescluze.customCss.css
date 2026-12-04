@@ -158,9 +158,8 @@
 #main #article:not(:has(.dl-mode-tr:checked)) a.noteref[href*="-app-"] { display: none; }
 #main #article:has(.dl-mode-tr:checked) .footnotes div.page,
 #main #article:has(.dl-mode-tr:checked) a.noteref[href*="-ed-note"] { display: none; }
-/* 2026-12-02 (réunion : « plus d'espacement avant et après l'appel de notes ») : la pastille de l'appel avait 4 px de
-   marge de chaque côté (en plus de son rembourrage) ; ramenée à 1 px. */
-#main #article a.noteref > sup { margin: 0 1px; }
+/* Même espacement que sur le site ÉLEC : 4 px autour de chaque appel. */
+#main #article a.noteref > sup { margin: 0 4px; }
 /* 2026-11-02 : le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes, comme dans les autres corpus. */
 #main #article .footnotes .underline { text-decoration: none; }
 
@@ -263,6 +262,18 @@
 /* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
 #main #article .add { text-decoration: none; }
 #main #article:has(.dl-mode-tr:checked) .add { display: none; }
+
+/* 2026-12-03 (parité ÉLEC, theme/delescluze.css) :
+   - Transcription : les noms ne renvoient plus à l'index (l'ancien site ne les liait qu'en Édition) ;
+   - note de l'auteur (« Écrit le 30 décembre 1851 ») dans l'en-tête de la lettre, plus en pied de page ;
+   - tableau barré : « (tableau barré) » en Édition, tableau barré en Transcription (classes reg / orig) ;
+   - commentaires éditoriaux « (mot ou passage supprimé, rendu illisible) ». */
+#main #article:has(.dl-mode-tr:checked) a:is(.linkToIndex, .dl-renvoi, .bibl) { color: inherit; text-decoration: none; cursor: text; }
+#main #article .authorExtraNote { display: block; }
+#main #article .authorExtraNote::before { content: "(Ajout postérieur : ) "; font-style: italic; }
+#main #article .footnotes aside.authorial { display: none; }
+#main #article div.dl-tableau-barre td, #main #article div.dl-tableau-barre th { text-decoration: line-through; }
+#main #article .editorialComment { color: #4A4A4A; font-style: italic; font-size: 80%; text-decoration: none; }
 
 /* Tableaux de comptes (.account) */
 #main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
@@ -510,14 +521,15 @@
 
 /* introduction-partie-4-2 à 4-5 : TEI reconverti le 29/10 depuis l'ancien site (tableaux, intertitres,
    figures à leur place, liens vers l'édition) ; tableaux et figures : règles plus haut (section 2). */
-/* introduction-partie-4-3 (« référence, affichage bibliographie bizarre ») : une référence en note est
-   un lien vers la bibliographie ; elle était tout entière en bleu souligné. Allure du module commun
-   bibliographie (auteur en petites capitales, titres en italique, texte en noir), le lien se signale
-   par un pointillé discret. */
+/* Les références bibliographiques dans les notes restent typographiées (petites capitales, italiques),
+   mais toute la référence est bleue et cliquable, jusqu'à la date. */
 [collid="delescluze"] .document-views #main #article .footnotes a.bibl {
   /* 2026-11-02 : même lien que partout ailleurs (bleu, filet pointillé) ; le noir détonnait */
   color: rgb(49, 91, 167) !important;
   text-decoration: none;
+}
+[collid="delescluze"] .document-views #main #article .footnotes a.bibl * {
+  color: rgb(49, 91, 167) !important;
 }
 [collid="delescluze"] #main #article .footnotes a.bibl .author { font-variant: small-caps; letter-spacing: .02em; }
 /* carnet1 (« propose un truc plus stylé niveau affichage Édition / Transcription ») : les deux boutons

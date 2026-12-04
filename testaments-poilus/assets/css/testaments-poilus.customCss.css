@@ -135,8 +135,15 @@
    Édition : rendu hteiml, repère de page en ligne (bloc B2 hteiml du 26/11, inchangé). */
 .document-area #article article.testament .tp-page-facs-lien { display: none; }
 .document-area #article .tp-lb-sp::before { content: " "; }
+/* 2026-12-03 (parité ÉLEC) : espace entre rature et ajout en Transcription (« dotation donation »), y compris hors subst ;
+   mot écrit en trop entre chevrons ; tiret d'un mot coupé par un saut de page ;
+   libellé de page séparé du texte en Édition (marge de .tp-pb-facs plus bas). */
+.document-area #article .tp-sp::before { content: " "; }
+.document-area #article .tp-mode-tr:checked ~ * del.tp-del + ins::before { content: " "; }
+.document-area #article .surplus::before { content: "‹"; }
+.document-area #article .surplus::after { content: "›"; }
 .document-area #article article.testament .tp-pb.tp-pb-facs { display: block; margin: 1em 0; }
-.document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0; }
+.document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0 .25em; }
 /* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » (05/11) */
 [collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div {
   max-width: 38rem; margin: 1.5rem auto 2rem; padding: 2.2rem 2.8rem 2.4rem;
@@ -957,8 +964,8 @@
    creusait un blanc entre « 19 » et « 1914, 2 août » (le <br> les met sur deux lignes). */
 [collid="testaments-poilus"] #article h2.tp-num { line-height: 1.15; }
 
-/* Date et lieu sont deux <span> collés dans le XSL : « 2 aoûtParis ». Une virgule les sépare. */
-[collid="testaments-poilus"] #article .tp-docDate .placeName::before { content: ", "; }
+/* Date et lieu : le séparateur « . » est posé par la XSL quand le TEI n'en a pas (2026-12-03 ; la virgule
+   en CSS donnait « 31 juillet. , Paris. » sur les testaments où le TEI a déjà le point). */
 
 /* Page « Le projet » : la signature (« Christine Nougaret et Florence Clavaud ») va à droite. */
 [collid="testaments-poilus"] #article .signed { text-align: right; }

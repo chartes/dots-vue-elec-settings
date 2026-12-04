@@ -119,6 +119,12 @@
 /* Notes et apparat suivent le texte : leur forme suit également le sélecteur du document. */
 #main #article:has(.dl-mode-tr:checked) .footnotes .reg { display: none; }
 #main #article:not(:has(.dl-mode-tr:checked)) .footnotes .orig { display: none; }
+/* Édition = notes de commentaire seules ; Transcription = notes d'apparat seules. */
+#main #article:not(:has(.dl-mode-tr:checked)) .footnotes p.apparatus,
+#main #article:not(:has(.dl-mode-tr:checked)) a.noteref[href*="-app-"] { display: none; }
+#main #article:has(.dl-mode-tr:checked) .footnotes div.page,
+#main #article:has(.dl-mode-tr:checked) a.noteref[href*="-ed-note"] { display: none; }
+#main #article a.noteref > sup { margin: 0 4px; }
 /* Le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes. */
 #main #article .footnotes .underline { text-decoration: none; }
 
@@ -219,6 +225,14 @@
 /* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
 #main #article .add { text-decoration: none; }
 #main #article:has(.dl-mode-tr:checked) .add { display: none; }
+
+/* Transcription : liens neutralisés (couplé à delescluze.customJs.js), note d'auteur en en-tête, tableau barré et commentaires éditoriaux. */
+#main #article:has(.dl-mode-tr:checked) a:is(.linkToIndex, .dl-renvoi, .bibl) { color: inherit; text-decoration: none; cursor: text; }
+#main #article .authorExtraNote { display: block; }
+#main #article .authorExtraNote::before { content: "(Ajout postérieur : ) "; font-style: italic; }
+#main #article .footnotes aside.authorial { display: none; }
+#main #article div.dl-tableau-barre td, #main #article div.dl-tableau-barre th { text-decoration: line-through; }
+#main #article .editorialComment { color: #4A4A4A; font-style: italic; font-size: 80%; text-decoration: none; }
 
 /* Tableaux de comptes (.account) */
 #main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
@@ -447,6 +461,9 @@
   /* même lien que partout ailleurs (bleu, filet pointillé) */
   color: rgb(49, 91, 167) !important;
   text-decoration: none;
+}
+[collid="delescluze"] .document-views #main #article .footnotes a.bibl * {
+  color: rgb(49, 91, 167) !important;
 }
 [collid="delescluze"] #main #article .footnotes a.bibl .author { font-variant: small-caps; letter-spacing: .02em; }
 /* Les deux boutons radio de chaque page (dl-mode-ed / dl-mode-tr) en sélecteur segmenté : segments accolés,

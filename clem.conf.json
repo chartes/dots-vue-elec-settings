@@ -1,13 +1,13 @@
 {
-  "collectionId": "CLEM",
+  "collectionId": "clem",
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "CLEM"
     },
     "pageHeader": {
+      "collectionBannerImg": "banner_clem.png",
       "collectionAltTitle": "Carmina latina epigraphica moderna",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "banner_clem.png"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "CLEM est une base des inscriptions latines poétiques de l'âge moderne, depuis le premier humanisme jusqu'à nos jours.",
@@ -16,28 +16,39 @@
     "listSection": {
       "displayMode": "list",
       "cardCollectionPerPage": 30,
+      "logo": "logo_CLEM.jpg",
       "browseButtonText": "Parcourir",
       "displaySort": ["CLEM_0001", "CLEM_0002", "CLEM_0003", "CLEM_0004", "CLEM_0005", "CLEM_0006", "CLEM_0007", "CLEM_0008", "CLEM_0009", "CLEM_0010", "CLEM_0011", "CLEM_0012", "CLEM_0013", "CLEM_0014", "CLEM_0015", "CLEM_0016"],
-      "openState": true,
-      "logo": "logo_CLEM.jpg"
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    { "tabName": "À propos", "compName": "about1" },
+    { "tabName": "Conventions éditoriales", "compName": "about2" }
+  ],
   "footerSettings": {
     "footerTitle": "CLEM",
-    "footerSubtitles": [],
-    "footerDescription": ""
+    "footerSubtitles": ["Édition par François Ploton-Nicollet"],
+    "footerDescription": "Le projet d'édition des Carmina latina epigraphica moderna a été développé par la Mission projets numériques de l'École nationale des chartes – PSL avec le soutien de Biblissima+. Biblissima+ bénéficie d’une aide de l'Etat gérée par l'ANR au titre du Programme d’investissements d’avenir intégré à France 2030, portant la référence ANR-21-ESRE-0005.",
+    "footerLogos": {
+      "biblissima": {
+        "imgName": "logo_biblissima_footer_white.png",
+        "href": "https://projet.biblissima.fr/",
+        "alt": "Biblissima+"
+      }
+    }
   },
   "tableOfContentsSettings": {
     "tableOfContentDepth": 1,
     "editByCiteType": ["Resource"
     ]
   },
-  "aboutPageSettings": [
-    { "tabName": "À propos", "compName": "about1" },
-    { "tabName": "Conventions éditoriales", "compName": "about2" },
-    null
-  ],
-  "collectionCustomCss": "CLEM",
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
+  "collectionCustomCss": "clem",
   "metadataDisplayOrder": [
       "dct:title",
       "dct:creator",
@@ -57,28 +68,25 @@
       "dct:relation",
       "dots:resourceIIIFManifest"
     ],
-    "metadataRename": {
-    "dct:title": "Titre",
-    "dct:creator": "Auteur",
-    "dct:created": "Date du document",
-    "dct:isVersionOf": "Version de",
-    "dct:language": "Langue",
-    "schema:contributor": "Collaborateurs",
-    "dct:source": "Source",
-    "dct:publisher": "Éditeur",
-    "dct:issued": "Date de publication",
-    "dct:bibliographicalCitation": "Citer",
-    "dct:coverage": "Période",
-    "dct:description": "Présentation",
-    "dct:license": "Licence",
-    "dct:rights": "Mentions de droits",
-    "dct:identifier": "Identifiant",
-    "dct:relation": "Voir aussi",
-    "dots:resourceIIIFManifest": "Manifeste IIIF",
-      "@id": "dts:id",
-      "@type": "dts:type"
+  "metadataRename": {
+      "dct:title": "Titre",
+      "dct:creator": "Auteur",
+      "dct:created": "Date du document",
+      "dct:isVersionOf": "Source",
+      "dct:language": "Langue",
+      "schema:contributor": "Collaborateurs",
+      "dct:source": "Source",
+      "dct:publisher": "Éditeur",
+      "dct:issued": "Date de publication",
+      "dct:bibliographicalCitation": "Citer",
+      "dct:coverage": "Couverture temporelle",
+      "dct:description": "Description",
+      "dct:license": "Licence",
+      "dct:rights": "Mentions de droits",
+      "dct:identifier": "Identifiant",
+      "dct:relation": "Voir aussi"
     },
-    "excludeMetadata": {
+  "excludeMetadata": {
       "onlyDeclared": false,
       "fields": [
         "@id",

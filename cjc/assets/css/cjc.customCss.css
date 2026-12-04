@@ -1,38 +1,23 @@
-/* CJC (Corpus Juris Civilis) — feuille en blocs (2026-10-28), écrite en partant du rendu hteiml nu
-   (transform/cjc.xsl) ; remplace le socle générique D12 posé le 2026-09-11 par dots-autopilot, le thème
-   de coloration syntaxique (hljs) et les règles de l'ancienne feuille XSL.
-   1. Couleurs du corpus
-   2. Historique ÉLEC : thème du site d'origine (josticeetplet/theme), limité à la zone de texte
-   3. Blocs hteiml génériques : notes de bas de page, apparat critique, bibliographie (identiques d'un corpus à l'autre)
-   4. Propre au projet
-   5. Mécanismes communs dots-vue : cibles d'ancre, page de titre, titres, liens, colonne, sommaire */
+/* CJC (Corpus Juris Civilis) — 1. couleurs ; 2. historique ÉLEC (josticeetplet/theme), limité à la zone de texte ;
+   3. blocs hteiml (notes, apparat, bibliographie) ; 4. propre au projet ; 5. mécanismes communs dots-vue */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* 1. COULEURS DU CORPUS */
 
-/* 2026-11-02 : violet ÉLEC (comme /elec, Bellelay, Du Bourg…) au lieu du rouge #8f0e21. */
+/* Violet ÉLEC */
 :root {
   --fill-color: #5f004d;
   --meta-area-fill-color: #e6e4e5;
 }
 
-/*=============================================================
- 2. HISTORIQUE ÉLEC (josticeetplet/theme_josticeetplet.css)
- =============================================================*/
+/* 2. HISTORIQUE ÉLEC (josticeetplet/theme_josticeetplet.css) */
 
-/* Images : 600 px au plus sur l'ÉLEC ; ici bornées aussi à la colonne. */
+/* Images : 600 px au plus, bornées à la colonne. */
 [collid="cjc"] #main #article img { max-width: min(600px, 100%); height: auto; }
-/* 2026-11-05 : la leçon de l'éditrice (type="gp", G. Pastore) n'est plus en bleu comme sur l'ÉLEC (Maxime : « passer en noir »). */
 
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
 
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) : bloc générique ; régler
+   les écarts dans le bloc « propre au projet ». */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -41,19 +26,16 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte : le retrait .5ex de html.css passe dans la marge ;
+   texte des notes aligné, avec ou sans signe de citation. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
   padding-left: 1.3em;
 }
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -76,18 +58,14 @@
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) : bloc générique ; même mise en page que les notes,
+   trait vertical au même endroit, lettre calée à droite juste avant. */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
-  /* 2026-11-12 (Maxime) : apparat dans un cadre grisé, séparé des notes, comme les Actes royaux du Poitou et les
-     Édits (fond de html.css de hteiml, posé ici : il ne vaut que pour section.footnotes). Remplace le fond retiré le 05/11. */
+  /* apparat dans un cadre grisé, séparé des notes (fond de html.css, limité ici à section.footnotes) */
   padding: 1em;
   background-color: #f3f4f6;
-  /* 2026-11-13 (Maxime : notes et apparat alignés, partout) : le cadre déborde à gauche de son retrait au lieu de
-     pousser son contenu ; lettres, trait et texte retombent sur la colonne des notes. */
+  /* le cadre déborde à gauche de son retrait : lettres, trait et texte s'alignent sur la colonne des notes */
   margin-left: -1em;
   line-height: 1.55;
 }
@@ -104,7 +82,7 @@
 .document-views #article .footnotes .apparatus span.note > a {
   position: absolute;
   right: calc(100% + .76em);
-  font-size: 1em;   /* 2026-11-13 : même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), pour garder la colonne alignée */
   color: var(--fill-color);
   font-weight: 700;
   text-decoration: none;
@@ -118,12 +96,8 @@
 .document-views #article .footnotes .apparatus .wit { font-family: inherit; }
 /* ==== fin bloc apparat ==== */
 
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
+/* ==== BLOC BIBLIOGRAPHIE (module bibliographie.xsl) : rubrique repliable « Titre (N) », une référence par ligne
+   entre deux filets, année en gris à droite, auteurs en petites capitales ; tailles de hteiml ==== */
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article details.biblio > summary {
   display: block;
@@ -193,9 +167,7 @@
 .document-views #article .biblio details.biblio { margin-left: 1.2rem; }
 /* ==== fin bloc bibliographie ==== */
 
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
+/* 4. PROPRE AU PROJET */
 
 /* Titres et espacements des pages de texte (modèle : CID, Arbrissel, Montferrand). */
 [collid="cjc"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
@@ -204,19 +176,14 @@
 [collid="cjc"] #main #article h4.head { font-size: 112%; }
 [collid="cjc"] #main #article :is(h2, h3, h4, h5, h6).head { font-weight: 900; line-height: 1.3; margin: 1.5rem 0 .75rem; padding-top: 0; }
 
-/* Hiérarchie des titres (2026-10-29, relecture de Maxime sur le Codi, l. 1 : « titres : homogénéiser, h1 puis h2
-   à h6 dans l'autre couleur, regarde les espacements ») : le niveau est corrigé dans cjc.xsl (modèle tei:head : un
-   titre de page en h1, ses sections en h2, puis h3…) ; les couleurs viennent du bloc commun « titres » (h1 violet,
-   h2 à h6 gris). Corps décroissants jusqu'à h6 (h4 à h6 étaient tous à 112 %), mêmes marges que la CID. */
+/* Hiérarchie des titres (niveaux fixés dans cjc.xsl, couleurs dans le bloc commun « titres ») :
+   corps décroissants jusqu'à h6. */
 [collid="cjc"] #main #article h5.head { font-size: 105%; }
 [collid="cjc"] #main #article h6.head { font-size: 100%; }
-/* Intitulé d'une liste (« Traits orientaux », « Légende ») : sorti en h6 par l'ancien modèle tei:head de cjc.xsl,
-   hors hiérarchie ; c'est désormais le p.list de hteiml (sans style) : gras gris, collé à sa liste. */
+/* Intitulé d'une liste (« Traits orientaux », « Légende » : p.list de hteiml, sans style) : gras gris, collé à sa liste. */
 [collid="cjc"] #main #article div.list > p.list { margin: .9rem 0 .3rem; text-indent: 0; font-weight: 700; color: #585858; }
 
-/* Numéro collé à son intitulé dans les titres (« 1.Graphies », « [3.1]Ici dit des jugemanz ») : hteiml
-   sort le numéro dans un b.label, et le texte qui suit n'a pas de blanc (168 cas sur la seule édition du
-   livre 3, 5 seulement en ont un). Même écart que devant les libellés en p.label plus haut. */
+/* Numéro collé à son intitulé dans les titres (b.label de hteiml, sans blanc après) : écart rendu en CSS. */
 [collid="cjc"] #main #article .head > b.label { margin-right: .4em; }
 /* Titre de Jostice et plet (section.front) : sans le cadre gris de hteiml, comme la CID. */
 [collid="cjc"] #main #article article.text > section.front {
@@ -228,7 +195,7 @@
 /* Paragraphes (§) de Jostice et plet : hteiml ferme chaque section du corps par un filet et 3 em de
    blanc ; ici les § se suivent, comme sur l'ÉLEC. */
 [collid="cjc"] #main #article .body > .div { border-bottom: none; }
-/* Les sections emboîtées (§ > leçon gp) cumulaient le retrait haut et bas de html.css (16 + 20 px chacune). */
+/* Sections emboîtées (§ > leçon gp) : sans le retrait haut et bas de html.css, qui se cumule. */
 [collid="cjc"] #main #article .body section.div { padding-top: 0; padding-bottom: 0; }
 /* Source latine (« Traduit du Dig., liv. 4… ») : ligne sans puce. */
 [collid="cjc"] #main #article .div.original ul.listWit { margin-left: 0; padding-left: 0; }
@@ -239,24 +206,19 @@
 /* Repère d'article ([2.1.1], [1.pr.0]) en tête de paragraphe : gras discret, gris. */
 [collid="cjc"] #main #article p > b.label:first-child { color: #585858; }
 
-/* Subdivisions numérotées en liste (cjc.xsl, 2026-10-29 : un <p class="repere"> par repère [pr.], [1], [3.1]…) :
-   une ligne par subdivision, repère en tête, retrait suspendu pour que les numéros s'alignent. */
+/* Subdivisions numérotées (p.repere de cjc.xsl) : une ligne par subdivision, repère en tête,
+   retrait suspendu pour aligner les numéros. */
 [collid="cjc"] #main #article p.repere { text-indent: -1.5em; padding-left: 1.5em; margin: 0 0 .9em; line-height: 1.6; }
 [collid="cjc"] #main #article p.repere b.label { margin-right: .3em; color: #585858; }
 /* Lettres développées des abréviations (spécimens des notices) : italique, sans crochets ; romain dans un passage
    déjà en italique (citation latine soulignée, titre). */
 [collid="cjc"] #main #article :is(i, em, cite, .foreign, .title) i.ex { font-style: normal; }
 
-/* Apparat (2026-10-29, relecture de Maxime sur l'app5 du Codi, l. 3 : « espace » ; entrée affichée « santance]
-   fermance exponctué, santance ajouté H . ») : le bloc générique « apparat » met un blanc après CHAQUE élément de
-   l'entrée (.apparatus * ::after), utile au rendu hteiml nu ; or cjc.xsl compose lui-même ses entrées, blancs compris
-   (« lemme] leçon sigle », « ; », « : »). Le blanc ajouté tombait devant la ponctuation (« H . », « H , supprimé »,
-   « de edendo ] », « P +] », 1 800 cas sur le rendu servi) ou coupait les mots (lettres développées « n ce »,
-   lettrine « L i »). Retiré dans la CJC ; le crochet du lemme (.lem::after) reste. */
+/* Apparat : cjc.xsl compose ses entrées blancs compris ; le blanc du bloc générique (.apparatus * ::after)
+   est retiré, sauf le crochet du lemme (.lem::after). */
 [collid="cjc"] #main #article .footnotes .apparatus :not(.lem)::after { content: none; }
 
-/* Notes en liste continue, comme sur l'ÉLEC (règle de Maxime, 28/10) : hteiml les regroupe par page de
-   l'imprimé ou par folio (div.page + repère « p. 1 ») ; on retire le regroupement. */
+/* Notes en liste continue : sans le regroupement de hteiml par page ou folio (div.page, repère « p. 1 »). */
 [collid="cjc"] #main #article .footnotes div.page { display: contents; }
 [collid="cjc"] #main #article .footnotes .note-page { display: none; }
 
@@ -287,7 +249,7 @@
 [collid="cjc"] #main #article .ms-intitule { font-variant: small-caps; font-weight: 700; color: #444; }
 [collid="cjc"] #main #article :is(.handDesc, .decoNote) p { text-indent: 0; margin: 0 0 .5rem; }
 [collid="cjc"] #main #article .decoNote { margin: 0 0 .75rem; }
-/* Contenu : groupes d'items puis grille Locus / Incipit (feuille d'août 2026) */
+/* Contenu : groupes d'items puis grille Locus / Incipit */
 [collid="cjc"] #main #article section.msItem { margin: 0 0 1.25rem; }
 [collid="cjc"] #main #article section.msItem section.msItem { margin-left: 1rem; }
 [collid="cjc"] #main #article p.msItem-titre { margin: .75rem 0 .4rem; font-weight: 700; text-indent: 0; }
@@ -322,18 +284,10 @@
 [collid="cjc"] #main #article .stemma .stemma-noeud { font-style: italic; }
 [collid="cjc"] #main #article .stemma.extant > .stemma-noeud { font-style: normal; font-weight: 700; }
 
-/*=============================================================
- 5. MÉCANISMES COMMUNS DOTS-VUE
- =============================================================*/
+/* 5. MÉCANISMES COMMUNS DOTS-VUE */
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre (bloc commun) : cible en jaune puis fondu ; classe cible-arrivee posée par
+   elec.customJs.js, sauf sur un titre ou depuis le sommaire ; ligne de tableau : ses cellules ; details : son résumé ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: #fbeeb8; }
   100%    { background-color: transparent; }
@@ -352,8 +306,7 @@
 .toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
 /* ==== fin arrivée sur une ancre ==== */
 
-/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert
-   sans refId) : même bloc que la CID, Montferrand, les chroniques latines, Du Bourg et Arbrissel ;
+/* Page de titre (teiHeader2html.xsl, servie par /cover sans refId) : bloc commun aux corpus ;
    lignes « Manuscrit » et « Édition imprimée » (p.source). */
 #main #article .titlestmt {
   max-width: 42rem;
@@ -386,33 +339,28 @@
 }
 #main #article .titlestmt .subtitle { text-align: center; text-indent: 0; font-style: italic; color: #555; margin: 0 0 1rem; }
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES : h1 en violet, h2 à h6 en gris ; couleur seule, !important pour primer
+   sur les couleurs de titre des corpus ==== */
 .document-views #article h1 { color: #5f004d !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
 /* ==== fin bloc titres ==== */
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
-.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; a.pb, a.noteref, a.bookmark
+   et noms liés à l'index (a.persName, a.placeName, a.rs) gardent la couleur du corpus ==== */
+.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: var(--fill-color) !important; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
 
-/* Colonne de texte sur une page COQUILLE (le `liber` du CJC, qui ne rend que son titre et la liste de
-   ses titres) : la rangée se rétractait sur la largeur du titre (65 px mesurés le 2026-09-12,
-   « Livre I » coupé en deux lignes). Repris du socle D12 retiré. */
+/* Colonne de texte sur une page coquille (le `liber`, qui ne rend que son titre et la liste de ses titres) :
+   la rangée prend toute la largeur au lieu de se rétracter sur le titre. */
 .document-area .wrapper > .row {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-/* Volet Mirador en mode texte (2026-09-11, D7, même correctif que saintgermaindespres) : le volet
-   invisible restait dans le flux et faisait défiler la page de travers. */
+/* Volet Mirador en mode texte : sorti du flux, pour que le volet invisible ne fasse pas défiler la page. */
 .text-mode #mirador-view {
   position: absolute;
   left: 0;
@@ -421,8 +369,8 @@
   pointer-events: none;
 }
 
-/* Sommaire : titres longs (rubriques du Code, du Digeste) tronqués À L'AFFICHAGE sur deux lignes
-   (D42, 2026-09-14) ; le texte complet reste dans le DOM. Ne pas élargir ce sélecteur. */
+/* Sommaire (D42) : titres longs (rubriques du Code, du Digeste) tronqués à l'affichage sur deux lignes ;
+   le texte complet reste dans le DOM. Ne pas élargir ce sélecteur. */
 #toc-tree a.toc-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -432,41 +380,39 @@
   overflow-wrap: anywhere;
 }
 
-/* Page de titre d'une ressource (édition ou notice) : dots-vue ajoute dessous la liste des unités
-   (#article.bottom-toc, niveau 0) ; le sommaire est déjà à gauche. Masquée seulement sous une page de titre
-   (.titlestmt), comme dans la CID ; les pages de regroupement gardent leur liste. */
+/* Liste des unités (#article.bottom-toc) masquée sous la page de titre d'une ressource (.titlestmt),
+   le sommaire étant à gauche ; les pages de regroupement gardent leur liste. */
 [collid="cjc"] .document.wrapper:has(.titlestmt) > #article.bottom-toc { display: none; }
 
 /* Textes liminaires (<front> : principes d'édition, présentation) : hteiml les met sur fond gris avec un retrait
    (section.front) ; texte ordinaire, comme le reste des pages (même règle que les cartulaires). */
 [collid="cjc"] #main #article section.front { background: none; padding: 0; }
 
-/* 2026-10-29 : repères de folio de l'édition (.pb « [f. 31v] ») dans la marge de gauche, à la hauteur de la ligne
-   où ils tombent (position absolue sans « top » : la ligne reste celle du texte), comme dans les cartulaires.
-   Sur petit écran, pas de marge : ils restent dans le texte. Repères sans image : span.pb, plus de lien (cjc.xsl) ;
-   colonnes des éditions foliotées par <cb> : span.pb.cb (« [f. 6a] »). */
+/* Repères de folio (span.pb, span.pb.cb) dans la marge de gauche, à la hauteur de leur ligne (absolu sans top) ;
+   sur petit écran, dans le texte. */
 [collid="cjc"] #main #article *:has(> .pb) { position: relative; }
 [collid="cjc"] #main #article span.pb { color: #8a8a8a; cursor: default; }
 @media (min-width: 769px) {
   [collid="cjc"] #main #article .pb { position: absolute; left: auto; right: calc(100% + .8rem); margin: 0; text-indent: 0;
     white-space: nowrap; font-size: .8rem; line-height: inherit; }
-  /* 2026-10-29 : l'ancien décalage de 1,5 em pour p.repere faisait chevaucher le repère et le numéro [1.2.6] mis en
-     retrait négatif (Codi) : la marge se mesure du bord du paragraphe, retrait compris. */
 }
 @media (max-width: 768px) {
   [collid="cjc"] #main #article .pb { margin: 0 .25em; font-size: .8rem; }
 }
-/* 2026-10-29 : leçon qui porte une infobulle (<choice> : leçon du manuscrit, de l'édition Olivier-Martin, correction) :
-   soulignement pointillé discret, pour qu'on sache qu'il y a quelque chose à survoler. */
+/* Leçon à infobulle (<choice>) : soulignement pointillé discret, qui signale le survol. */
 [collid="cjc"] #main #article span.choice[title] { text-decoration: underline dotted #b0a89f; text-underline-offset: .2em; cursor: help; }
 
-/* Relecture du 30/10 (page de comparaison avant/après) : rubriques des incipit en italique (proposition B) */
+/* Rubriques des incipit en italique */
 [collid="cjc"] #article .rubric { font-style: italic; }
 
-/* Relecture du 30/10 : réclame en bas de page (fw catchword) : « [réclame : …] » en gris, plus petit */
+/* Réclame en bas de page (fw catchword) : en gris, plus petit */
 [collid="cjc"] #article .reclame { color: #8a8a8a; font-size: .85em; }
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte */
 #main #article {
   line-height: 28px;
+}
+
+header.front {
+  border: 0px;
 }

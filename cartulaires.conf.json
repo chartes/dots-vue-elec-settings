@@ -5,23 +5,20 @@
       "collectionShortTitle": "Cartulaires"
     },
     "pageHeader": {
+      "collectionBannerImg": "banner_cartulaires.png",
       "collectionAltTitle": "Cartulaires numérisés d'Île-de-France",
-      "aboutButtonText": "À propos",
-      "aboutOpenState": true,
-      "collectionBannerImg": "banner_cartulaires.png"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
-      "customCollectionDescription": {
-        "compName": "HomePageContent"
-      }
+      "customCollectionDescription": ""
     },
     "listSection": {
       "displayMode": "mixed",
       "cardCollectionPerPage": 30,
       "logo": "logo_cartulaires.png",
       "browseButtonText": "Découvrir la collection",
-      "displaySort": ["saint-denis-cartulaire-blanc", "diocese-beauvais", "diocese-bourges", "diocese-chartres", "diocese-orleans", "diocese-paris", "diocese-rouen", "diocese-senlis", "diocese-soissons", "cartulaires_index", "NDCH-EG", "NDMA-AB", "STEP-AB", "SMMI-AB", "SCOR-EG", "CGPA-RE", "HDPAR-HD", "NDMT-AB", "NDRC-AB", "NDPA-EG", "NDPR-AB", "SAPC-AB", "SGDP-AB", "SGLY-PR", "SMPA-AB", "SMCP-PR", "SMPA-EG", "SSCO-AB", "SGPA-AB", "NDVC-AB", "HDPO-HD", "MAUB-AB", "SMPO-AB", "VNDP-AB", "SCHA-PR", "SCCO-AB", "saint-denis-site", "cartulaire-blanc", "cartulaire-blanc-edition", "cartulaire-blanc-images", "cartulaire-blanc-index", "cartulaire-blanc-actes", "beaurain", "dugny", "pierrefitte", "rueil", "saint-martin", "tremblay", "ully", "inventaire-general", "inventaire-introduction", "ISD-vol1", "ISD-vol2", "ISD-vol3", "inventaire-images", "inventaire-index"],
+      "displaySort": ["saint-denis-cartulaire-blanc", "diocese-beauvais", "diocese-bourges", "diocese-chartres", "diocese-orleans", "diocese-paris", "diocese-rouen", "diocese-senlis", "diocese-soissons", "cartulaires_index", "NDCH-EG", "NDMA-AB", "STEP-AB", "SMMI-AB", "SCOR-EG", "HDPAR-HD", "NDMT-AB", "NDRC-AB", "NDPA-EG", "NDPR-AB", "SAPC-AB", "SGDP-AB", "SGLY-PR", "SMPA-AB", "SMCP-PR", "SMPA-EG", "SSCO-AB", "SGPA-AB", "NDVC-AB", "HDPO-HD", "MAUB-AB", "SMPO-AB", "VNDP-AB", "SCHA-PR", "SCCO-AB", "saint-denis-site", "cartulaire-blanc", "cartulaire-blanc-edition", "cartulaire-blanc-images", "cartulaire-blanc-index", "cartulaire-blanc-actes", "beaurain", "dugny", "pierrefitte", "rueil", "saint-martin", "tremblay", "ully", "inventaire-general", "inventaire-introduction", "ISD-vol1", "ISD-vol2", "ISD-vol3", "inventaire-images", "inventaire-index"],
       "openState": true,
       "columns": [
         {
@@ -49,6 +46,16 @@
       ]
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Un corpus géographiquement homogène",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Une lecture critique et croisée",
+      "compName": "about2"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Cartulaires numérisés d’Île-de-France",
     "footerSubtitles": [
@@ -70,30 +77,18 @@
     "editByCiteType": [
       "partie",
       "acte",
-      "notice",
-      "lettre"
+      "notice"
     ],
     "countByCiteType": []
   },
   "documentPageSettings": {
-    "metadataTabLabel": "Notice bibliographique"
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Un corpus géographiquement homogène",
-      "compName": "about2"
-    },
-    {
-      "tabName": "Une lecture critique et croisée",
-      "compName": "about3"
-    }
-  ],
   "collectionCustomCss": "cartulaires",
-  "collectionCustomJs": "cartulaires",
   "collectionCustomFonts": "cartulaires",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
+  "collectionCustomJs": "cartulaires",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -102,8 +97,6 @@
     "dct:created",
     "schema:isBasedOn",
     "schema:exampleOfWork",
-    "schema:about",
-    "dct:relation",
     "schema:temporalCoverage",
     "dct:language",
     "schema:publisher",
@@ -127,8 +120,6 @@
     "dct:license": "Licence",
     "dct:rights": "Mentions de droits",
     "schema:exampleOfWork": "Notice",
-    "schema:about": "Sujet",
-    "dct:relation": "Voir aussi",
     "schema:temporalCoverage": "Période",
     "schema:encoding": "Exports"
   },
@@ -144,6 +135,8 @@
     }
   ],
   "searchConfig": {
+    "target": "fragment",
+    "include": { "citeTypes": ["partie", "acte"] },
     "facets": [
       {
         "key": "dublinCore.creator",
@@ -218,6 +211,24 @@
       {
         "key": "extensions.temporalCoverage",
         "enabled": false
+      }
+    ],
+    "countLabel": { "singular": "passage", "plural": "passages" },
+    "columns": [
+      {
+        "key": "resource",
+        "label": "Document",
+        "width": "3fr"
+      },
+      {
+        "key": "dublinCore.title",
+        "label": "Titre",
+        "width": "1fr"
+      },
+      {
+        "key": "dublinCore.date",
+        "label": "Date",
+        "type": "date"
       }
     ]
   }

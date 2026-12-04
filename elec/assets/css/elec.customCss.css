@@ -1,9 +1,4 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color schema of the collection elec and its children (CSS variables) */
 
 /* Using css variables */
 :root {
@@ -11,12 +6,7 @@
   --meta-area-fill-color: #e6e4e5;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — CSS of specific HTML elements of the collection elec and its children */
 .about > h1 {
   font-style: italic !important;
 }
@@ -26,12 +16,7 @@ button {
   }
 }
 
-/*=============================================================
- PART 3
- Updating the css of the DTS API tei response for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 3 — CSS of the DTS API TEI response of the collection elec and its children */
 .document-views > * {
   .row:not(.remove-bottom-padding):not(.bottom-toc) {
     & tei > div {
@@ -108,62 +93,4 @@ button {
   span.left {
     font-weight: bold !important;
   }
-}
-
-
-/* --------------------------------------------------------------------------
-   Volet Mirador en mode texte (2026-09-11, D7 — même correctif que
-   saintgermaindespres.customCss.css, section 8) : dans DocumentPage.vue,
-   `#mirador-view { position: relative }` l'emporte sur
-   `.text-mode .mirador-view { position: absolute; visibility: hidden }` ;
-   le volet invisible restait dans le flux (page de 2469 px pour 1280) et son
-   marginTop « sticky » faisait défiler la page de travers.
-   -------------------------------------------------------------------------- */
-
-.text-mode #mirador-view {
-  position: absolute;
-  left: 0;
-  top: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* D11 retiré (2026-11-02) : sommaire des enfants de dots-vue tel quel, comme les autres corpus. */
-
-/* ============================================================================
-   D42 (2026-09-14) — Sommaire : titres longs, troncature d'AFFICHAGE.
-
-   POURQUOI
-   --------
-   Certains libellés de sommaire sont longs parce que le texte de l'éditeur
-   l'est : l'analyse d'un acte, une rubrique médiévale, le résumé d'un
-   testament. Les amputer dans le registre de fragments serait mutiler la
-   donnée. On les tronque donc À L'AFFICHAGE, sur deux lignes.
-
-   Le texte complet reste dans le DOM : il est sélectionnable, trouvable par
-   la recherche du navigateur, et lu en entier par les lecteurs d'écran.
-   Rien n'est perdu, seule la hauteur de la ligne du sommaire est bornée.
-
-   PORTÉE — délibérément étroite
-   -----------------------------
-   `#toc-tree a.toc-title` : l'ancre de titre de l'arbre du sommaire émis par
-   TOC.vue, et rien d'autre. Pas de sélecteur sur `a`, `li`, `.tree` ni
-   `.container`, qui servent ailleurs dans la page.
-
-   `display:-webkit-box` est requis par `-webkit-line-clamp` ; l'ancre est un
-   enfant de `.li.container{display:flex}` et reste donc un élément de flex.
-   Les navigateurs sans line-clamp affichent le titre entier : dégradation
-   sans casse.
-
-   NE PAS élargir ce sélecteur : une règle trop large a déjà cassé un autre
-   corpus sur ce projet.
-   ============================================================================ */
-
-#toc-tree a.toc-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
 }

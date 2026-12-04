@@ -1,21 +1,11 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection dubourg
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — couleurs de la collection (variables CSS) */
 
 /* Using css variables */
 :root {
   --fill-color: #5f004d;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection dubourg
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — règles propres aux éléments HTML de la collection */
 #main #article {
   text-align: justify;
 }
@@ -24,6 +14,9 @@
    bleu par défaut du navigateur. */
 #main #article a {
   color: var(--fill-color);
+}
+#main #article a.noteref {
+  text-decoration: none;
 }
 
 /* Les noms reliés à l'index restent à la couleur du texte
@@ -41,7 +34,7 @@
   margin-bottom: 2em;
 }
 
-/* Paragraphes de la transcription en alinéa, espacés comme sur l'ÉLEC. */
+/* Paragraphes de la transcription : alinéa et espacement. */
 #main #article p.transcription {
   text-indent: 35px;
   margin: 1em 0;
@@ -58,34 +51,42 @@
   margin: 0;
 }
 
-/* Vedettes des index en petites capitales : la feuille historique le faisait par un
-   style en ligne sur <name>. */
+/* Vedettes des index en petites capitales. */
 #main #article span.index-name {
   font-variant: small-caps;
 }
-/* Notices des index alignées sous la vedette, sans l'alinéa de hteiml (comme sur l'ÉLEC). */
+/* Notices des index alignées sous la vedette, sans l'alinéa de hteiml. */
 #main #article #index-person li p,
 #main #article #index-place li p {
   text-indent: 0;
 }
 
-/* Analyse de la lettre : la feuille historique écrit ses articles en <i> à la suite ; sur
-   l'ÉLEC, une espace venait de l'indentation du HTML, que indent="no" supprime. */
+/* Analyse de la lettre : espace entre deux <i> consécutifs, absente du HTML produit avec
+   indent="no". */
 #main #article section.front p > i + i::before {
   content: " ";
 }
-/* 2026-10-15 : l'analyse n'a pas d'alinéa, comme sur l'ÉLEC (un simple <p> : Diple ne mettait
-   de retrait qu'aux p.indent) ; celui de hteiml la décalait par rapport au titre et à la date. */
+/* Analyse de la lettre sans alinéa, alignée sur le titre et la date. */
 #main #article section.front > p:not(.date) { text-indent: 0; }
 
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* Notes : plus près du texte (hteiml : 43 px de marge et 16 px de retrait au-dessus),
+   séparées par un court filet gris. */
+#main #article section.footnotes {
+  margin-top: 1.5em;
+  padding-top: 0;
+}
+#main #article section.footnotes::before {
+  content: "";
+  display: block;
+  width: 15%;
+  margin-bottom: 1em;
+  border-top: 1px solid #999;
+}
+
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique commun aux corpus à notes ; les écarts se règlent dans le bloc propre au projet. */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -94,51 +95,36 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (html.css : .5ex de retrait en haut et en bas de chaque
+   note) ; texte des notes aligné, avec ou sans signe de citation avant lui. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
   padding-left: 1.3em;
 }
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
-.document-views #article .footnotes :is(aside, div).note { position: relative; }
+/* Numéro calé pour finir là où finissent les lettres de l'apparat. */
 .document-views #article .footnotes :is(aside, div).note a.noteback {
-  position: absolute;
-  right: calc(100% + .76em);
-  margin: 0;
-  font-family: inherit;
-  font-size: 1em;
+  margin-left: calc(-7ex - .68em);
+  font-size: 0.9em;
+  color: var(--fill-color);
   font-weight: 700;
   line-height: 1.25;
 }
-.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
-  width: 1.6em;
-  text-align: left;
-  color: #5f004d !important;
-}
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+/* Survol du numéro : seul le chiffre est souligné, pas toute la boîte (html.css). */
 .document-views #article .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
 }
 /* ==== fin bloc notes ==== */
 
+/* Le filet court et gris défini plus haut remplace la barre du bloc générique. */
+#main #article section.footnotes::before { height: 0; background: none; }
 
+/* 4. PROPRE AU PROJET */
 
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
-
-/* hteiml met tout <front> sur fond gris (en-tête des lettres) : fond blanc.
-   2026-10-14 : sans le cadre, ses marges et son retrait intérieur (html.css) laissaient un
-   grand blanc au-dessus du titre et sous les témoins, et décalaient titre et analyse de
-   20 px par rapport au texte de la lettre : on les resserre. */
+/* <front> (en-tête des lettres) : fond blanc, cadre pointillé, marges et retraits de html.css
+   resserrés pour aligner titre et analyse sur le texte de la lettre. */
 #main #article section.front {
   background-color: #fff;
   margin: 0 0 1.5em;
@@ -158,13 +144,10 @@
 #main #article section.front ul.listWit {
   margin: .5em 0;
 }
-/* 2026-10-15 : plus d'air entre le titre de la lettre et sa date (17px, la marge du h1) : autant
-   qu'entre la date et l'analyse. */
+/* Écart entre le titre de la lettre et sa date égal à celui entre la date et l'analyse. */
 #main #article section.front > h1.head + p.date { margin-top: 2rem; }
-/* Signature d'une présentation (« Olivier Poncet, École nationale des chartes-Paris », page
-   Great Bible), 2026-10-15 : dots-vue rend cette page en sommaire (.dots-ui), et ses règles de
-   page d'accueil d'un document (main.css : .dots-ui .byline { text-align: left; margin: 25px 0
-   90px }) écrasaient celles de hteiml. On rend celles de hteiml : à droite, en retrait. */
+/* Signature d'une présentation : à droite, en retrait ; l'emporte sur main.css
+   (.dots-ui .byline), appliqué aux pages que dots-vue rend en sommaire. */
 #main #article .byline {
   margin: 4ex 0 0 var(--double-indent, 10%);
   text-align: right;
@@ -176,25 +159,22 @@
   padding-top: 0;
 }
 
-/* Titre d'une page de partie (« Enquête sur la Great Bible ») : dots-vue affiche ces pages
-   comme un sommaire, sous .dots-ui, dont la remise à zéro (:where(.dots-ui) h1) ramène les
-   titres au corps du texte. On leur rend la taille des titres de hteiml. */
+/* Titre h1 des pages de partie, affichées en sommaire sous .dots-ui : taille des titres de
+   hteiml, que la remise à zéro :where(.dots-ui) h1 ramène au corps du texte. */
 #main #article h1.head {
   font-size: 160%;
   font-weight: 900;
   color: var(--fill-color);
 }
-/* Sous-titres d'une page de partie (2026-10-14) : titre de la présentation et des lettres
-   en h2, un cran sous le h1. */
+/* Sous-titres d'une page de partie (présentation, lettres) en h2, un cran sous le h1. */
 #main #article h2.head {
   margin: 1.5em 0 0.75em;
   font-size: 125%;
   font-weight: 700;
   color: #585858;
 }
-/* Ces mêmes pages (parties, présentation de l'index) perdent aussi toutes leurs marges :
-   on rend un espace autour des titres et entre les paragraphes. Les lettres, qui ne sont
-   pas sous .dots-ui, ne sont pas touchées. */
+/* Pages sous .dots-ui (parties, présentation de l'index) : espace autour des titres et entre
+   les paragraphes ; les lettres, hors .dots-ui, ne sont pas concernées. */
 #main #article h1.head {
   margin: 1.5em 0 0.75em;
 }
@@ -205,22 +185,18 @@
   margin: 0 0 0.6em;
 }
 
-/* Index : à l'arrivée par un renvoi du texte, le nom de la fiche visée est surligné en jaune,
-   comme dans Montferrand (.dots-target : posée par dots-vue sur une URL à ancre ouverte à froid). */
+/* Index : nom de la fiche visée par un renvoi surligné en jaune (.dots-target : posée par
+   dots-vue sur une URL à ancre ouverte à froid). */
 #main #article li:target > .index-name,
 #main #article li.dots-target > .index-name {
   background-color: #fbeeb8;
 }
 
-/* ==========================================================================
-   Index des personnes : tableau triable et filtrable (2026-10-13)
-   Le HTML vient de dubourg.xsl (module commun tableau-filtrable.xsl : classes tf-*,
-   table.dub-tableau). Reprise des règles de Montferrand (.mf-tableau), scopées ici à
-   #main #article. Le comportement (tri, filtres, CSV, renvois) est dans le script du corpus.
-   ========================================================================== */
+/* ==== Index des personnes : tableau triable et filtrable (dubourg.xsl, classes tf-*,
+   table.dub-tableau) ; tri, filtres, CSV et renvois dans le script du corpus ==== */
 
-/* dots-vue met les tableaux en display:block + overflow-x:scroll : on rend à la table
-   son modèle de table, pour que l'en-tête collant puisse coller. */
+/* dots-vue met les tableaux en display:block + overflow-x:scroll : la table retrouve son
+   modèle de table, pour que l'en-tête puisse coller. */
 #main #article .dub-tableau-cadre {
   margin: 1.2rem 0 2rem;
 }
@@ -258,9 +234,8 @@
   background: #f4f1ee;
   vertical-align: bottom;
 }
-/* Une entrée désignée (renvoi depuis le texte) est placée sous le haut de l'écran : l'en-tête
-   cesse de coller tant qu'un élément du tableau porte dots-target ; un tri le libère. Après un
-   renvoi « voir » (.tf-par-voir posé par le script), la barre des filtres reste. */
+/* Entrée désignée par un renvoi : l'en-tête cesse de coller tant qu'un élément porte
+   dots-target (un tri le libère) ; après un renvoi « voir » (.tf-par-voir), la barre des filtres reste. */
 #main #article .dub-tableau:has(.dots-target):not(.tf-par-voir) thead {
   position: static;
 }
@@ -338,7 +313,7 @@
 #main #article .dub-tableau td.dub-c-lettres a:hover { text-decoration: underline; text-underline-offset: 3px; }
 #main #article .dub-tableau td a.tf-voir { color: #315BA7; }
 
-/* Écran étroit : le tableau défile de côté dans son cadre (l'en-tête ne colle plus). */
+/* Écran étroit : le tableau défile de côté dans son cadre, sans en-tête collant. */
 @media (max-width: 760px) {
   #main #article .dub-tableau-cadre { overflow-x: auto; }
   #main #article table.dub-tableau { min-width: 40rem; }
@@ -416,39 +391,10 @@
   color: #77706a;
 }
 
-/*=============================================================
- 5. MÉCANISMES COMMUNS DOTS-VUE
- =============================================================*/
-
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
-@keyframes elec-cible {
-  0%, 60% { background-color: #fbeeb8; }
-  100%    { background-color: transparent; }
-}
-#main #article .cible-arrivee,
-#main #article tr.cible-arrivee > td,
-#main #article details.cible-arrivee > summary { animation: elec-cible 3s ease-out 1; }
-@media (prefers-reduced-motion: reduce) {
-  #main #article .cible-arrivee,
-  #main #article tr.cible-arrivee > td,
-  #main #article details.cible-arrivee > summary { animation: none; outline: 2px solid #fbeeb8; }
-}
-#main #article :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
-.toc-aside-is-opened #main #article .cible-arrivee,
-.toc-aside-is-opened #main #article tr.cible-arrivee > td,
-.toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
-/* ==== fin arrivée sur une ancre ==== */
+/* 5. MÉCANISMES COMMUNS DOTS-VUE */
 
 /* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est
-   ouvert sans refId) : reprise de la page de garde de Montferrand et des chroniques
-   latines, à la couleur du corpus. */
+   ouvert sans refId), à la couleur du corpus. */
 #main #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -490,19 +436,8 @@
   margin-top: 0.5rem;
 }
 
-/* ==== Tableau filtrable : texte des cellules et petit écran (2026-10-13 ; 2026-10-14) ====
-   Bloc commun à tous les tableaux tf-* (module tableau-filtrable.xsl), identique dans la
-   CSS de chaque corpus qui en a. Deux ids en tête de sélecteur : il l'emporte sur les
-   règles propres au corpus.
-   - Paragraphes dans une cellule : ni justifiés ni en retrait (une colonne étroite
-     justifiée ouvre de grands blancs entre les mots).
-   - Petit écran, sur le modèle de la recherche des cartulaires (dev.chartes.psl.eu/elec/
-     cartulaires/search) : les en-têtes de tri forment une rangée de boutons de même
-     largeur, l'indicateur au-dessus du nom, entre deux filets ; chaque ligne devient un
-     bloc de valeurs empilées, sans cadre ni libellé, séparé du suivant par un filet.
-     Les filtres (que la recherche n'a pas) s'empilent, chacun avec son libellé.
-   - Champs de saisie à 16px sur écran tactile : en dessous, Safari iOS zoome la page
-     à la saisie et ne dézoome pas. */
+/* ==== Tableau filtrable : bloc commun aux tableaux tf-*, identique dans chaque corpus (deux ids en tête :
+   l'emporte sur le corpus) ; cellules non justifiées, champs à 16px (zoom Safari iOS), empilé sur petit écran ==== */
 #main #article .tf-cadre td p {
   margin: 0;
   text-align: left;
@@ -539,8 +474,8 @@
     display: flex;
     gap: .25rem;
     padding: .5rem 0;
-    border-top: 2px solid var(--fill-color, #5f004d);
-    border-bottom: 2px solid var(--fill-color, #5f004d);
+    border-top: 2px solid var(--fill-color, #8f0e21);
+    border-bottom: 2px solid var(--fill-color, #8f0e21);
     background: none;
   }
   #main #article .tf-cadre thead tr:first-child th {
@@ -626,7 +561,7 @@
   #main #article .tf-cadre tbody tr:nth-child(even) > td,
   #main #article .tf-cadre tbody tr:hover > td { background: none; }
   #main #article .tf-cadre tbody tr.dots-target,
-  #main #article .tf-cadre tbody tr.tf-vise { box-shadow: inset 3px 0 0 var(--fill-color, #5f004d); padding-left: .7rem; }
+  #main #article .tf-cadre tbody tr.tf-vise { box-shadow: inset 3px 0 0 var(--fill-color, #8f0e21); padding-left: .7rem; }
   #main #article .tf-cadre tbody tr > td:first-child { box-shadow: none; }
   /* Première colonne (l'entrée) en tête du bloc */
   #main #article .tf-cadre tbody td:first-child { font-weight: 600; }
@@ -635,25 +570,3 @@
   #main #article .tf-cadre tbody tr[hidden] { display: none !important; }
 }
 /* ==== fin tableau filtrable ==== */
-
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
-.document-views #article h1 { color: #5f004d !important; }
-.document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
-/* ==== fin bloc titres ==== */
-
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
-.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
-.document-views #article .footnotes a.noteback { color: #5f004d !important; }
-/* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
-.document-views #article a.pb { color: #8a8a8a !important; }
-/* ==== fin bloc liens ==== */
-
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
-#main #article {
-  line-height: 28px;
-}

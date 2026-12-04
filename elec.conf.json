@@ -26,6 +26,7 @@
       }
     ]
   },
+  "excludeCollectionIds": ["corpus", "bfm", "theater", "ENCPOS"],
   "homePageSettings": {
     "appNavBar": {
       "appNavBarLogo": {
@@ -41,7 +42,8 @@
 
     "pageHeader": {
       "collectionAltTitle": "Éditions en ligne de l'École des chartes",
-      "aboutButtonText": "À propos"
+      "aboutButtonText": "À propos",
+      "aboutOpenState": true
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -49,11 +51,23 @@
     },
     "listSection": {
       "displayMode": "card",
-      "cardCollectionPerPage": 5,
+      "cardCollectionPerPage": 9,
       "logo": ""
+    },
+    "filters": {
+      "Actes diplomatiques": ["christofle", "cartulaires", "morchesne", "editsdepacification"],
+      "Textes juridiques": ["cjc"],
+      "Documents d’archives": ["montferrand", "obituairestmont", "dubourg", "saintgermaindespres"],
+      "Textes historiographiques et liturgiques": ["sanctoral", "chroniqueslatines"],
+      "Actes de colloques": ["cid"],
+      "Outils et méthodes": ["ducange", "interpares2"]
+    },
+    "filtersCard": {
+      "title": "Filtres",
+      "allLabel": "Tous"
     }
   },
-
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "ELEC",
     "footerSubtitles": [
@@ -64,18 +78,17 @@
       "biblissima": null
     }
   },
-
-  "aboutPageSettings": [
-    {
-      "tabName": "Présentation",
-      "compName": "apropos-elec"
-    }
-  ],
-
   "collectionCustomCss": "elec",
+  "collectionCustomFonts": "elec",
   "collectionCustomJs": "elec",
-  "excludeCollectionIds": ["corpus", "bfm", "ENCPOS", "theater"],
   "searchConfig": {
+    "searchType": {
+      "default": "fulltext",
+      "options": {
+        "notice": { "labels": { "long": "notices", "short": "notices" }, "prefix": false, "minTermLength": 3 },
+        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
+      }
+    },
     "facets": [
       {
         "key": "resources",

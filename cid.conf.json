@@ -5,9 +5,9 @@
       "collectionShortTitle": "CID"
     },
     "pageHeader": {
+      "collectionBannerImg": "",
       "collectionAltTitle": "Actes des congrès de la Commission internationale de diplomatique",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "banner_cid.png"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -17,6 +17,7 @@
       "displayMode": "list",
       "cardCollectionPerPage": 30,
       "logo": "logo_cid.svg",
+      "browseButtonText": "Découvrir la collection",
       "displaySort": [
         "cid1983",
         "cid1985",
@@ -33,7 +34,6 @@
         "cid2009",
         "cid2012"
       ],
-      "browseButtonText": "Découvrir la collection",
       "openState": true,
       "columns": [
         {
@@ -43,11 +43,11 @@
         },
         {
           "key": "dublinCore.contributor",
-          "label": "Auteur",
+          "label": "Éditeur",
           "width": "1fr"
         },
         {
-          "key": "extensions.temporalCoverage",
+          "key": "dublinCore.created",
           "label": "Date",
           "type": "date",
           "width": "250px"
@@ -55,6 +55,16 @@
       ]
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Le projet",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Liste des réunions publiées",
+      "compName": "about2"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [
@@ -69,110 +79,15 @@
       "article"
     ],
     "displayTopToc": true,
-    "displayLeftToc": true
+    "leftTocFragmentIsDocument": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Le projet",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Liste des réunions publiées",
-      "compName": "about2"
-    },
-    null
-  ],
-  "collectionCustomCss": "cid",
-  "collectionCustomJs": "elec",
-  "customRoutes": [
-    {
-      "name": "Search",
-      "path": "search",
-      "compName": "SearchPage"
-    }
-  ],
-  "searchConfig": {
-    "facets": [
-      {
-        "key": "dublinCore.contributor",
-        "label": "Auteur",
-        "enabled": true,
-        "order": 6
-      },
-      {
-        "key": "dublinCore.creator",
-        "label": "Institution",
-        "enabled": true,
-        "order": 4
-      },
-      {
-        "key": "dublinCore.language",
-        "label": "Langage",
-        "enabled": true,
-        "order": 6
-      },
-      {
-        "key": "collections",
-        "enabled": false
-      },
-      {
-        "key": "dublinCore.publisher",
-        "enabled": false
-      },
-      {
-        "key": "extensions.publisher",
-        "enabled": false
-      },
-      {
-        "key": "extensions.author",
-        "enabled": false
-      },
-      {
-        "key": "extensions.editor",
-        "enabled": false
-      },
-      {
-        "key": "extensions.inLanguage",
-        "enabled": false
-      },
-      {
-        "key": "extensions.funder",
-        "enabled": false
-      }
-    ],
-    "temporalFacets": [
-      {
-        "key": "dublinCore.created",
-        "label": "Date de création",
-        "enabled": true,
-        "order": 1
-      },
-      {
-        "key": "dublinCore.issued",
-        "label": "Date de publication",
-        "enabled": true,
-        "order": 2
-      },
-      {
-        "key": "dublinCore.coverage",
-        "label": "Période d'étude",
-        "enabled": true,
-        "order": 3
-      },
-      {
-        "key": "extensions.dateCreated",
-        "enabled": false
-      },
-      {
-        "key": "extensions.datePublished",
-        "enabled": false
-      },
-      {
-        "key": "extensions.temporalCoverage",
-        "enabled": false
-      }
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "dublinCore.title"
     ]
   },
+  "collectionCustomCss": "cid",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -205,8 +120,8 @@
     "dct:language": "Langue",
     "schema:editor": "Éditeur scientifique",
     "schema:isBasedOn": "Source",
-    "schema:publisher": "Éditeur",
-    "dct:issued": "Date de publication",
+    "schema:publisher": "Éditeur de l'édition électronique",
+    "dct:issued": "Date de l'édition électronique",
     "dct:bibliographicCitation": "Citer",
     "dct:coverage": "Période",
     "dct:description": "Présentation",
@@ -224,5 +139,46 @@
   "excludeMetadata": {
     "onlyDeclared": true,
     "fields": []
+  },
+  "customRoutes": [
+    {
+      "name": "Search",
+      "path": "search",
+      "compName": "SearchPage"
+    }
+  ],
+  "searchConfig": {
+    "target": "fragment",
+    "include": {
+      "citeTypes": [
+        "article"
+      ]
+    },
+    "facets": [
+      {
+        "key": "resources",
+        "label": "Actes de colloque"
+      },
+      {
+        "key": "dublinCore.creator",
+        "label": "Auteur"
+      }
+    ],
+    "countLabel": {
+      "singular": "article",
+      "plural": "articles"
+    },
+    "columns": [
+      {
+        "key": "dublinCore.title",
+        "label": "Titre",
+        "width": "2fr"
+      },
+      {
+        "key": "dublinCore.creator",
+        "label": "Auteur",
+        "width": "1fr"
+      }
+    ]
   }
 }

@@ -15,8 +15,8 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "logo": "ElecLogo.vue",
+      "openState": true,
       "columns": [
         {
           "key": "title",
@@ -43,6 +43,11 @@
       ]
     }
   },
+  "aboutPageSettings": [
+    { "tabName": "Les thèses", "compName": "about1" },
+    { "tabName": "Les positions", "compName": "about2" },
+    { "tabName": "Consultation", "compName": "about3" }
+  ],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [],
@@ -54,11 +59,6 @@
     "editByCiteType": ["Resource"
     ]
   },
-  "aboutPageSettings": [
-    { "tabName": "Les thèses", "compName": "about1" },
-    { "tabName": "Les positions", "compName": "about2" },
-    { "tabName": "Consultation", "compName": "about3" }
-  ],
   "collectionCustomCss": "elec",
   "metadataDisplayOrder": [
     "dct:title",
@@ -107,6 +107,8 @@
     }
   ],
   "searchConfig": {
+    "target": "resource",
+    "defaultSort": "corpus_order",
     "facets": [
       {
         "key": "collections",
@@ -150,6 +152,10 @@
       {
         "key": "extensions.funder",
         "enabled": false
+      },
+      {
+        "key": "resources",
+        "enabled": false
       }
     ],
     "temporalFacets": [
@@ -181,6 +187,7 @@
         "key": "extensions.temporalCoverage",
         "enabled": false
       }
-    ]
+    ],
+    "columns": "listSection"
   }
 }

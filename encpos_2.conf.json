@@ -17,6 +17,7 @@
       "cardCollectionPerPage": 3
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [],
@@ -28,8 +29,5 @@
     "editByCiteType": ["Resource"
     ]
   },
-  "aboutPageSettings": [
-    null
-  ],
   "collectionCustomCss": "elec"
 }

@@ -1,6 +1,7 @@
 {
   "genericConf": {
     "mediaTypeEndpoint": "html",
+    "excludeCollectionIds": [],
     "homePageSettings": {
       "favicon": "enc.ico",
       "appNavBar": {
@@ -15,9 +16,10 @@
         }
       },
       "pageHeader": {
+        "collectionBannerImg": "banner_default.png",
         "collectionAltTitle": "Titre",
         "aboutButtonText": "À propos",
-        "collectionBannerImg": "banner_default.png"
+        "aboutOpenState": false
       },
       "descriptionSection": {
         "collectionDescription": "",
@@ -26,13 +28,31 @@
       "listSection": {
         "displayMode": "toc",
         "cardCollectionPerPage": 3,
-        "browseButtonText": "Browse the collection"
+        "browseButtonText": "Browse the collection",
+        "singleResourceButtonText": "Accéder au document"
       }
     },
+    "aboutPageSettings": [
+      { "tabName": "tabName1", "compName": "about1" },
+      { "tabName": "tabName2", "compName": "about2" },
+      { "tabName": "tabName3", "compName": "about3" }
+    ],
     "footerSettings": {
       "footerTitle": "Titre",
       "footerSubtitles": [],
-      "footerDescription": "Développé par la Mission projets numériques de l'École nationale des chartes – PSL avec le soutien de Biblissima+. Biblissima+ bénéficie d’une aide de l'Etat gérée par l'ANR au titre du Programme d’investissements d’avenir intégré à France 2030, portant la référence ANR-21-ESRE-0005."
+      "footerDescription": "Développé par la Mission projets numériques de l'École nationale des chartes – PSL avec le soutien de Biblissima+. Biblissima+ bénéficie d’une aide de l'Etat gérée par l'ANR au titre du Programme d’investissements d’avenir intégré à France 2030, portant la référence ANR-21-ESRE-0005.",
+      "footerLogos": {
+        "enc": {
+          "imgName": "logo_enc_white.svg",
+          "href": "https://www.chartes.psl.eu/",
+          "alt": "Logo de l'École nationale des chartes"
+        },
+        "biblissima": {
+          "imgName": "logo_biblissima_footer_white.png",
+          "href": "https://projet.biblissima.fr/fr",
+          "alt": "Logo de Biblissima+"
+        }
+      }
     },
     "tableOfContentsSettings": {
       "tableOfContentDepth": 5,
@@ -44,16 +64,12 @@
       "displayTopToc": true,
       "displayLeftToc": true
     },
-    "aboutPageSettings": [
-      { "tabName": "tabName1", "compName": "about1" },
-      { "tabName": "tabName2", "compName": "about2" },
-      { "tabName": "tabName3", "compName": "about3" }
-    ],
-    "excludeCollectionIds": [],
-    "topBreadcrumbButtonLabel": [
-      "dublinCore.creator",
-      "extensions.dots:shortTitle"
-    ],
+    "documentPageSettings": {
+      "topBreadcrumbButtonLabel": [
+        "dublinCore.creator",
+        "extensions.dots:shortTitle"
+      ]
+    },
     "namespaces": {
       "dts":    "https://dtsapi.org/v1.0#",
       "dct":    "http://purl.org/dc/terms/",

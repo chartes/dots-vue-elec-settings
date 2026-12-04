@@ -1,0 +1,87 @@
+{
+  "collectionId": "editsdepacification",
+  "mediaTypeEndpoint": "html",
+  "homePageSettings": {
+    "appNavBar": {
+      "collectionShortTitle": "Édits de pacification"
+    },
+    "pageHeader": {
+      "collectionBannerImg": "banner_edits.png",
+      "collectionAltTitle": "Édits de pacification",
+      "aboutButtonText": "À propos",
+      "aboutOpenState": true
+    },
+    "descriptionSection": {
+      "customCollectionDescription": ""
+    },
+    "listSection": {
+      "displayMode": "toc",
+      "logo": "edits.png",
+      "browseButtonText": "Découvrir la collection",
+      "openState": true
+    }
+  },
+  "aboutPageSettings": [],
+  "footerSettings": {
+    "footerTitle": "L'édit de Nantes et ses antécédents",
+    "footerSubtitles": [
+      "1562-1598",
+      "Édition de Bernard Barbiche"
+    ],
+    "footerDescription": ""
+  },
+  "tableOfContentsSettings": {
+    "tableOfContentDepth": 5,
+    "editByLevel": "",
+    "editByCiteType": [
+      "part",
+      "edit",
+      "index"
+    ],
+    "countByCiteType": [
+      "edit"
+    ],
+    "displayTopToc": false,
+    "displayLeftToc": true
+  },
+  "collectionCustomCss": "editsdepacification",
+  "collectionCustomJs": "elec",
+  "metadataDisplayOrder": [
+    "dct:title",
+    "schema:editor",
+    "schema:contributor",
+    "schema:isBasedOn",
+    "schema:publisher",
+    "dct:issued",
+    "dct:bibliographicCitation",
+    "dct:language",
+    "dct:coverage",
+    "dct:license",
+    "dct:rights",
+    "schema:funder",
+    "dct:identifier",
+    "schema:encoding",
+    "dcat:accessURL"
+  ],
+  "metadataRename": {
+    "dct:title": "Titre",
+    "schema:editor": "Édition scientifique",
+    "schema:contributor": "Contributeurs",
+    "schema:isBasedOn": "Source",
+    "schema:publisher": "Éditeur",
+    "dct:issued": "Date de publication",
+    "dct:bibliographicCitation": "Citer",
+    "dct:language": "Langues",
+    "dct:coverage": "Période",
+    "dct:license": "Licence",
+    "dct:rights": "Mentions de droits",
+    "schema:funder": "Financement",
+    "dct:identifier": "Identifiant",
+    "schema:encoding": "Exports",
+    "dcat:accessURL": "URL"
+  },
+  "excludeMetadata": {
+    "onlyDeclared": true,
+    "fields": []
+  }
+}

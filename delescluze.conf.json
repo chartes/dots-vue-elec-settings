@@ -19,18 +19,24 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Parcourir l'édition",
-      "singleResourceButtonText": "Ouvrir le document"
+      "singleResourceButtonText": "Ouvrir le document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Les choix éditoriaux",
+      "compName": "about1"
+    }
+  ],
   "footerSettings": {
-    "footerTitle": "Henri Delescluze · Carnets de prison et correspondance (1851–1853)",
+    "footerTitle": "Édition critique des carnets de prison et de la correspondance privée d’Henri Delescluze à Belle-Île (1851-1853)",
     "footerSubtitles": [
-      "Édition critique sous la direction de Christine Nougaret",
-      "Édition numérique sous la direction de Florence Clavaud, avec Natalia Pashkeeva"
+      "Édition de Christine Nougaret",
+      "Édition électronique de Natalia Pashkeeva, sous la direction et avec l’aide de Florence Clavaud"
     ],
-    "footerDescription": "École nationale des chartes · Archives nationales",
+    "footerDescription": null,
     "footerLogos": {
       "biblissima": null
     }
@@ -40,14 +46,13 @@
     "editByLevel": 2,
     "editByCiteType": [
       "page",
-      "lettre"
+      "mois",
+      "lettre",
+      "groupe"
     ],
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    { "tabName": "Les choix éditoriaux", "compName": "about1" }
-  ],
   "collectionCustomCss": "delescluze",
   "collectionCustomJs": "delescluze",
   "metadataDisplayOrder": [

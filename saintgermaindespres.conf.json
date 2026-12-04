@@ -6,26 +6,26 @@
       "collectionShortTitle": "Saint-Germain-des-Prés"
     },
     "pageHeader": {
-      "collectionBannerImg": "banner_saintgermaindespres.jpg",
       "collectionAltTitle": "Saint-Germain-des-Prés : une église médiévale au filtre du XIXe siècle",
       "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
-      "customCollectionDescription": ""
+      "customCollectionDescription": { "compName": "HomePageContent" }
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
+      "logo": "stgermain3.jpg",
       "browseButtonText": "Parcourir les dossiers",
-      "singleResourceButtonText": "Ouvrir le document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "Travaux de restauration de l'église Saint-Germain-des-Prés",
     "footerSubtitles": [
-      "Édition de Philippe Plagnieux et Élisabeth Parinet",
-      "Édition électronique de Mathilde Henriquet"
+      "Édition de Philippe Plagnieux et Élisabeth Parinet"
     ],
     "footerDescription": null,
     "footerLogos": {
@@ -39,10 +39,9 @@
       "piece",
       "section"
     ],
-    "displayTopToc": true,
+    "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "saintgermaindespres",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
@@ -52,7 +51,6 @@
     "schema:exampleOfWork",
     "dct:language",
     "schema:editor",
-    "schema:isBasedOn",
     "schema:publisher",
     "dct:issued",
     "dct:bibliographicCitation",
@@ -76,7 +74,6 @@
     "schema:exampleOfWork": "Notice",
     "dct:language": "Langue",
     "schema:editor": "Éditeur scientifique",
-    "schema:isBasedOn": "Source",
     "schema:publisher": "Éditeur",
     "dct:issued": "Date de publication",
     "dct:bibliographicCitation": "Citer",

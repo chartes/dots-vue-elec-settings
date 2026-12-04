@@ -11,20 +11,20 @@
     },
     "descriptionSection": {
       "collectionDescription": "",
-      "customCollectionDescription": ""
+      "customCollectionDescription":  { "compName": "HomePageContent" }
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Parcourir les pages",
-      "singleResourceButtonText": "Accéder au document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "InterPARES 2",
     "footerSubtitles": [
-      "Édition de Christine Nougaret et Françoise Banat-Berger",
-      "Édition électronique de Mathilde Henriquet"
+      "Édition de Christine Nougaret et Françoise Banat-Berger"
     ],
     "footerDescription": null,
     "footerLogos": {
@@ -41,7 +41,6 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "interpares2",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

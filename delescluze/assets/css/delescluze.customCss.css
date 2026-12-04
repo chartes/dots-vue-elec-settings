@@ -1,32 +1,16 @@
-/* Delescluze — feuille en blocs (2026-10-14), reconstruite le 13/10/2026.
-   1. Couleurs du corpus
-   2. Historique ÉLEC : theme/delescluze.css du site d'origine et mise en page de ses pages
-   3. Blocs hteiml génériques : notes de bas de page, bibliographie (identiques d'un corpus à l'autre)
-   4. Propre au projet : repère des menus, index des personnes
-   5. Mécanismes communs dots-vue : volet Mirador, sommaire (D11), cibles d'ancre,
-      page de titre, tableau filtrable */
+/* Delescluze — 1. couleurs ; 2. mise en page ÉLEC ; 3. blocs hteiml génériques ; 4. propre au projet
+   (menus, index des personnes) ; 5. mécanismes dots-vue (Mirador, sommaire, ancres, page de titre, tableau filtrable) */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* 1. COULEURS DU CORPUS */
 
 /* Aucune : couleurs par défaut de dots-vue. */
 
-/*=============================================================
- 2. HISTORIQUE ÉLEC (theme/delescluze.css)
- =============================================================*/
+/* 2. MISE EN PAGE ÉLEC (theme/delescluze.css) */
 
-/* Delescluze — feuille reconstruite le 13/10/2026.
-   Base : la feuille de la version précédente (2026-09-09), elle-même tirée de
-   theme/delescluze.css de l'ÉLEC (F. Clavaud et N. Pashkeeva, 2014) et réécrite sur les
-   classes de DoTS ; s'y ajoute la mise en page des pages du site historique (fac-similé à
-   gauche, texte à droite, tableaux de comptes, onglets Édition / Transcription), que
-   delescluze-edition.xsl produit désormais. Retirés : le socle générique D12 et la section
-   de la page de garde (garde.xsl retiré le 12/10). Écarts à l'ÉLEC marqués [dots]. */
+/* Styles de theme/delescluze.css de l'ÉLEC sur les classes de DoTS, et mise en page de delescluze-edition.xsl
+   (fac-similé, tableaux de comptes, onglets Édition / Transcription). Écarts à l'ÉLEC marqués [dots]. */
 
-/* --------------------------------------------------------------------------
-   1. Colonne de texte — theme/delescluze.css : body { Arial 14px, 133% }
-   -------------------------------------------------------------------------- */
+/* 1. Colonne de texte — theme/delescluze.css : body { Arial 14px, 133% } */
 
 #main #article {
   color: #000;
@@ -36,30 +20,22 @@
 #main #article p { text-align: justify; }
 /* sans la marge basse des paragraphes de html.css (p.p : 1em) */
 :where(#article) p.p { margin-bottom: 0; }
-/* Aucun retrait de première ligne dans Delescluze, sur aucune page (demande du 2026-10-27) :
-   les paragraphes restent alignés sur le titre et sur les lignes suivantes. */
+/* Aucun retrait de première ligne : les paragraphes restent alignés sur le titre
+   et sur les lignes suivantes. */
 #main #article p, #main #article .p { text-indent: 0; }
 /* Une illustration éditoriale n'est pas un encadré : le cadre reste réservé
-   aux composants qui en demandent explicitement un. */
+   aux composants qui l'appellent explicitement. */
 #main #article > section.div.page > figure,
 #main #article > section.div.page > section.div > figure { padding: 0; border: 0; background: transparent; }
-/* 2026-10-29, relecture de Maxime sur « Structure d'un carnet » (introduction-partie-4-4, « texte
-   bizarre ») : la règle ci-dessus ne visait que les figures des pages à fac-similé (section.div.page),
-   si bien que dans l'introduction, la moitié des figures s'affichaient dans un cadre gris de toute la
-   largeur de la colonne (filet et fond blanc de html.css) et les autres sans — deux allures dans la
-   même page. Toutes les figures du corpus perdent le cadre. */
+/* Toutes les figures du corpus, y compris hors des pages à fac-similé : sans le cadre de html.css. */
 #main #article figure.figure { padding: 0; border: 0; background: transparent; }
 
 
-/* --------------------------------------------------------------------------
-   2. Titres — le rouge du site : #A73136
-   -------------------------------------------------------------------------- */
+/* 2. Titres */
 
 #main #article h1 {
-  /* 2026-09-14 : titre ramené au gris sombre commun (#202020), valeur mesurée sur la
-     majorité des corpus. Les LIENS et les appels de note gardent le #A73136 de l'ÉLEC :
-     là, le rouge porte une information (c'est cliquable), sur un titre il n'en porte
-     aucune. Demande : « les titres en rouge jsuis pas fan en vrai homogénéise ». */
+  /* Titre en gris sombre commun (#202020) ; liens et appels de note gardent le rouge #A73136,
+     qui signale ce qui est cliquable. */
   color: #202020;
   font-size: 150%;
   font-weight: bold;
@@ -69,10 +45,8 @@
 
 #main #article h2,
 #main #article .head.page {
-  /* 2026-09-14 : titre ramené au gris sombre commun (#202020), valeur mesurée sur la
-     majorité des corpus. Les LIENS et les appels de note gardent le #A73136 de l'ÉLEC :
-     là, le rouge porte une information (c'est cliquable), sur un titre il n'en porte
-     aucune. Demande : « les titres en rouge jsuis pas fan en vrai homogénéise ». */
+  /* Titre en gris sombre commun (#202020) ; liens et appels de note gardent le rouge #A73136,
+     qui signale ce qui est cliquable. */
   color: #202020;
   font-size: 115%;
   font-weight: normal;
@@ -82,31 +56,25 @@
 #main #article h3 { font-size: 105%; font-weight: bold; margin: 1.2em 0 .6em; }
 
 
-/* --------------------------------------------------------------------------
-   3. Liens du texte
-   ÉLEC : liens internes et renvois d'index en #A73136, liens externes en
-   #4A4A4A, renvois soulignés d'un pointillé.
-   -------------------------------------------------------------------------- */
+/* 3. Liens du texte : liens internes et renvois d'index en #A73136, liens externes en #4A4A4A,
+   renvois soulignés d'un pointillé. */
 
 #main #article a { color: #5f004d; text-decoration: none; font-weight: normal; }
 #main #article a:hover { font-weight: bold; }
 #main #article a[href^="http"]:not([href*="localhost"]) { color: #4A4A4A; }
 
 
-/* --------------------------------------------------------------------------
-   4. Micro-typographie éditoriale — theme/delescluze.css
-   -------------------------------------------------------------------------- */
+/* 4. Micro-typographie éditoriale — theme/delescluze.css */
 
 /* Titres d'œuvres : italique dans l'édition. */
 #main #article .title { font-style: italic; text-decoration: none; font-weight: inherit; }
 /* Titres soulignés (span.title_underline, <title rend="underline">) : italique dans l'édition,
-   soulignés et droits dans la transcription, comme theme/delescluze.css (2026-09-29). */
+   soulignés et droits dans la transcription, comme theme/delescluze.css. */
 #main #article .title_underline { font-style: italic; text-decoration: none; }
 #main #article:has(.dl-mode-tr:checked) .title_underline { font-style: normal; text-decoration: underline; }
 
-/* Références bibliographiques : appel en ligne <a class="bibl"> dans les notes
-   (template tei:ref[@type='bibl'] de delescluze-edition.xsl). Les entrées de
-   « Sources et bibliographie » sont rendues par le bloc BIBLIOGRAPHIE (li.bibl). */
+/* Références bibliographiques : appel en ligne <a class="bibl"> dans les notes (tei:ref[@type='bibl']
+   de delescluze-edition.xsl) ; les entrées de la bibliographie relèvent du bloc BIBLIOGRAPHIE (li.bibl). */
 #main #article a.bibl { display: inline; }
 
 /* Sauts de page. */
@@ -121,9 +89,7 @@
 #main #article a.bookmark:hover::before { color: #5f004d; }
 
 
-/* --------------------------------------------------------------------------
-   7. Fac-similés — theme/responsive.css
-   -------------------------------------------------------------------------- */
+/* 7. Fac-similés — theme/responsive.css */
 
 @media screen and (min-width: 1280px) {
   #main #article figure img { max-width: 250px; }
@@ -134,15 +100,16 @@
 #main #article figure figcaption { font-size: 80%; }
 
 
-/* --------------------------------------------------------------------------
-   8. États « Édition » / « Transcription » (autopilote 2026-09-11, B6)
-   Remplace la bascule JavaScript de l'ancien site (displaySection) :
-   deux boutons radio émis par la XSL en tête du document logique.
-   Édition : formes régularisées, suppressions masquées.
-   Transcription : formes originales, suppressions barrées.
-   -------------------------------------------------------------------------- */
+/* 8. États « Édition » / « Transcription » : deux boutons radio émis par la XSL en tête du document.
+   Édition : formes régularisées, suppressions masquées ; transcription : formes originales, suppressions barrées. */
 
 #main #article .dl-mode { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+#main #article .dl-mode + label {
+  display: inline-block; margin: 0 .4rem .6rem 0; padding: .15rem .7rem;
+  border: 1px solid #5f004d; border-radius: 3px; color: #5f004d; background: #fff;
+  font: bold .85rem var(--font-primary), sans-serif; cursor: pointer;
+}
+#main #article .dl-mode:checked + label { background: #5f004d; color: #fff; }
 #main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
 
 #main #article:not(:has(.dl-mode-tr:checked)) .orig,
@@ -152,29 +119,25 @@
 /* Notes et apparat suivent le texte : leur forme suit également le sélecteur du document. */
 #main #article:has(.dl-mode-tr:checked) .footnotes .reg { display: none; }
 #main #article:not(:has(.dl-mode-tr:checked)) .footnotes .orig { display: none; }
-/* 2026-12-02 (réunion) : Édition = notes de commentaire seules ; Transcription = notes d'apparat seules.
-   Apparat : p.apparatus du pied + appels a.noteref[href*="-app-"] ; commentaire : div.page du pied + appels « -ed-note ». */
+/* Édition = notes de commentaire seules ; Transcription = notes d'apparat seules. */
 #main #article:not(:has(.dl-mode-tr:checked)) .footnotes p.apparatus,
 #main #article:not(:has(.dl-mode-tr:checked)) a.noteref[href*="-app-"] { display: none; }
 #main #article:has(.dl-mode-tr:checked) .footnotes div.page,
 #main #article:has(.dl-mode-tr:checked) a.noteref[href*="-ed-note"] { display: none; }
-/* Même espacement que sur le site ÉLEC : 4 px autour de chaque appel. */
 #main #article a.noteref > sup { margin: 0 4px; }
-/* 2026-11-02 : le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes, comme dans les autres corpus. */
+/* Le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes. */
 #main #article .footnotes .underline { text-decoration: none; }
 
-/* ==== D14d (2026-09-12, autopilote) : conformité au site ÉLEC historique ==== */
-/* 1. Cote du fac-similé sous l'image : l'ancien site l'affichait en <figcaption>
-      (« Archives nationales, 494AP/1, dossier 4 : carnet 1, page 5 »). */
+/* ==== Navigation et cote du fac-similé ==== */
+/* 1. Cote du fac-similé sous l'image (« Archives nationales, 494AP/1, dossier 4 : carnet 1, page 5 »). */
 #main #article .facsimile-desc {
   margin: 0.3rem 0 0;
   font-size: 0.85rem;
   font-style: italic;
   color: #555;
 }
-/* 2. Menu « Aller au mois » et intervalle de dates de la page (nav#months-list et
-      nav#pages-list de l'ancien site), émis par delescluze-edition.xsl depuis
-      transform/delescluze/delescluze-mois.xml. */
+/* 2. Menu « Aller au mois » et intervalle de dates de la page, émis par delescluze-edition.xsl
+      depuis transform/delescluze/delescluze-mois.xml. */
 #main #article .dl-page-nav { margin: 0.4rem 0 1.2rem; }
 #main #article .dl-page-dates {
   margin: 0 0 0.4rem;
@@ -185,8 +148,8 @@
 /* DoTS-vue impose `details > * { display: none }` (src/assets/css/html.css) : sans les deux
    règles qui suivent, le menu est vide (même contournement que Bellelay). */
 #main #article details.dl-mois > summary { display: list-item; cursor: pointer; }
-/* restreint a [open] : sans cela la regle ecrase aussi le masquage natif de l'etat
-   ferme et la liste reste visible (mesure du 2026-09-12 : hauteur 346 px menu ferme) */
+/* restreint à [open] : sans cela la règle écrase aussi le masquage natif de l'état
+   fermé et la liste reste visible */
 #main #article details.dl-mois[open] > :not(summary) { display: block; }
 #main #article details.dl-mois > summary {
   font-size: 0.9rem;
@@ -195,9 +158,8 @@
 }
 #main #article details.dl-mois > summary::after { content: " ▾"; }
 #main #article details.dl-mois[open] > summary::after { content: " ▴"; }
-/* le display est porte par l'etat [open] ci-dessous : pose ici, il s'appliquait
-   AUSSI menu ferme et ecrasait le masquage natif du navigateur (mesure du
-   2026-09-12 : liste visible sur 54 px alors que le menu etait ferme) */
+/* le display est porté par l'état [open] ci-dessous, pour ne pas écraser le masquage natif
+   du navigateur menu fermé */
 #main #article ul.dl-mois-liste {
   flex-wrap: wrap;
   gap: 0.15rem 0.9rem;
@@ -213,20 +175,18 @@
 #main #article ul.dl-mois-liste li { margin: 0; }
 #main #article ul.dl-mois-liste a:hover { text-decoration: underline; }
 #main #article ul.dl-mois-liste a[aria-current="page"] { font-weight: bold; color: #5f004d; }
-/* ==== fin D14d ==== */
+/* ==== fin navigation et cote ==== */
 
-/* --------------------------------------------------------------------------
-   Restitutions du 2026-09-29 (vers, textes insérés, post-scriptum, adresses,
-   lacunes illisibles) — règles reprises de theme/delescluze.css de l'ÉLEC.
-   -------------------------------------------------------------------------- */
+/* Vers, textes insérés, post-scriptum, adresses, lacunes illisibles — règles de
+   theme/delescluze.css de l'ÉLEC. */
 
 /* Vers : <l> rendu en div.l (groupe hors paragraphe) ou span.l (groupe cité dans un paragraphe). */
 #main #article .lg { margin: .6em 0 .6em 1.5em; }
 #main #article span.lg,
 #main #article span.l { display: block; }
 
-/* 2026-11-26 (Maxime : « le rendu des autres projets, il y a un cadre grisé ») : hteiml met les textes insérés
-   (div.floatingText) dans un cadre gris en retrait, à interligne serré, et les choice sur fond gris : texte courant. */
+/* hteiml met les textes insérés (div.floatingText) dans un cadre gris en retrait, à interligne serré,
+   et les choice sur fond gris : ici, texte courant. */
 #main #article div.floatingText { background: none; padding: 0; margin: 0; line-height: inherit; }
 #main #article div.floatingText p { line-height: inherit; }
 #main #article span.choice { background: none; }
@@ -246,28 +206,27 @@
 /* Page sans image numérique (lettre14-page01) : mention de l'ÉLEC. */
 #main #article .facsimile-absent { font-style: italic; }
 
-/* --------------------------------------------------------------------------
-   Page du site historique — theme/delescluze.css (#facsimile, #text, .account)
-   -------------------------------------------------------------------------- */
-/* 2026-11-23 : colonnes de l'ÉLEC retirées (fac-similé flottant à 38 %, texte à côté) : le fac-similé
-   est au-dessus du texte de la page, dans la largeur qu'il avait. */
-#main #article section.page > .facsimile img { width: 24rem; max-width: 100%; max-height: none; height: auto; }  /* hteiml borne les img à 40vh : l'image était écrasée */
+/* Pages de carnet — theme/delescluze.css (#facsimile, #text, .account) */
+/* Fac-similé au-dessus du texte de la page, sur 24rem de large au plus. */
+#main #article section.page > .facsimile img { width: 24rem; max-width: 100%; max-height: none; height: auto; }  /* hteiml borne les img à 40vh, ce qui écrase l'image */
 #main #article section.page > .facsimile .facsimile-desc { font-size: 80%; font-style: normal; }
-/* 2026-11-26 : plus d'image dans la page (vignette de dots-vue, qui ouvre la visionneuse à côté du texte) :
+/* Fac-similé sans image dans la page (vignette de dots-vue, qui ouvre la visionneuse à côté du texte) :
    vignette, cote et lien vers la salle des inventaires sur une ligne. */
 #main #article section.page > .facsimile:not(:has(img)) { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin: 0 0 .6rem; }
 #main #article section.page > .facsimile:not(:has(img)) > p { margin: 0; font-size: 85%; line-height: 1.4; }
 
+/* Onglets Édition / Transcription : petites capitales, l'état actif en rouge gras (#text-menu) */
+#main #article .dl-mode + label {
+  display: inline-block; margin: 0 .6rem .8rem 0; padding: 0; border: none; background: none;
+  color: #000; font-family: var(--font-primary), sans-serif; font-size: 100%; font-weight: normal; line-height: normal; font-variant: small-caps; cursor: pointer;
+}
+#main #article .dl-mode:checked + label { color: #5f004d; font-weight: bold; background: none; }
 
 /* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
 #main #article .add { text-decoration: none; }
 #main #article:has(.dl-mode-tr:checked) .add { display: none; }
 
-/* 2026-12-03 (parité ÉLEC, theme/delescluze.css) :
-   - Transcription : les noms ne renvoient plus à l'index (l'ancien site ne les liait qu'en Édition) ;
-   - note de l'auteur (« Écrit le 30 décembre 1851 ») dans l'en-tête de la lettre, plus en pied de page ;
-   - tableau barré : « (tableau barré) » en Édition, tableau barré en Transcription (classes reg / orig) ;
-   - commentaires éditoriaux « (mot ou passage supprimé, rendu illisible) ». */
+/* Transcription : liens neutralisés (couplé à delescluze.customJs.js), note d'auteur en en-tête, tableau barré et commentaires éditoriaux. */
 #main #article:has(.dl-mode-tr:checked) a:is(.linkToIndex, .dl-renvoi, .bibl) { color: inherit; text-decoration: none; cursor: text; }
 #main #article .authorExtraNote { display: block; }
 #main #article .authorExtraNote::before { content: "(Ajout postérieur : ) "; font-style: italic; }
@@ -279,18 +238,13 @@
 #main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
 #main #article section.page td, #main #article section.page th { border: 1px solid #d8d2c8; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
 #main #article section.page th[scope="colgroup"] { font-weight: bold; }
-/* Deux colonnes : les mêmes largeurs dans tous les tableaux, la 1re à la mesure du libellé le plus long
-   de l'édition (carnet 1, p. 6 : « 1/2 litre vin pour la journée (signe graphique) », 341 px), la 2e à celle des sommes */
+/* Deux colonnes : mêmes largeurs dans tous les tableaux, la 1re à la mesure du libellé le plus long
+   de l'édition (carnet 1, p. 6, 341 px), la 2e à celle des sommes */
 #main #article section.page table:not(:has(tr > :nth-child(3))) { display: table; width: 27.5em; max-width: 100%; }
 #main #article section.page table:not(:has(tr > :nth-child(3))) tr > :nth-child(2) { width: 5.2em; }
 
-/* Tableaux ordinaires de l'introduction (table.table de hteiml hors des pages de carnet) —
-   2026-10-29, relecture de Maxime sur « Évaluation et état des carnets » (introduction-partie-4-2) :
-   « tableau ici ». hteiml les sort en 12 px, toutes cellules encadrées, sans air ; le tableau
-   d'évaluation des carnets (7 colonnes : adresses et descriptions matérielles) devenait un mur de
-   texte. Mêmes partis que la CID et interpares2 : filets clairs, en-tête sur fond doux et filet au
-   rouge du corpus, colonne de tête fixe. Les tableaux de comptes des carnets (deux colonnes, dans
-   section.page) gardent la règle ci-dessus. */
+/* Tableaux ordinaires de l'introduction (table.table hors section.page) : filets clairs, en-tête sur fond
+   doux et filet au rouge du corpus, colonne de tête fixe. Les tableaux de comptes suivent la règle ci-dessus. */
 #main #article table.table:not(section.page table) {
   width: 100%;
   margin: 1.5rem 0 2rem;
@@ -329,10 +283,8 @@
   text-align: left;
 }
 #main #article table.table:not(section.page table) td:first-child { width: 6em; font-weight: 600; white-space: nowrap; }
-/* Tableau d'évaluation des carnets (6 lignes x 7 colonnes) : sans largeur indiquée, le navigateur
-   donnait le plus de place à la colonne « Description matérielle » et écrasait « Adresses » —
-   celle qui porte le plus de texte (listes de séjours). Les trois autres tableaux de l'introduction
-   n'ont pas 7 colonnes et gardent la répartition automatique. */
+/* Tableau d'évaluation des carnets (7 colonnes) : largeurs fixées pour que « Adresses », la colonne
+   la plus fournie, ne soit pas écrasée par « Description matérielle ». */
 #main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(2) { width: 8em; }
 #main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(4) { width: 6em; }
 #main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(6) { width: 7em; }
@@ -345,11 +297,10 @@
 
 /* Jour : la date en titre centré et gras (time.head) ; [dots] hteiml espace beaucoup les sections */
 #main #article section.page section.div { margin: 0 0 2em; padding: 0; }
-/* 2026-11-26 (Maxime : « pourquoi les titres sont centrés ? ») : la règle visait section.page .head, donc aussi
-   les titres de l'introduction (div type="page") ; seules les dates des jours restent centrées. */
+/* Seules les dates des jours (section.day) sont centrées, pas les titres de l'introduction (div type="page"). */
 #main #article section.day > .head { text-align: center; font-weight: bold; }
-/* 2026-11-26 (Maxime : « les dates stylisées comme les dates des cartulaires ») : date du jour comme la date d'un
-   acte (.docDate des cartulaires) : centrée, taille et graisse du texte, gris foncé, sans intertitre gras. */
+/* Date du jour comme la date d'un acte (.docDate des cartulaires) : centrée, taille et graisse
+   du texte, gris foncé, sans intertitre gras. */
 [collid="delescluze"] #main #article section.day > h2.head.day {
   font-size: 1em; font-weight: 400; line-height: 1.5; text-align: center;
   margin: 1.5rem 0 .75rem; padding: 0;
@@ -357,14 +308,10 @@
 .document-views #main #article section.day > h2.head.day { color: #333 !important; }
 
 
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique, identique dans chaque corpus à notes : l'écart propre au projet se règle ailleurs. */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -373,9 +320,8 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas de chaque
+   note, que le trait recouvre ; l'écart passe dans la marge. Texte aligné avec ou sans signe. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
@@ -383,9 +329,7 @@
   padding-left: 1.3em;
 }
 /* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+   calée à gauche, même police, en violet. */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -401,19 +345,15 @@
   text-align: left;
   color: #5f004d !important;
 }
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+/* Survol du numéro : soulignement du chiffre seul, et non de toute la boîte. */
 .document-views #article .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
+/* ==== BLOC BIBLIOGRAPHIE (module bibliographie.xsl) : rubriques repliables « Titre (N) », une ligne par
+   référence entre deux filets, année en gris à droite, auteurs en petites capitales ; tailles de hteiml. ==== */
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article details.biblio > summary {
   display: block;
@@ -485,19 +425,14 @@
 
 /* Delescluze : cote d'archives en tête de notice (Sources manuscrites, par dépôt) */
 .document-views #article li.bibl .biblio-cote { font-weight: 600; font-variant-numeric: tabular-nums; }
-/* nom du dépôt (h4) : sous « Sources manuscrites », en italique comme sur l'ancienne page */
+/* nom du dépôt (h4) sous « Sources manuscrites », en italique */
 .document-views #article .biblio h4.biblio-rubrique { font-size: .98rem; font-style: italic; font-weight: normal; }
 
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
+/* 4. PROPRE AU PROJET */
 
-/* ==== RELECTURE DE MAXIME (2026-10-29) ==== */
-/* introduction-partie-4 (« c'est normal la TOC ici ? ») : une page de regroupement sans texte propre
-   garde la liste de ses sous-pages (le sommaire du bas de dots-vue), mais celui-ci, quand l'unité est la
-   dernière de son parent, continue jusqu'à la fin du document (Éphémérides, Lettres, Index…). Même
-   correctif que les cartulaires (28/10) : une ligne moins en retrait que la première n'est plus sous
-   l'unité courante ; elle et tout ce qui suit sont masqués. */
+/* ==== Sommaire, références, sélecteur Édition / Transcription, pages de lettre ==== */
+/* Page de regroupement sans texte propre : le sommaire du bas ne garde que ses sous-pages ; une ligne
+   moins en retrait que la première et tout ce qui suit sont masqués. */
 [collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 15px"]) > li[style*="margin-left: 0px"],
 [collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 15px"]) > li[style*="margin-left: 0px"] ~ li,
 [collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 30px"]) > li[style*="margin-left: 0px"],
@@ -519,12 +454,11 @@
 [collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 45px"],
 [collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 45px"] ~ li { display: none; }
 
-/* introduction-partie-4-2 à 4-5 : TEI reconverti le 29/10 depuis l'ancien site (tableaux, intertitres,
-   figures à leur place, liens vers l'édition) ; tableaux et figures : règles plus haut (section 2). */
-/* Les références bibliographiques dans les notes restent typographiées (petites capitales, italiques),
-   mais toute la référence est bleue et cliquable, jusqu'à la date. */
+/* Tableaux et figures de l'introduction : règles de la section 2. */
+/* Référence en note : lien vers la bibliographie, à l'allure du module bibliographie (auteur en petites
+   capitales, titres en italique) ; le lien se signale par un pointillé. */
 [collid="delescluze"] .document-views #main #article .footnotes a.bibl {
-  /* 2026-11-02 : même lien que partout ailleurs (bleu, filet pointillé) ; le noir détonnait */
+  /* même lien que partout ailleurs (bleu, filet pointillé) */
   color: rgb(49, 91, 167) !important;
   text-decoration: none;
 }
@@ -532,18 +466,11 @@
   color: rgb(49, 91, 167) !important;
 }
 [collid="delescluze"] #main #article .footnotes a.bibl .author { font-variant: small-caps; letter-spacing: .02em; }
-/* carnet1 (« propose un truc plus stylé niveau affichage Édition / Transcription ») : les deux boutons
-   radio de chaque page (dl-mode-ed / dl-mode-tr, émis par la XSL) deviennent un sélecteur segmenté :
-   deux segments accolés sous un même filet, l'état actif au rouge du corpus sur fond doux, l'autre en
-   gris ; même comportement (CSS seule, pas de script). */
-/* 2026-12-03 : bloc unique pour les boutons Édition / Transcription (il y en avait trois, voir l'historique) ;
-   taille, graisse et interligne repris du 2e bloc, marge basse de l'ancienne règle « margin-bottom: .6rem ». */
+/* Les deux boutons radio de chaque page (dl-mode-ed / dl-mode-tr) en sélecteur segmenté : segments accolés,
+   état actif au rouge du corpus sur fond doux, l'autre en gris ; CSS seule. */
 [collid="delescluze"] #main #article .dl-mode + label {
   display: inline-block;
-  margin: 0 0 .6rem;
-  font-size: 100%;
-  font-weight: normal;
-  line-height: normal;
+  margin: 0 0 1rem;
   padding: .25rem .9rem;
   border: 1px solid #d8d0c8;
   border-radius: 0;
@@ -567,42 +494,24 @@
   font-weight: 700;
 }
 [collid="delescluze"] #main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
-/* lettre01 (« la lettre est coupée ») : pas de grand blanc d'une page du manuscrit à l'autre ; pages
-   séparées par un filet fin. 2026-11-23 : fac-similé au-dessus du texte (colonnes de l'ÉLEC retirées). */
+/* Pages du manuscrit sans grand blanc entre elles, séparées par un filet fin ;
+   fac-similé au-dessus du texte. */
 [collid="delescluze"] #main #article section.page + section.page { border-top: 1px solid #ece7e2; padding-top: .9rem; }
 [collid="delescluze"] #main #article section.page :is(p, section, div, table):last-child { margin-bottom: 0; }
-/* ==== fin relecture 2026-10-29 ==== */
+[collid="delescluze"] #main #article .dl-mode + label { margin-bottom: .6rem; }
+/* ==== fin propre au projet ==== */
 
-/* ==== 2026-09-12, 19:30 : les 39 lignes du menu déroulant « Aller à la lettre » ont été
-   RETIRÉES d'ici. Ce menu n'existe plus (l'utilisateur a demandé une table des matières à
-   gauche à la place), donc ses règles ne visaient plus aucun élément : elles ne faisaient que
-   masquer, par leur seule présence, l'endroit où se règle vraiment la colonne — voir
-   « table des matières des lettres » ci-dessous. La version d'avant est dans
-   `delescluze.customCss.css.bak_lettresnues_20260912`. ==== */
 
-/* 2026-11-26 : plus de mois courant (un carnet = une page de dots-vue, tous les mois sont des liens) ; règle
-   strong.dl-mois-courant retirée. */
 
-/* ==== 2026-09-12, 20:30 : les 60 lignes de la table des matières des lettres ont été RETIRÉES.
-   « en vrai enlève les lettre a b c d e c'est déjà dans la toc » — vérifié avant de retirer : le
-   sommaire de DoTS-vue liste les 19 unités « Index des personnes : lettre A » … « lettre V ».
-   La XSL n'émet plus aucune liste de lettres ; ces règles ne visaient donc plus rien.
-   Version précédente : delescluze.customCss.css.bak_lettresnues_20260912. ==== */
 
-/* ==========================================================================
-   Index des personnes en fiches repliables (2026-10-07), sur le modèle de la page
-   « Références citées » des Chroniques latines (cl-oeuvre) : lettres repliables
-   (« A (7) »), puis une ligne repliable par personne ; dépliée, la fiche.
-   Couleurs sobres, propres à l'index : les liens du corpus (rouge #A73136, gras au
-   survol) y deviennent gris foncé soulignés en pointillé.
-   ========================================================================== */
+/* Index des personnes en fiches repliables : lettres repliables (« A (7) »), une ligne repliable par
+   personne, dépliée en fiche ; liens du corpus en gris foncé soulignés en pointillé. */
 #main #article .dl-index {
   --dl-encre: #3d3833;
   --dl-gris: #8a837c;
   --dl-filet: #e6dfd7;
   --dl-fond: #faf8f5;
 }
-/* lettres */
 /* une personne */
 #main #article .dl-index .dl-fiche-dates { color: var(--dl-gris); }
 #main #article .dl-index .dl-fiche-fonction { margin-left: .6em; color: var(--dl-gris); font-style: italic; font-size: .9em; }
@@ -659,10 +568,8 @@
 #main #article .dl-index .dl-passage,
 #main #article .dl-index .dl-passage a { color: var(--dl-gris); font-style: italic; }
 #main #article .dl-index .dl-fiche-autorites { margin-bottom: 0; font-size: .85rem; }
-/* lettre visée par un lien (?refId=index-personnes#index-personnes-B) : ouverte */
-/* Index des personnes en tableau triable et filtrable (2026-10-13, remplace les fiches
-   repliables par lettre) : marqueurs tf-* de tableau-filtrable.xsl, comportement dans
-   delescluze.customJs.js. Mêmes règles que les tableaux des Édits, au rouge de Delescluze. */
+/* Index des personnes en tableau triable et filtrable : marqueurs tf-* de tableau-filtrable.xsl,
+   comportement dans delescluze.customJs.js ; règles des tableaux des Édits, au rouge de Delescluze. */
 #main #article .tf-cadre { margin: 1.2rem 0 2rem; }
 /* Arrivée par un lien (dots-target) : l'en-tête collant couvrirait la ligne, sauf après un « voir ». */
 #main #article .tf-barre {
@@ -711,24 +618,13 @@
 @media (max-width: 760px) {
   #main #article .tf-cadre { overflow-x: auto; }
     }
-/* Étiquette (Carnet 1, Introduction…) au-dessus de ses liens : toute la largeur de la
-   colonne pour les liens */
-/* Lignes compactes (2026-10-13) : biographie longue limitée à 4 lignes tant que « Lire la
-   suite » est fermé ; mentions nombreuses (plus de 5) repliées sous leur résumé. Sans
-   JavaScript : details natif, :has() pour la biographie. */
 [collid="delescluze"] #main #article :is(a.app-ref, .app > a.noteref) sup { font-style: italic; }    /* même pas que les notes */
-/* 2026-11-05 : filet sous l'apparat retiré (Maxime : « supprimer la barre du bas »). */
 
-/* Tableaux : police du texte (2026-10-19), et non le « sans-serif » générique du navigateur. */
+/* Tableaux : police du texte, et non le « sans-serif » générique du navigateur. */
 [collid="delescluze"] #main #article :is(table, th, td, caption) { font-family: inherit; }
-/* 2026-10-19 : titre de page (h1.head.page) aux tailles de hteiml, comme les autres corpus : la règle
-   des h2 (« .head.page »), placée après celle des h1, le ramenait à la taille d'un h2. */
 /* ==== fin appels de note ==== */
-/* ==== Titres et espacements des pages de texte (2026-10-19, modèle : Montferrand) ====
-   Tailles de hteiml en gras ; environ 17 px entre un titre et son texte : sans le retrait de hteiml
-   au-dessus du h1 ni celui des sections imbriquées (1 rem / 1,25 rem qui s'additionnent), h2-h4 en
-   interligne normal (h2 : deux fois la taille du texte). Les blancs ne sont resserrés que hors des actes
-   (pas de header.front). */
+/* ==== Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre un titre
+   et son texte ; blancs resserrés hors des actes (pas de header.front). ==== */
 [collid="delescluze"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
 [collid="delescluze"] #main #article h2.head { font-size: 140%; }
 [collid="delescluze"] #main #article h3.head { font-size: 130%; }
@@ -739,14 +635,8 @@
 /* ==== fin titres et espacements ==== */
 
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre (bloc commun) : jaune 1,8 s puis fondu jusqu'à 3 s, classe cible-arrivee posée
+   par elec.customJs.js (pas sur un titre ni depuis le sommaire) ; ligne de tableau : ses cellules ; details : son résumé. ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: #fbeeb8; }
   100%    { background-color: transparent; }
@@ -766,14 +656,8 @@
 /* ==== fin arrivée sur une ancre ==== */
 
 
-/* --------------------------------------------------------------------------
-   Volet Mirador en mode texte (2026-09-11, D7 — même correctif que
-   saintgermaindespres.customCss.css, section 8) : dans DocumentPage.vue,
-   `#mirador-view { position: relative }` l'emporte sur
-   `.text-mode .mirador-view { position: absolute; visibility: hidden }` ;
-   le volet invisible restait dans le flux (page de 2469 px pour 1280) et son
-   marginTop « sticky » faisait défiler la page de travers.
-   -------------------------------------------------------------------------- */
+/* Volet Mirador en mode texte : `#mirador-view { position: relative }` de DocumentPage.vue l'emporte sur
+   `.text-mode .mirador-view` ; sans cette règle, le volet invisible reste dans le flux. */
 
 .text-mode #mirador-view {
   position: absolute;
@@ -784,10 +668,8 @@
 }
 
 
-/* 2026-10-04 — Élément visé par une ancre, surligné aux couleurs du corpus. `.dots-target`
-   double `:target` : dots-vue pose cette classe sur l'élément visé quand une URL à ancre est
-   ouverte à froid (le fragment est monté après que le navigateur a résolu l'ancre). Les
-   grands blocs ne sont pas repeints : un filet ou leur seul titre. */
+/* Élément visé par une ancre, surligné aux couleurs du corpus ; `.dots-target` double `:target` (ancre
+   ouverte à froid). Les grands blocs ne sont pas repeints : un filet ou leur seul titre. */
 .document-area #main #article aside.edition:target,
 .document-area #main #article aside.edition.dots-target,
 .document-area #main #article a.noteref:target,
@@ -811,12 +693,9 @@
   box-shadow: inset 3px 0 0 #5f004d;
 }
 
-/* === SECTION GARDE DEBUT (page de garde commune, 2026-10-08 ; ne modifier qu entre ces deux marqueurs) === */
-/* Page de garde COMMUNE à tous les projets (commun/garde.xsl) : copie exacte de Montferrand dev
-   (comptes.customCss.css § 8, mesures du 2026-10-08) ; seule la couleur suit le corpus (--fill-color).
-   La table des matières est le sommaire de DoTS-vue (.bottom-toc), placé SOUS le titre, pleine largeur,
-   au même retrait que le texte (padding par défaut de DoTS-vue : 20px 10% 120px), sur la seule page
-   de garde (wrapper qui contient .titlestmt). */
+/* === SECTION GARDE DEBUT (page de garde commune ; ne modifier qu'entre ces deux marqueurs) === */
+/* Page de garde commune à tous les projets (commun/garde.xsl), identique à Montferrand ;
+   seule la couleur suit le corpus (--fill-color). */
 .document-area #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -834,8 +713,6 @@
   text-align: center !important;
 }
 .document-area #article .titlestmt .editors { text-align: center; text-indent: 0; }
-/* 2026-12-02 (Maxime : « pas centré ») : une règle justify à deux #id l'emportait ; même spécificité + 1 classe. */
-.document-area #main #article .titlestmt .editors { text-align: center; text-indent: 0; }
 .document-area #article .titlestmt .editors-label { font-style: italic; color: #666; font-variant: normal; }
 .document-area #article .titlestmt .editor {
   font-size: clamp(1rem, 2.5vw, 1.15rem);
@@ -853,23 +730,10 @@
   padding-top: 0.5rem;
   margin-top: 0.5rem;
 }
-/* 2026-10-13 : le sommaire n'est plus déplacé sous le titre (règles .wrapper:has(.titlestmt)
-   retirées, comme pour Dubourg) : il sautait à l'arrivée de la page de titre. */
 /* === SECTION GARDE FIN === */
 
-/* ==== Tableau filtrable : texte des cellules et petit écran (2026-10-13 ; 2026-10-14) ====
-   Bloc commun à tous les tableaux tf-* (module tableau-filtrable.xsl), identique dans la
-   CSS de chaque corpus qui en a. Deux ids en tête de sélecteur : il l'emporte sur les
-   règles propres au corpus.
-   - Paragraphes dans une cellule : ni justifiés ni en retrait (une colonne étroite
-     justifiée ouvre de grands blancs entre les mots).
-   - Petit écran, sur le modèle de la recherche des cartulaires (dev.chartes.psl.eu/elec/
-     cartulaires/search) : les en-têtes de tri forment une rangée de boutons de même
-     largeur, l'indicateur au-dessus du nom, entre deux filets ; chaque ligne devient un
-     bloc de valeurs empilées, sans cadre ni libellé, séparé du suivant par un filet.
-     Les filtres (que la recherche n'a pas) s'empilent, chacun avec son libellé.
-   - Champs de saisie à 16px sur écran tactile : en dessous, Safari iOS zoome la page
-     à la saisie et ne dézoome pas. */
+/* ==== Tableau filtrable (bloc commun tf-*, deux ids pour l'emporter sur le corpus) : cellules ni justifiées ni
+   en retrait ; petit écran : en-têtes en boutons, lignes en blocs empilés, champs à 16px (zoom de Safari iOS). ==== */
 #main #article .tf-cadre td p {
   margin: 0;
   text-align: left;
@@ -1003,13 +867,11 @@
 }
 /* ==== fin tableau filtrable ==== */
 
-/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) : bloc générique, même mise en page que les notes
+   (trait vertical au même endroit, lettre calée à droite juste avant, comme les numéros). ==== */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
-  /* 2026-11-24 (Maxime) : apparat dans le cadre grisé de hteiml, comme les autres corpus (copie du bloc des cartulaires). */
+  /* apparat dans le cadre grisé de hteiml, comme les autres corpus */
   padding: 1em;
   background-color: #f3f4f6;
   margin-left: -1em;
@@ -1028,7 +890,7 @@
 .document-views #article .footnotes .apparatus span.note > a {
   position: absolute;
   right: calc(100% + .76em);
-  font-size: 1em;   /* 2026-11-13 : même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), pour garder la colonne alignée */
   color: var(--fill-color);
   font-weight: 700;
   text-decoration: none;
@@ -1042,16 +904,14 @@
 .document-views #article .footnotes .apparatus .wit { font-family: inherit; }
 /* ==== fin bloc apparat ==== */
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES : h1 en violet, h2 à h6 en gris ; couleur seule, identique dans chaque corpus.
+   !important : passe devant les couleurs de titre des corpus. ==== */
 .document-views #article h1 { color: #5f004d !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
 /* ==== fin bloc titres ==== */
 
-/* ==== INDEX DES PERSONNES EN LISTE (2026-10-27) : modèle des index des cartulaires. Une entrée
-   par personne (li.dl-personne, ancre = son @xml:id), vedette en petites capitales, dates et
-   fonction, numéros d'actes en liens. Remplace le tableau triable (dl-index-complet). ==== */
+/* ==== INDEX DES PERSONNES EN LISTE (modèle des index des cartulaires) : une entrée par personne
+   (li.dl-personne, ancre = @xml:id), vedette en petites capitales, dates, fonction, numéros d'actes en liens. ==== */
 #main #article .dl-personnes { list-style: none; margin: 0 0 2rem; padding: 0; }
 #main #article .dl-personnes > li { margin: 0; padding: .6em 0 .7em; border-bottom: 1px solid #ebe6e0; text-indent: 0; line-height: 1.45; scroll-margin-top: 90px; }
 #main #article .dl-personnes > li:target,
@@ -1072,26 +932,23 @@
 #main #article .dl-personnes .dl-passage a { color: #8a837c; font-style: italic; }
 /* ==== fin index des personnes en liste ==== */
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; a.pb, a.noteref, a.bookmark et noms
+   liés à l'index (a.persName, a.placeName, a.rs) gardent la couleur du corpus. ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
 
-/* Relecture du 30/10 (page de comparaison avant/après) : paragraphe coupé par un changement de page (pb break="no") : flèche en fin de page et en reprise, sans alinéa (proposition A) */
+/* Paragraphe coupé par un changement de page (pb break="no") : flèche en fin de page et en début de la suite, sans alinéa */
 [collid="delescluze"] #article p.coupe-reprise { text-indent: 0 !important; }
 [collid="delescluze"] #article p.coupe-reprise::before { content: "→ "; color: #999; }
 [collid="delescluze"] #article p.coupe-fin::after { content: " →"; color: #999; }
 
-/* 2026-11-04 (responsive) : la référence (élément flex) peut rétrécir et ses URL se couper
-   (sources et bibliographie : +57px sur téléphone). */
+/* La référence (élément flex) peut rétrécir et ses URL se couper, sur téléphone. */
 [collid="delescluze"] #main #article li.bibl > .bibl-texte { min-width: 0; overflow-wrap: anywhere; }
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte, comme Actes royaux du Poitou. */
 #main #article {
   line-height: 28px;
 }

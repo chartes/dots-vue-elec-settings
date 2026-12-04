@@ -7,9 +7,9 @@
       "collectionShortTitle": "Du Cange"
     },
     "pageHeader": {
+      "collectionBannerImg": "glossarium_favre_10vol.jpg",
       "collectionAltTitle": "Glossarium mediae et infimae latinitatis",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "glossarium_favre_10vol.jpg"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -20,23 +20,14 @@
       "cardCollectionPerPage": 30,
       "logo": "C._du_Cange.jpg",
       "browseButtonText": "Parcourir le glossaire",
-      "openState": true,
-      "displaySort": [
-        "ducange_presentation",
-        "lettres",
-        "glossaire",
-        "ducange_rerum",
-        "ducange_auctorum"
-      ]
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "Glossarium mediae et infimae latinitatis",
-    "footerSubtitles": [
-      "Charles du Fresne, sieur du Cange, et al., éd. augm., Niort : L. Favre, 1883-1887",
-      "Édition électronique : École nationale des chartes – PSL (2007-2009), sous la direction d’Anita Guerreau-Jalabert"
-    ],
-    "footerDescription": "Numérisation et balisage réalisés avec le soutien de l’Agence nationale de la recherche (ANR OMNIA, 2009-2012) et du TGE Adonis (CNRS, CRN TELMA, 2008). Texte sous licence Creative Commons BY-NC-ND 2.0 France.",
+    "footerSubtitles": null,
+    "footerDescription": "",
     "footerLogos": {
       "biblissima": null
     }
@@ -45,8 +36,7 @@
     "tableOfContentDepth": 2,
     "editByLevel": 1,
     "editByCiteType": [
-      "entry",
-      "index"
+      "entry"
     ],
     "countByCiteType": [
       "entry"
@@ -54,8 +44,8 @@
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "ducange",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -110,7 +100,6 @@
     "onlyDeclared": true,
     "fields": []
   },
-  "collectionCustomJs": "ducange",
   "customRoutes": [
     {
       "name": "Search",
@@ -118,5 +107,20 @@
       "compName": "SearchPage"
     }
   ],
-  "collectionCustomFonts": "ducange"
+  "searchConfig": {
+    "target": "fragment",
+    "defaultSort": "corpus_order",
+    "include": { "citeTypes": ["entry"] },
+    "searchType": {
+      "default": "notice",
+      "options": {
+        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1, "autocomplete": { "minTermLength": 3, "size": 10, "children": true } },
+        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
+      }
+    },
+    "countLabel": { "singular": "entrée", "plural": "entrées" },
+    "columns": [
+      { "key": "dublinCore.title", "label": "Entrée", "sortKey": "corpus_order" }
+    ]
+  }
 }

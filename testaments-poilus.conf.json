@@ -8,7 +8,7 @@
     "pageHeader": {
       "collectionBannerImg": "banner_testaments-poilus.jpg",
       "collectionAltTitle": "Testaments de guerre de Poilus parisiens (1914-1918)",
-      "aboutButtonText": "À propos"
+      "aboutButtonText": "Le projet"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -18,11 +18,21 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Consulter les testaments",
-      "singleResourceButtonText": "Ouvrir le document"
+      "singleResourceButtonText": "Ouvrir le document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Accueil",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Choix éditoriaux",
+      "compName": "about2"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Testaments de guerre de Poilus parisiens (1914-1918)",
     "footerSubtitles": [
@@ -44,21 +54,13 @@
       "lieu",
       "partie",
       "sous-partie",
-      "section"
+      "section",
+      "Accueil",
+      "Crédits"
     ],
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Accueil",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Choix éditoriaux",
-      "compName": "about2"
-    }
-  ],
   "collectionCustomCss": "testaments-poilus",
   "collectionCustomFonts": "testaments-poilus",
   "collectionCustomJs": "testaments-poilus",

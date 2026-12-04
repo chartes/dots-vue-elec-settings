@@ -1,61 +1,18 @@
-/* Saint-Germain-des-Prés — feuille en blocs (2026-10-14), reconstruite le 13/10/2026.
-   1. Couleurs du corpus
-   2. Historique ÉLEC : theme/base.css et template.css, comportement des images (D14e-6)
-   3. Blocs hteiml génériques : aucun (pas de notes hteiml dans les pages)
-   4. Propre au projet
-   5. Mécanismes communs dots-vue : volet Mirador, sommaire (D11, D42), cibles d'ancre, page de titre */
+/* Saint-Germain-des-Prés — 1. couleurs ; 2. styles ÉLEC (base.css, template.css), images ; 3. blocs hteiml ;
+   4. propre au projet ; 5. mécanismes dots-vue : volet Mirador, sommaire, cibles d'ancre, page de titre */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* 1. Couleurs du corpus */
 
 /* Aucune : couleurs par défaut de dots-vue. */
 
-/*=============================================================
- 2. HISTORIQUE ÉLEC (theme/base.css, template.css)
- =============================================================*/
-
-/* Saint-Germain-des-Prés — feuille reconstruite le 13/10/2026 : celle de la version
-   précédente (tirée de theme/base.css et template.css de l'ÉLEC), sans le socle D12. */
-
-/* ============================================================================
-   Restauration de l'église Saint-Germain-des-Prés — CSS spécifique du corpus,
-   adaptée au gabarit DoTS Vue.
-
-   POURQUOI CE FICHIER A ÉTÉ REFAIT (2026-09-09)
-   ---------------------------------------------
-   La version précédente (402 lignes) concaténait quatre feuilles du site ÉLEC :
-   `theme/foundation.min.css` (le framework Foundation complet, normalize.css
-   inclus), `theme/template.css`, `theme/base.css` et `theme/colorbox.css`.
-
-   App.vue injecte cette feuille dans un <style id="customCss"> ajouté en dernier
-   dans <head> : un framework CSS entier s'appliquait donc à TOUTE l'application
-   dots-vue, avec la précédence maximale — reset `*`, `html`, `body`, grille
-   `.row`/`.column`, boutons, formulaires, plus les règles de gabarit d'ÉLEC
-   (`header#header`, `#main-menu`, `#main`, `footer`, `.container`, `.inner`) et
-   des sélecteurs nus `a`, `h1`-`h6`, `ul`, `li`, `ol`, `table`, `img`, `p`,
-   `input`, `select`. `#main` est en outre le conteneur émis par la XSL DoTS :
-   les valeurs de mise en page d'ÉLEC s'y appliquaient directement.
-
-   CE QUI EST CONSERVÉ
-   -------------------
-   La personnalité éditoriale d'ÉLEC (rouge #bc052d, titres Georgia gras, filet
-   sous le h1, puces carrées, justification), reprise valeur pour valeur de `theme/base.css` et
-   `theme/template.css`, limitée à la zone de texte TEI.
-
-   Les @font-face « CartaNovaTexte » de template.css sont abandonnés : les
-   fichiers de fonte répondent 404 sur ÉLEC (vérifié le 2026-09-09), le site
-   historique retombe donc lui-même sur la pile serif par défaut.
-
-   PORTÉE : `#main #article` est le conteneur émis par la chaîne XSL DoTS.
-   La page contient un SECOND `id="article"` (le sommaire de bas de page de
-   dots-vue) ; seul celui de la zone de texte est fils de `#main`.
-   ============================================================================ */
+/* 2. Styles ÉLEC (theme/base.css, template.css) */
 
 
-/* --------------------------------------------------------------------------
-   1. Colonne de texte — theme/template.css : body { #fbf8f4, serif }
-   -------------------------------------------------------------------------- */
+/* Styles éditoriaux d'ÉLEC (rouge, puces carrées, justification), limités à la zone de texte TEI. Portée #main #article :
+   la page contient un second id="article" (sommaire de bas de page de dots-vue), hors de #main. */
+
+
+/* 2.1 Colonne de texte */
 
 #main #article {
   color: #000;
@@ -65,46 +22,33 @@
 #main #article p { margin: 0 0 1em; text-align: justify; }
 
 
-/* --------------------------------------------------------------------------
-   2. Titres — theme/base.css
-   -------------------------------------------------------------------------- */
+/* 2.2 Titres */
 
-#main #article h1 { font-weight: bold; }  /* 2026-10-19 : police Georgia retirée (police de hteiml) */
+#main #article h1 { font-weight: bold; }  /* police de hteiml */
 
-/* 2026-10-19 : filet sous le titre retiré ; tailles de hteiml (bloc « Titres et espacements »). */
+/* Tailles des titres : voir le bloc « Titres et espacements ». */
 
 
-/* --------------------------------------------------------------------------
-   3. Liens du texte — theme/base.css
-   -------------------------------------------------------------------------- */
+/* 2.3 Liens du texte */
 
 #main #article a,
 #main #article a:visited { color: #5f004d; text-decoration: none; }
 #main #article a:hover { text-decoration: underline; color: #5f004d; }
 
 
-/* --------------------------------------------------------------------------
-   4. Listes — theme/base.css (puces carrées)
-   -------------------------------------------------------------------------- */
+/* 2.4 Listes (puces carrées) */
 
 #main #article ul { margin: 0 0 1em; padding: 0 0 0 1.2em; }
 #main #article ul li { list-style: square; padding: 0 0 0 10px; margin: 0; }
 
 
-/* --------------------------------------------------------------------------
-   5. Appareil éditorial de la pièce
-   La XSL DoTS sort chaque pièce en `article.text` avec `header.front`
-   (chapeau, date, lieu), puis les divisions `.tradition`, `.transcription`,
-   et les mentions `.listWit`, `.witness`, `.argument`, `.salute`, `.signed`,
-   `.docDate`. Même traitement que la CSS saint-denis, aux couleurs d'ÉLEC.
-   -------------------------------------------------------------------------- */
+/* 2.5 Appareil éditorial de la pièce : header.front (chapeau, date, lieu), .tradition, .transcription,
+   .listWit, .witness, .argument, .salute, .signed, .docDate (sortie de la XSL DoTS). */
 
 #main #article .front { margin-bottom: 1.5em; }
-/* 2026-10-12 : la CSS de hteiml (renderer d'elec.conf.json) met tout <front> sur fond gris ;
-   fond blanc, le reste de sa mise en page gardé (comme Du Bourg et Montferrand). */
+/* hteiml (renderer d'elec.conf.json) met <front> sur fond gris : fond blanc, le reste de sa mise en page gardé. */
 #main #article .front { background-color: #fff; }
-/* 2026-11-02 : plus de cadre pointillé autour de l'en-tête des pièces (ni de la page de présentation) :
-   titre et texte à plat, comme les autres corpus. La signature (« Philippe Plagnieux ») est à droite, en italique. */
+/* En-tête des pièces et page de présentation sans cadre ; signature (div.byline) à droite, en italique. */
 #main #article section.front { padding: 0; margin: 0 0 1.5em; }
 [collid="saintgermaindespres"] #main #article section.front > div.byline { text-align: right; font-style: italic; font-size: .9rem; color: #5a5257; margin: 0 0 1.5rem; }
 #main #article section.front > h1.head { font-size: 1.6em; margin: 0 0 .75rem; }
@@ -113,17 +57,13 @@
 #main #article .docDate { font-variant: small-caps; }
 #main #article .argument { font-size: .95em; }
 
-/* 2026-10-19 : tradition sans l'encadré rose de l'ancien site : liste simple, un peu plus petite. */
+/* Tradition : liste simple, un peu plus petite. */
 #main #article .tradition,
 #main #article .listWit { margin: .5rem 0 0; padding: 0; font-size: .9em; }
 #main #article .witness { display: block; }
 
-/* 2026-11-04 : cartouche des pièces sur le modèle des cartulaires (Maxime : « logique cartulaires vu qu'il y a
-   des witness ») ; la bascule Transcription / Tradition du 02/11 est retirée, la tradition est toujours visible.
-   Seulement l'en-tête d'une pièce (section.front qui contient la tradition), pas la page de présentation :
-   cadre pointillé prune, titre puis « Extrait de… », témoins en plus petit, même blanc (1,5 rem) entre les blocs. */
-/* 2026-11-13 (Maxime, l29 : « pas les mêmes règles que pour les cartulaires ») : hteiml sort désormais header.front,
-   le bloc ne visait plus que section.front et ne s'appliquait plus ; header.front ajouté. */
+/* Cartouche de l'en-tête d'une pièce (section.front contenant la tradition, ou header.front émis par hteiml),
+   pas la page de présentation : cadre pointillé prune, titre, date, témoins plus petits, 1,5 rem entre les blocs. */
 [collid="saintgermaindespres"] #main #article :is(section.front:has(> section.tradition), header.front) {
   --acte-blanc: 1.5rem;
   position: relative;
@@ -143,8 +83,7 @@
   /* témoins comme dans les cartulaires, même sans sigle : puce carrée, retrait de 40 px */
   .listWit { padding-left: 40px; }
   li.witness { display: list-item; list-style: square; padding-left: 0; font-size: 0.85em; line-height: 1.5; }
-  /* 2026-11-13 : mêmes blancs que les cartulaires (mesurés sur NDRC-AB_0002) : .5ex autour de chaque témoin (li de hteiml),
-     .3rem sous la liste, 1,5 rem sous la tradition */
+  /* .5ex autour de chaque témoin (li de hteiml), .3rem sous la liste, 1,5 rem sous la tradition */
   li.witness { margin: .5ex 0; }
   ul.listWit { margin: 0 0 .3rem; }
   > section.tradition { margin: 0 0 var(--acte-blanc); }
@@ -152,17 +91,15 @@
   > .argument { font-size: 1em; }
 }
 
-/* 2026-10-19 : texte sans filet ni grand blanc au-dessus. */
+/* Texte sans filet ni grand blanc au-dessus. */
 #main #article .transcription { margin-top: 0; padding-top: 0; }
 
 
-/* --------------------------------------------------------------------------
-   6. Images et tableaux — theme/base.css
-   -------------------------------------------------------------------------- */
+/* 2.6 Images et tableaux */
 
 #main #article table { font-size: .95em; border-collapse: collapse; }
 #main #article th,
-#main #article td { border: 1px solid #ddd; padding: .35em .6em; vertical-align: top; }  /* 2026-10-19 : cellules aérées */
+#main #article td { border: 1px solid #ddd; padding: .35em .6em; vertical-align: top; }  /* cellules aérées */
 #main #article sup { top: -.3em; }
 
 
@@ -170,18 +107,67 @@
 
 #main #article a.bookmark:hover { color: #5f004d; }
 
-/* ==== D14e-6 : les 64 images ====
-   Images affichées dans la colonne du texte, à leur taille dans la limite de la largeur disponible. */
+/* ==== Images agrandissables sans script (les fragments sont compilés comme gabarits Vue) : <details>/<summary>.
+   Fermé : vignette dans le texte ; ouvert : image en taille réelle. ==== */
+
 #main #article .sgdp-figure { display: block; margin: 1rem 0; }
-#main #article .sgdp-figure-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; }
+#main #article .sgdp-figure > summary {
+  display: block;
+  cursor: zoom-in;
+  list-style: none;
+}
+#main #article .sgdp-figure[open] > summary { cursor: zoom-out; }
 
-/* Les 48 renvois aux PDF d'attachements restent sur l'ancien site ELEC. */
+
+#main #article .sgdp-figure-ouvrir,
+#main #article .sgdp-figure-fermer {
+  display: inline-block;
+  margin-top: .3rem;
+  color: #5f004d;
+  font-size: .9em;
+}
+#main #article .sgdp-figure-fermer,
+#main #article .sgdp-figure[open] .sgdp-figure-ouvrir,
+#main #article .sgdp-figure[open] .sgdp-figure-vignette { display: none; }
+#main #article .sgdp-figure[open] .sgdp-figure-fermer { display: inline-block; }
+/* Ouvert : le summary (« Réduire l'image »), qui précède l'image dans le HTML, est posé en bas du details,
+   dans un blanc réservé de la hauteur du bouton. */
+#main #article .sgdp-figure[open] { position: relative; padding-bottom: 1.9rem; }
+#main #article .sgdp-figure[open] > summary { position: absolute; left: 0; bottom: 0; }
+
+/* Fermé : page entière à la hauteur de l'écran (sans la limite générique img max-width/max-height). Ouvert : taille
+   réelle, jamais agrandie, centrée, jusqu'à 120 % de la colonne (déborde dans le padding de #article ; 100 % sous 900px). */
+#main #article .sgdp-figure-vignette {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  border: 1px solid #ddd;
+}
+#main #article .sgdp-figure[open] > .sgdp-figure-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 120%;
+  max-height: none;
+  margin: .4rem auto;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (max-width: 900px) {
+  #main #article .sgdp-figure[open] > .sgdp-figure-image {
+    max-width: 100%;
+    left: auto;
+    transform: none;
+  }
+}
+
+/* Renvois aux PDF d'attachements hébergés sur le site ÉLEC : mention [PDF] après le lien. */
 #main #article a.sgdp-pdf::after { content: " [PDF]"; font-size: .85em; }
-/* ==== fin D14e-6 ==== */
+/* ==== fin images agrandissables ==== */
 
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* 3. Blocs hteiml génériques */
 
 /* Aucun. */
 
@@ -191,14 +177,11 @@
    dernière, juste avant les notes, n'en a pas besoin (le pied de page a déjà son filet court). */
 [collid="saintgermaindespres"] #main #article .body > .div:last-child { border-bottom: none; padding-bottom: 0; }
 
-/* Tableaux : police du texte (2026-10-19), et non le « sans-serif » générique du navigateur. */
+/* Tableaux : police du texte, et non le « sans-serif » générique du navigateur. */
 [collid="saintgermaindespres"] #main #article :is(table, th, td, caption) { font-family: inherit; }
 /* ==== fin appels de note ==== */
-/* ==== Titres et espacements des pages de texte (2026-10-19, modèle : Montferrand) ====
-   Tailles de hteiml en gras ; environ 17 px entre un titre et son texte : sans le retrait de hteiml
-   au-dessus du h1 ni celui des sections imbriquées (1 rem / 1,25 rem qui s'additionnent), h2-h4 en
-   interligne normal (h2 : deux fois la taille du texte). Les blancs ne sont resserrés que hors des actes
-   (pas de header.front). */
+/* ==== Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre un titre et son texte ;
+   les blancs ne sont resserrés que hors des actes (pas de header.front). ==== */
 [collid="saintgermaindespres"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
 [collid="saintgermaindespres"] #main #article h2.head { font-size: 140%; }
 [collid="saintgermaindespres"] #main #article :is(h2, h3, h4).head { font-weight: 900; line-height: 1.3; }
@@ -207,14 +190,8 @@
 /* ==== fin titres et espacements ==== */
 
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre (bloc commun) : classe cible-arrivee posée par elec.customJs.js, jaune 1,8 s puis fondu ;
+   ligne de tableau : ses cellules, details : son résumé ; pas sur un titre ni sommaire ouvert (deux dernières règles). ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: #fbeeb8; }
   100%    { background-color: transparent; }
@@ -234,17 +211,8 @@
 /* ==== fin arrivée sur une ancre ==== */
 
 
-/* --------------------------------------------------------------------------
-   8. Volet Mirador en mode texte (2026-09-11, D7)
-   DocumentPage.vue veut sortir le volet du flux en mode texte
-   (`.text-mode .mirador-view { position: absolute; visibility: hidden }`),
-   mais sa règle `#mirador-view { position: relative }` (sélecteur d'id, plus
-   fort) l'emporte : le volet invisible restait un élément flex de 1225 px à
-   droite du texte (page de 2469 px de large pour 1280) et son marginTop
-   « sticky », recalculé à chaque défilement, produisait le défilement
-   anormal signalé après un clic sur un renvoi. Le corpus n'a aucune image
-   IIIF : le volet est inutile en mode texte.
-   -------------------------------------------------------------------------- */
+/* 5. Volet Mirador en mode texte : #mirador-view { position: relative } (id, plus fort) de DocumentPage.vue
+   le garderait dans le flux ; le corpus n'a aucune image IIIF, le volet est sorti du flux et masqué. */
 
 .text-mode #mirador-view {
   position: absolute;
@@ -255,34 +223,8 @@
 }
 
 
-/* ============================================================================
-   D42 (2026-09-14) — Sommaire : titres longs, troncature d'AFFICHAGE.
-
-   POURQUOI
-   --------
-   Certains libellés de sommaire sont longs parce que le texte de l'éditeur
-   l'est : l'analyse d'un acte, une rubrique médiévale, le résumé d'un
-   testament. Les amputer dans le registre de fragments serait mutiler la
-   donnée. On les tronque donc À L'AFFICHAGE, sur deux lignes.
-
-   Le texte complet reste dans le DOM : il est sélectionnable, trouvable par
-   la recherche du navigateur, et lu en entier par les lecteurs d'écran.
-   Rien n'est perdu, seule la hauteur de la ligne du sommaire est bornée.
-
-   PORTÉE — délibérément étroite
-   -----------------------------
-   `#toc-tree a.toc-title` : l'ancre de titre de l'arbre du sommaire émis par
-   TOC.vue, et rien d'autre. Pas de sélecteur sur `a`, `li`, `.tree` ni
-   `.container`, qui servent ailleurs dans la page.
-
-   `display:-webkit-box` est requis par `-webkit-line-clamp` ; l'ancre est un
-   enfant de `.li.container{display:flex}` et reste donc un élément de flex.
-   Les navigateurs sans line-clamp affichent le titre entier : dégradation
-   sans casse.
-
-   NE PAS élargir ce sélecteur : une règle trop large a déjà cassé un autre
-   corpus sur ce projet.
-   ============================================================================ */
+/* ==== Sommaire : titres longs tronqués à l'affichage sur deux lignes (texte complet dans le DOM). Sélecteur volontairement
+   étroit (#toc-tree a.toc-title) ; -webkit-box requis par -webkit-line-clamp. ==== */
 
 #toc-tree a.toc-title {
   display: -webkit-box;
@@ -293,10 +235,8 @@
   overflow-wrap: anywhere;
 }
 
-/* 2026-10-04 — Élément visé par une ancre, surligné aux couleurs du corpus. `.dots-target`
-   double `:target` : dots-vue pose cette classe sur l'élément visé quand une URL à ancre est
-   ouverte à froid (le fragment est monté après que le navigateur a résolu l'ancre). Les
-   grands blocs ne sont pas repeints : un filet ou leur seul titre. */
+/* Élément visé par une ancre, aux couleurs du corpus. .dots-target double :target : dots-vue la pose quand une URL
+   à ancre est ouverte à froid (fragment monté après la résolution de l'ancre). */
 .document-area #main #article aside.note:target,
 .document-area #main #article aside.note.dots-target,
 .document-area #main #article a.noteref:target,
@@ -305,8 +245,7 @@
   box-shadow: inset 3px 0 0 #5f004d;
 }
 
-/* 2026-10-12 : page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document
-   est ouvert sans refId) : même bloc que Montferrand, les chroniques latines et Du Bourg. */
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert sans refId). */
 #main #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -336,7 +275,7 @@
   margin-top: 0.5rem;
 }
 
-/* ==== Cartouche d'acte (2026-11-13, repris des Obituaires) : mêmes règles que cartulaires.customCss (header.front) ==== */
+/* ==== Cartouche d'acte (header.front) : mêmes règles que cartulaires.customCss ==== */
 .document-area #article header.front {
   --acte-blanc: 1.5rem;
   position: relative;
@@ -353,10 +292,8 @@
 .document-area #article header.front > section.tradition { margin: 0; padding: 0; }
 .document-area #article header.front ul.listWit { margin: 0 0 .3rem; }
 
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) : bloc générique, identique dans chaque corpus ;
+   régler les écarts dans le bloc « propre au projet ». ==== */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -365,9 +302,8 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (html.css met .5ex de retrait en haut et en bas de chaque note,
+   que le trait recouvrait) ; texte des notes aligné, avec ou sans signe de citation avant lui. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
@@ -375,9 +311,7 @@
   padding-left: 1.3em;
 }
 /* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+   calée à gauche, même police, en violet (passe devant le bloc liens). */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -400,34 +334,29 @@
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES : couleur des titres, identique dans chaque corpus : h1 violet, h2 à h6 gris ; seule la couleur
+   est fixée. !important : passe devant les couleurs de titre des corpus. ==== */
 .document-views #article h1 { color: #5f004d !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
 /* ==== fin bloc titres ==== */
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet, identique dans chaque corpus ; à part : a.pb,
+   a.noteref, a.bookmark, a.persName, a.placeName, a.rs, qui gardent la couleur du corpus. ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.notebottom):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* ==== fin bloc liens ==== */
 
 
-/* 2026-11-13 (Maxime) : numéros des notes dans le panneau « Afficher les notes » en violet du site, comme au pied
-   de l'acte et dans les cartulaires (le bloc liens les passait en bleu). */
+/* Numéros des notes du panneau « Afficher les notes » en violet du site (passe devant le bloc liens). */
 [collid="saintgermaindespres"] #main a.notebottom,
 [collid="saintgermaindespres"] #main .aside-noteref-content a.notebottom,
 [collid="saintgermaindespres"] #main #article a.notebottom { color: var(--fill-color); }   /* #article : passe devant « #main #article a » */
 
-/* 2026-11-13 (Maxime) : témoins de l'en-tête à la taille des cartulaires (13,6 px) : la réduction de .tradition et
-   .listWit (.9em, 2026-10-19) s'appliquait au témoin, à .85em dans les cartulaires. */
+/* Témoins de l'en-tête à .85em (13,6 px), la tradition et la liste restant à la taille du texte. */
 [collid="saintgermaindespres"] #main #article header.front :is(section.tradition, ul.listWit) { font-size: 1em; }
 [collid="saintgermaindespres"] #main #article header.front li.witness { font-size: .85em; }
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte. */
 #main #article {
   line-height: 28px;
 }

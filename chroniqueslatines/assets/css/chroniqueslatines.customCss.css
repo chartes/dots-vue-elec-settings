@@ -1,373 +1,18 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection chroniqueslatines
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color schema of the collection chroniqueslatines and its children (CSS variables) */
 
 /* Using css variables */
 :root {
   --fill-color: #5f004d;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection chroniqueslatines
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — CSS of specific HTML elements of the collection chroniqueslatines and its children */
 
 .document-views #article {
   --accent: #5f004d;
   --muted: #8a837c;
+  --rule: #e4e4e4;
   --highlight: #fbf3d5;
 
-  /* ---------- Texte courant ---------- */
-  & blockquote { margin: 0; }
-  /* Citation de plusieurs paragraphes (div.cit_n) : même écart que les paragraphes du texte
-     (ils sortaient collés, et la lettrine de chacun débordait sur la ligne du dessus). */
-  .cit_n > p { margin: 0 0 1rem; }
-  & q { font-style: italic; }
-  .head { color: var(--accent); }
-  & h1.head {
-    color: var(--fill-color, var(--accent));
-    font-size: 1.6rem; /* comme les titres de chapitre : Lettre, Bibliographie, Références */
-  }
-  & h2.head { font-size: 1.15rem; } /* sous-titre : « Bibliographie sur les chroniques latines » */
-  .rubric { color: #8e3a7e; } /* prune clair, distinct des titres (contraste ~7:1) */
-
-  .ornament {
-    color: var(--accent);
-    font-size: 200%;
-    line-height: 0; /* la lettrine ne grandit pas la première ligne : interligne régulier */
-  }
-
-  p:not(.noindent) {
-    text-indent: 0;
-  }
-
-  .cb {
-    color: grey;
-    float: none !important;
-    margin-right: 0 !important;
-  }
-}
-
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
-
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
-.document-views #article .footnotes::before {
-  content: "";
-  display: block;
-  width: 33.333%;
-  height: 2px;
-  margin-bottom: 1em;
-  background: #e4e4e4;
-}
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
-.document-views #article .footnotes :is(aside, div).note {
-  margin-bottom: .75rem;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 1.3em;
-}
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
-.document-views #article .footnotes :is(aside, div).note { position: relative; }
-.document-views #article .footnotes :is(aside, div).note a.noteback {
-  position: absolute;
-  right: calc(100% + .76em);
-  margin: 0;
-  font-family: inherit;
-  font-size: 1em;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
-  width: 1.6em;
-  text-align: left;
-  color: #5f004d !important;
-}
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
-.document-views #article .footnotes :is(aside, div).note a.noteback:hover {
-  border-bottom: none;
-  text-decoration: underline;
-}
-/* ==== fin bloc notes ==== */
-
-/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
-.document-views #article .footnotes p.apparatus {
-  margin-bottom: 1.25rem;
-  padding: 0;
-  background: none;   /* 2026-11-05 : sans le fond gris de html.css (hteiml), comme les notes */
-  line-height: 1.55;
-}
-.document-views #article .footnotes .apparatus * ::after { content: " "; }
-.document-views #article .footnotes .apparatus span.note {
-  display: block;
-  position: relative;
-  margin-bottom: .3em;
-  line-height: 1.25;
-  margin-left: 2.5em;
-  padding-left: 1.3em;
-  border-left: 1px solid #ccc;
-}
-.document-views #article .footnotes .apparatus span.note > a {
-  position: absolute;
-  right: calc(100% + .76em);
-  font-size: 1em;   /* 2026-11-13 : même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
-  color: var(--fill-color);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: none;
-}
-/* Lemme fermé par un crochet */
-.document-views #article .footnotes .apparatus .lem::after {
-  content: "]\00a0";
-  color: #8a837c;
-}
-.document-views #article .footnotes .apparatus .wit { font-family: inherit; }
-/* ==== fin bloc apparat ==== */
-
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
-.document-views #article .biblio { margin: 0 0 1.2rem; }
-.document-views #article details.biblio > summary {
-  display: block;
-  list-style: none;
-  cursor: pointer;
-}
-.document-views #article details.biblio > summary::-webkit-details-marker { display: none; }
-.document-views #article .biblio-compte {
-  margin-left: .3em;
-  color: #8a837c;
-  font-size: .85em;
-  font-weight: normal;
-  font-variant: normal;
-  letter-spacing: 0;
-}
-.document-views #article ul.biblio-liste {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.document-views #article ul.biblio-liste > li.bibl {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin: 0;
-  padding: .5em .4rem .5em 0;
-  border-bottom: 1px solid #f1ece6;
-  font-size: 1rem;
-  text-indent: 0;
-  line-height: 1.4;
-  text-align: left;
-}
-.document-views #article ul.biblio-liste > li.bibl::marker { content: none; }
-.document-views #article ul.biblio-liste > li.bibl:hover { background: #f7f4f1; }
-/* Référence entière, retrait suspendu */
-.document-views #article li.bibl > .bibl-texte {
-  flex: 1 1 auto;
-  padding-left: 1.6em;
-  text-indent: -1.6em;
-}
-/* Année, à droite, alignée d'une ligne à l'autre */
-.document-views #article li.bibl > .bibl-annee {
-  flex: 0 0 auto;
-  color: #8a837c;
-  font-size: .85rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-/* Auteur : comme les auteurs de la page « Références » (petites capitales, sans gras) */
-.document-views #article li.bibl .author {
-  font-variant: small-caps;
-  font-weight: normal;
-  letter-spacing: .02em;
-}
-.document-views #article li.bibl cite.title { font-style: italic; }
-.document-views #article li.bibl a {
-  color: inherit;
-  text-decoration: underline dotted #b9afa5;
-  text-underline-offset: .18em;
-}
-@media (max-width: 700px) {
-  .document-views #article ul.biblio-liste > li.bibl { flex-direction: column; gap: .1rem; }
-}
-/* ==== fin bloc bibliographie ==== */
-
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
-
-.document-views #article {
-  /* ---------- Page « Références » : liste repliable (module liste-repliable.xsl, classes lr-*) ---------- */
-
-  /* Groupe et œuvre repliables : rond creux fermé, plein ouvert */
-  & details.lr-groupe > summary,
-  & details.lr-entree > summary {
-    position: relative;
-    list-style: none;
-    cursor: pointer;
-    &::-webkit-details-marker { display: none; }
-  }
-
-  /* Titre du groupe (Romains, Bible…) : un h2 dans le summary (2026-10-15), mis en forme et
-     espacé par hteiml comme les autres intertitres ; plus de petites capitales ni de point. */
-  & details.lr-groupe > summary {
-    display: block;
-
-    /* Nombre d'œuvres : « Romains (12) » (une espace le sépare déjà du titre) */
-    .lr-groupe-nb {
-      margin-left: .1em;
-      color: var(--muted);
-      font-size: .85em;
-      font-weight: normal;
-    }
-  }
-
-  /* Une œuvre : titre à gauche, nombre de passages à droite */
-  & details.lr-entree {
-    border-bottom: 1px solid #f1ece6;
-    scroll-margin-top: 90px;
-
-    > summary {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      padding: .35rem .4rem .35rem 1.4rem;
-      &:hover { background: #f7f4f1; }
-      &::before {
-        content: "○";
-        position: absolute;
-        left: .15rem;
-        color: var(--fill-color, var(--accent));
-        font-size: 1.05em;
-        line-height: 1.25;
-      }
-      > .lr-entree-titre { flex: 1 1 auto; }
-      > .lr-entree-nb {
-        flex: 0 0 auto;
-        color: var(--muted);
-        font-size: .85rem;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-    }
-    &[open] > summary::before,
-    &.dots-target > summary::before,
-    &:has(.dots-target) > summary::before { content: "●"; }
-    &.dots-target > summary { background: var(--highlight); }
-
-    .author { font-variant: small-caps; letter-spacing: .02em; }
-    > .lr-entree-corps { padding: .2rem .2rem .7rem 1.2rem; font-size: .93rem; }
-  }
-
-  /* Œuvre visée par un renvoi : ouverte même dans un groupe replié */
-  & details.lr-entree.dots-target::details-content,
-  & details.lr-entree:has(.dots-target)::details-content,
-  & details.lr-groupe:has(.dots-target)::details-content {
-    content-visibility: visible;
-    display: block;
-  }
-
-  & p.cl-edition {
-    margin: .1rem 0 .5rem;
-    color: #555;
-    font-size: .88rem;
-    text-indent: 0;
-    text-align: left;
-  }
-  .cl-etiquette, .cl-sep, .cl-fois, .cl-vide { color: var(--muted); }
-
-  & dl.cl-chapitres {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: .15rem 1rem;
-    margin: 0;
-
-    > dt {
-      margin: 0;
-      font-weight: normal;
-      white-space: nowrap;
-      scroll-margin-top: 90px;
-
-      /* Lien vers le chapitre (« Préface.8 ») : prune clair des rubriques */
-      > a { color: #8e3a7e; border-bottom-color: #8e3a7e; }
-    }
-    > dd { margin: 0; }
-    > dt.dots-target,
-    > dt.dots-target + dd { background: var(--highlight); }
-  }
-}
-
-/* Notes des citations (2026-10-14) : le signe (= identique, : approchant) se place avant la
-   colonne du texte, entre le trait et lui ; texte aligné avec ou sans signe (padding-left du
-   bloc générique des notes). */
-.document-views #article .footnotes aside.note .cit-signe {
-  display: inline-block;
-  width: 1.3em;
-  margin-left: -1.3em;
-  text-align: center;
-  color: #8a837c;
-}
-
-/*=============================================================
- 5. MÉCANISMES COMMUNS DOTS-VUE
- =============================================================*/
-
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
-@keyframes elec-cible {
-  0%, 60% { background-color: #fbeeb8; }
-  100%    { background-color: transparent; }
-}
-#main #article .cible-arrivee,
-#main #article tr.cible-arrivee > td,
-#main #article details.cible-arrivee > summary { animation: elec-cible 3s ease-out 1; }
-@media (prefers-reduced-motion: reduce) {
-  #main #article .cible-arrivee,
-  #main #article tr.cible-arrivee > td,
-  #main #article details.cible-arrivee > summary { animation: none; outline: 2px solid #fbeeb8; }
-}
-#main #article :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
-.toc-aside-is-opened #main #article .cible-arrivee,
-.toc-aside-is-opened #main #article tr.cible-arrivee > td,
-.toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
-/* ==== fin arrivée sur une ancre ==== */
-
-
-/* Titres des pages « sommaire » (2026-10-15). dots-vue rend une page dont le type n'est pas dans
-   editByCiteType (Introduction, Bibliographie, Références) dans un div.row.dots-ui, et sa remise
-   à zéro (main.css, :where(.dots-ui) h1…h6 : marges 0, graisse 400) annule celles de hteiml :
-   le h1 et le premier h2 se touchaient. On leur rend les valeurs de hteiml, celles des pages de
-   chapitre. */
-.row.dots-ui #main #article h1 { margin: 0 0 .67em; padding-top: 1em; font-weight: 900; }
-.row.dots-ui #main #article :is(h2, h3, h4, h5, h6) { margin: 1em 0; font-weight: 900; }
-
-.document-views #article {
   /* ---------- Titre et éditeurs ---------- */
   .titlestmt {
     max-width: 42rem;
@@ -408,33 +53,249 @@
       color: var(--accent);
     }
   }
+
+  /* ---------- Texte courant ---------- */
+  & blockquote { margin: 0; }
+  /* Citation de plusieurs paragraphes (div.cit_n) : même écart que les paragraphes du texte,
+     sans que la lettrine de chacun déborde sur la ligne du dessus. */
+  .cit_n > p { margin: 0 0 1rem; }
+  & fieldset { border: none; }
+  & q { font-style: italic; }
+  .head { color: var(--accent); }
+  & h1.head {
+    color: var(--fill-color, var(--accent));
+    font-variant: small-caps;
+    font-size: 1.6rem; /* comme les titres de chapitre : Lettre, Bibliographie, Références */
+  }
+  & h2.head {
+    font-size: 1.15rem;
+    color: #585858;
+  } /* sous-titre : « Bibliographie sur les chroniques latines » */
+  .rubric { color: #5f004d; } /* prune clair, distinct des titres (contraste ~7:1) */
+
+  .ornament {
+    color: var(--accent);
+    font-size: 200%;
+    line-height: 0; /* la lettrine ne grandit pas la première ligne : interligne régulier */
+  }
+
+  span.author {
+    font-variant: small-caps;
+  }
+
+  p:not(.noindent) {
+    text-indent: 0;
+  }
+
+  .cb {
+    color: grey;
+    float: none !important;
+    margin-right: 0 !important;
+  }
+  .listBibl li::marker { color: var(--accent); }
+
+  /* ---------- Navigation ---------- */
+  a.here {
+    border: 1px solid #888;
+    padding: 0 .5ex;
+    margin: 0 0 0 .5ex;
+  }
+  .liber ul.children li {
+    display: inline;
+    padding-right: 1em;
+  }
+
+  /* ---------- Page « Références » ---------- */
+
+  /* Groupe et œuvre repliables : rond creux fermé, plein ouvert */
+  & details.listBibl > summary,
+  & details.bibl > summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+  }
+
+  & details.listBibl > summary {
+    margin: 1.8rem 0 .7rem;
+    padding-bottom: .2rem;
+    border-bottom: 1px solid #e3ddd6;
+    color: var(--fill-color, var(--accent));
+    font-variant: small-caps;
+    letter-spacing: .04em;
+    &::before { content: "○ "; }
+
+    /* Nombre d'œuvres : « Romains (12) » */
+    > span.listBibl {
+      margin-left: .35em;
+      color: var(--muted);
+      font-size: .85em;
+      font-variant: normal;
+      letter-spacing: 0;
+    }
+  }
+  & details.listBibl[open] > summary::before,
+  & details.listBibl:has(.dots-target) > summary::before { content: "● "; }
+
+  /* Une œuvre : titre à gauche, nombre de passages à droite */
+  & details.bibl {
+    border-bottom: 1px solid #f1ece6;
+    scroll-margin-top: 90px;
+
+    > summary {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .35rem .4rem .35rem 1.4rem;
+      &:hover { background: #f7f4f1; }
+      &::before {
+        content: "○";
+        position: absolute;
+        left: .15rem;
+        color: var(--fill-color, var(--accent));
+        font-size: 1.05em;
+        line-height: 1.25;
+      }
+      > span.bibl:first-child { flex: 1 1 auto; }
+      > span.bibl:last-child {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: .85rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+    }
+    &[open] > summary::before,
+    &.dots-target > summary::before,
+    &:has(.dots-target) > summary::before { content: "●"; }
+    &.dots-target > summary { background: var(--highlight); }
+
+    .author { font-variant: small-caps; letter-spacing: .02em; }
+    > div.bibl { padding: .2rem .2rem .7rem 1.2rem; font-size: .93rem; }
+  }
+
+  /* Œuvre visée par un renvoi : ouverte même dans un groupe replié */
+  & details.bibl.dots-target::details-content,
+  & details.bibl:has(.dots-target)::details-content,
+  & details.listBibl:has(.dots-target)::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  & p.cl-edition {
+    margin: .1rem 0 .5rem;
+    color: #555;
+    font-size: .88rem;
+    text-indent: 0;
+    text-align: left;
+  }
+  .cl-etiquette, .cl-sep, .cl-fois, .cl-vide { color: var(--muted); }
+
+  & dl.cl-chapitres {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .15rem 1rem;
+    margin: 0;
+
+    > dt {
+      margin: 0;
+      font-weight: normal;
+      white-space: nowrap;
+      scroll-margin-top: 90px;
+
+      /* Lien vers le chapitre (« Préface.8 ») : prune clair des rubriques */
+      > a { color: #8e3a7e; border-bottom-color: #8e3a7e; }
+    }
+    > dd { margin: 0; }
+    > dt.dots-target,
+    > dt.dots-target + dd { background: var(--highlight); }
+  }
+
+  /* ---------- Notes de bas de page ---------- */
+  .footnotes {
+    &::before {
+      content: "";
+      display: block;
+      width: 33.333%;
+      height: 2px;
+      margin-bottom: 1em;
+      background: var(--rule);
+    }
+
+    /* Apparat : séparé des notes par un filet */
+    p.apparatus {
+      margin-bottom: 1.25rem;
+      padding-left: 0;
+      line-height: 1.55;
+    }
+    .apparatus {
+      * ::after { content: " "; }
+      /* Même mise en page que les notes (aside.note de html.css) : trait vertical au même
+         endroit, lettre calée à droite juste avant, comme les numéros 1, 2, 3 */
+      span.note {
+        display: block;
+        position: relative;
+        margin-bottom: .3em;
+        line-height: 1.25; /* trait à la hauteur du texte, comme les notes */
+        margin-left: 2.5em;    /* comme aside.note */
+        padding-left: 1.3em;   /* même colonne de texte que les notes */
+        border-left: 1px solid #ccc;
+      }
+      span.note > a {
+        position: absolute;
+        right: calc(100% + .76em); /* fin de la lettre là où finissent les numéros */
+        color: var(--fill-color, var(--accent));
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: none;
+      }
+      /* Lemme fermé par un crochet */
+      .lem::after {
+        content: "]\00a0";
+        color: var(--muted);
+      }
+      .wit { font-family: inherit; }
+    }
+
+       a.noteback  {
+        position: absolute;
+        color: var(--fill-color, var(--accent));
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: none;
+      }
+
+    /* Notes resserrées, numéros à la taille du texte */
+    /* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
+       de chaque note, que le trait recouvre ; l'écart passe dans la marge. */
+    aside.note { margin-bottom: .75rem; padding-top: 0; padding-bottom: 0; }
+
+    /* Texte des notes aligné, avec ou sans signe : le signe de la citation
+       (= identique, : approchant) se place avant la colonne du texte, entre le trait et lui. */
+    aside.note { padding-left: 1.3em; }
+    /* Le numéro (absolu, placé depuis le début du texte) recule de la largeur de la colonne (1.3em),
+       pour finir là où finissent les lettres de l'apparat. */
+    aside.note a.noteback {
+      margin-left: calc(-8ex - .68em);
+      font-size: 0.9em;
+    }
+    aside.note .cit-signe {
+      display: inline-block;
+      width: 1.3em;
+      margin-left: -1.3em;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Survol du numéro : soulignement du chiffre seul, et non de toute la boîte (5ex de large)
+       soulignée par html.css. */
+    aside.note a.noteback:hover {
+      border-bottom: none;
+      text-decoration: underline;
+    }
+  }
 }
 
-ins {
-  text-decoration: none;
-}
-
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
-.document-views #article h1 { color: #5f004d !important; }
-.document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
-/* ==== fin bloc titres ==== */
-
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
-.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
-.document-views #article .footnotes a.noteback { color: #5f004d !important; }
-/* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
-.document-views #article a.pb { color: #8a8a8a !important; }
-/* ==== fin bloc liens ==== */
-
-/* Relecture du 30/10 (page de comparaison avant/après) : leçon corrigée par l'éditeur : « ] corr. » dans l'apparat (proposition A) */
-[collid="chroniqueslatines"] #article .footnotes .apparatus .lem.corraut::after { content: "]\00a0 corr."; color: #8a837c; }
-
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
-#main #article {
-  line-height: 28px;
+a.bibl {
+  color: var(--fill-color);
 }

@@ -67,14 +67,13 @@
     "displayLeftToc": true
   },
   "documentPageSettings": {
-    "metadataTabLabel": "Notice"
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
   },
   "aboutPageSettings": [],
   "collectionCustomCss": "testaments",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

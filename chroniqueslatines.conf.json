@@ -7,93 +7,75 @@
     },
     "pageHeader": {
       "collectionAltTitle": "Les chroniques latines de Saint-Denis",
-      "aboutButtonText": "Présentation"
+      "aboutButtonText": "À propos",
+      "aboutOpenState": true
     },
     "descriptionSection": {
-      "collectionDescription": ""
+      "collectionDescription": "",
+      "customCollectionDescription": {
+      "compName": "HomePageContent"
+      }
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
-      "browseButtonText": "Lire les chroniques"
+      "browseButtonText": "Lire les chroniques",
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
   "footerSettings": {
     "footerTitle": "Les chroniques latines de Saint-Denis",
     "footerSubtitles": [
-      "Le réservoir de mémoire des historiens français de la fin du Moyen Âge",
-      "École nationale des chartes – PSL"
+      "Édition de Pascale Bourgain"
     ],
-    "footerDescription": "Édition électronique des Chroniques latines de Saint-Denis."
+    "footerDescription": null,
+    "footerLogos": {
+      "biblissima": null
+    }
   },
   "tableOfContentsSettings": {
     "tableOfContentDepth": 2,
     "editByLevel": 2,
     "editByCiteType": [
+      "section",
       "chapitre"
     ],
-    "displayTopToc": true,
+    "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Introduction",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Présentation du texte",
-      "compName": "about2"
-    }
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "collectionCustomCss": "chroniqueslatines",
-  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
-    "schema:author",
+    "schema:editor",
     "dct:created",
+    "schema:isBasedOn",
     "schema:exampleOfWork",
     "dct:language",
-    "schema:editor",
-    "schema:isBasedOn",
     "schema:publisher",
     "dct:issued",
     "dct:bibliographicCitation",
-    "dct:coverage",
-    "dct:description",
     "dct:license",
     "dct:rights",
-    "schema:funder",
-    "dct:identifier",
-    "schema:identifier",
-    "schema:encoding",
-    "schema:associatedMedia",
-    "schema:subjectOf",
-    "schema:about",
-    "dcat:accessURL"
+    "schema:encoding"
   ],
   "metadataRename": {
     "dct:title": "Titre",
-    "schema:author": "Auteur",
-    "dct:created": "Date du document",
-    "schema:exampleOfWork": "Notice",
-    "dct:language": "Langue",
     "schema:editor": "Éditeur scientifique",
+    "dct:created": "Date du document",
     "schema:isBasedOn": "Source",
+    "dct:language": "Langue",
     "schema:publisher": "Éditeur",
     "dct:issued": "Date de publication",
     "dct:bibliographicCitation": "Citer",
-    "dct:coverage": "Période",
-    "dct:description": "Présentation",
     "dct:license": "Licence",
     "dct:rights": "Mentions de droits",
-    "schema:funder": "Financement",
-    "dct:identifier": "Identifiant",
-    "schema:identifier": "Identifiant",
-    "schema:encoding": "Exports",
-    "schema:associatedMedia": "Images",
-    "schema:subjectOf": "Voir aussi",
-    "schema:about": "Sujet",
-    "dcat:accessURL": "URL"
+    "schema:exampleOfWork": "Notice",
+    "schema:encoding": "Exports"
   },
   "excludeMetadata": {
     "onlyDeclared": true,

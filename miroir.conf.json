@@ -22,8 +22,7 @@
   },
   "aboutPageSettings": [
     { "tabName": "Genèse du projet", "compName": "about1" },
-    { "tabName": "Définition du Corpus", "compName": "about2" },
-    null
+    { "tabName": "Définition du Corpus", "compName": "about2" }
   ],
   "footerSettings": {
     "footerTitle": "Miroir des classiques",

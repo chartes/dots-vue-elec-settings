@@ -24,8 +24,7 @@
   },
   "aboutPageSettings": [
     { "tabName": "À propos", "compName": "about1" },
-    { "tabName": "Conventions éditoriales", "compName": "about2" },
-    null
+    { "tabName": "Conventions éditoriales", "compName": "about2" }
   ],
   "footerSettings": {
     "footerTitle": "CLEM",

@@ -17,9 +17,7 @@
       "cardCollectionPerPage": 3
     }
   },
-  "aboutPageSettings": [
-    null
-  ],
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [],

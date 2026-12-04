@@ -67,11 +67,7 @@
       "allLabel": "Tous"
     }
   },
-  "aboutPageSettings": [
-    null,
-    null,
-    null
-  ],
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "ELEC",
     "footerSubtitles": [

@@ -1,14 +1,679 @@
-/* La feuille du corpus (bellebay/css/bellelay.css) : elle vise les classes que
-   pose bellelay.xsl — .bellelay-edition, .bellelay-masthead, .bellelay-pages —
-   alors que la version qui était ici ne stylait que le conteneur générique du
-   visualiseur. On garde par-dessus les deux variables de couleur que l'app lit
-   pour son propre habillage. */
-:root { --fill-color: #8b3028; }
+/* Bellelay, rendu hteiml : 1. couleurs, 2. historique ÉLEC (vide), 3. blocs hteiml génériques, 4. propre au projet,
+   5. mécanismes communs dots-vue (ancre, page de titre, volet Mirador, tableau filtrable) */
 
-.bellelay-edition { --ink: #25211d; --paper: #fffdf7; --accent: #8b3028; --rule: #d9cfbb; max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 4rem); color: var(--ink); background: var(--paper); font: 1.08rem/1.7 Georgia, 'Times New Roman', serif; }
-.bellelay-masthead { margin-bottom: 3.5rem; padding: 2.25rem 0; border-block: 4px solid var(--accent); }
-.bellelay-kicker { margin: 0 0 .5rem; color: var(--accent); font: 600 .75rem/1.2 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-.bellelay-edition h1, .bellelay-edition h2, .bellelay-edition h3 { line-height: 1.15; color: var(--accent); }
-.bellelay-pages { margin: 1.5rem 0 3rem; padding: 1rem; border: 1px solid var(--rule); background: #f7f1e6; }.bellelay-pages ol { columns: 3 14rem; margin: 0; padding-left: 1.4rem; font: .82rem/1.45 system-ui, sans-serif; }.bellelay-pages li { break-inside: avoid; margin: .2rem 0; }.bellelay-edition .page { scroll-margin-top: 2rem; padding-top: 2rem; margin-top: 3rem; border-top: 1px solid var(--rule); }
-.bellelay-edition h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); }.bellelay-edition h2 { margin-top: 3.5rem; font-size: 2rem; }.bellelay-edition h3 { margin-top: 2.5rem; font-size: 1.4rem; }
-.bellelay-edition p, .bellelay-edition li { max-width: 72ch; }.bellelay-edition a { color: var(--accent); text-underline-offset: .18em; }.bellelay-edition figure { margin: 2rem auto; max-width: 60rem; }.bellelay-edition figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }.bellelay-edition figcaption, .bellelay-edition .note { font-size: .92rem; color: #5a5147; }.bellelay-edition .table-wrap { overflow-x: auto; margin: 2rem 0; }.bellelay-edition table { width: 100%; border-collapse: collapse; font-size: .9rem; }.bellelay-edition td { padding: .45rem .65rem; border: 1px solid var(--rule); vertical-align: top; }.bellelay-edition tr:first-child { font-weight: bold; background: #f3ecdc; }.bellelay-edition .note { margin: 1rem 0; padding: 1rem; border-left: 3px solid var(--accent); background: #f7f1e6; }
+/* 1. COULEURS DU CORPUS */
+
+/* Violet ÉLEC, commun aux corpus elec. */
+:root { --fill-color: #5f004d; --meta-area-fill-color: #e6e4e5; }
+
+/* 2. HISTORIQUE ÉLEC — aucune règle : rendu de hteiml */
+
+
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
+
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
+   Bloc générique identique dans chaque corpus : régler un écart dans le bloc « propre au projet ». */
+.document-views #article .footnotes::before {
+  content: "";
+  display: block;
+  width: 33.333%;
+  height: 2px;
+  margin-bottom: 1em;
+  background: #e4e4e4;
+}
+/* Trait vertical à la hauteur du texte (html.css met .5ex de retrait autour de chaque note) ;
+   texte des notes aligné, avec ou sans signe de citation. */
+.document-views #article .footnotes :is(aside, div).note {
+  margin-bottom: .75rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 1.3em;
+}
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
+.document-views #article .footnotes :is(aside, div).note { position: relative; }
+.document-views #article .footnotes :is(aside, div).note a.noteback {
+  position: absolute;
+  right: calc(100% + .76em);
+  margin: 0;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
+  width: 1.6em;
+  text-align: left;
+  color: #5f004d !important;
+}
+/* Survol du numéro : seul le chiffre est souligné (html.css souligne toute la boîte). */
+.document-views #article .footnotes :is(aside, div).note a.noteback:hover {
+  border-bottom: none;
+  text-decoration: underline;
+}
+/* ==== fin bloc notes ==== */
+
+/* ==== BLOC BIBLIOGRAPHIE (module bibliographie.xsl) : rubriques repliables, une ligne par référence
+   entre deux filets, année en gris à droite, auteurs en petites capitales ; tailles de hteiml ==== */
+.document-views #article .biblio { margin: 0 0 1.2rem; }
+.document-views #article ul.biblio-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.document-views #article ul.biblio-liste > li.bibl {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: .5em .4rem .5em 0;
+  border-bottom: 1px solid #f1ece6;
+  font-size: 1rem;
+  text-indent: 0;
+  line-height: 1.4;
+  text-align: left;
+}
+.document-views #article ul.biblio-liste > li.bibl::marker { content: none; }
+.document-views #article ul.biblio-liste > li.bibl:hover { background: #f7f4f1; }
+.document-views #article ul.biblio-liste > li.bibl[hidden] { display: none; }
+/* Référence entière, retrait suspendu */
+.document-views #article li.bibl > .bibl-texte {
+  flex: 1 1 auto;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+}
+/* Année, à droite, alignée d'une ligne à l'autre */
+.document-views #article li.bibl > .bibl-annee {
+  flex: 0 0 auto;
+  color: #8a837c;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .document-views #article ul.biblio-liste > li.bibl { flex-direction: column; gap: .1rem; }
+}
+/* ==== fin bloc bibliographie ==== */
+
+/* 4. PROPRE AU PROJET */
+
+/* Paragraphes sans alinéa, alignés sur le titre (hteiml met 32 px de retrait en première ligne). */
+.document-views #article p:not(.noindent) { text-indent: 0; }
+
+/* ---------- Titres des pages à sous-pages : affichées sous .dots-ui, dont la remise à zéro (main.css)
+   ramène les titres au corps du texte ; tailles de hteiml (html.css) ---------- */
+.dots-ui #main #article :is(h1, h2, h3, h4).head { font-weight: 900; }
+.dots-ui #main #article h1.head { font-size: 160%; padding-top: 1em; line-height: 115%; }
+.dots-ui #main #article p.p { margin-bottom: 1em; }  /* comme une page sans sous-pages (16px) */
+
+/* ---------- Listes de pièces en tête des pages de l'Analyse (analyse-part-*), doublons du sommaire de dots-vue :
+   masquées ; la phrase d'introduction de la page « Analyse » (legacy-sommaire20) reste ---------- */
+#article section[id^="legacy-sommaire"] > ul { display: none; }
+#article section[id^="legacy-sommaire"]:not(:has(> p)) { display: none; }
+
+/* ---------- Images, loupes, liens vers les autres pages d'une pièce ---------- */
+/* Image d'un feuillet : en entier dans la colonne de texte ; crédit en dessous. */
+#main #article .imagefeuillet { margin: 1em 0; }
+#main #article .imagefeuillet img { display: block; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; }  /* hauteur suffisante pour lire un feuillet (hteiml : 40vh) */
+#main #article .imagefeuillet .credit { margin-top: .3em; text-align: center; font-size: .85rem; color: #6b6b6b; }
+/* Illustrations des pages (tableau des modes, exemples) : à leur taille, jamais étirées ni écrasées
+   (annule la largeur pleine et le max-height: 40vh de hteiml). */
+#main #article figure img { width: auto; max-width: 100%; height: auto; max-height: none; }
+#main #article > section.div > figure { padding: 0; border: 0; background: transparent; }
+#main #article figure .bl-zones img { max-width: none; }  /* zones : coordonnées en pixels de l image */
+/* Image à zones (introduction) : les coordonnées des zones supposent la taille réelle. */
+#main #article .bl-zones { display: block; overflow-x: auto; }
+#main #article .bl-zones img { max-width: none; }
+#main #article .bl-annotations { margin: .5em 0 1.5em; font-size: .9rem; }
+#main #article .bl-annotations summary { cursor: pointer; font-weight: 600; }
+/* Loupes (grattage, repentir, rajout) : l'exemple apparaît quand on coche. */
+#main #article .toggle-cb { display: none; }
+#main #article .toggle-control { cursor: pointer; color: var(--fill-color); }
+#main #article .toggle-target { display: none; }
+#main #article .toggle-cb:checked + .toggle-target { display: block; }
+/* Logos de l'accueil sur une ligne. */
+#main #article .list-group ul { list-style: none; text-align: center; padding: 0; }
+#main #article .list-group li { display: inline-block; margin: 5px 12px; }
+#main #article .list-group img { max-height: 95px; width: auto; }
+
+/* ---------- Tableaux triables et filtrables (index, interventions, annexes) ---------- */
+/* ==== Index du manuscrit en tableau (module de comptes.xsl, préfixé bl-) : tri et filtre par colonne, compteur,
+   « Effacer », export CSV ; #legacy-indexmanuscrit, plus précis que les règles génériques des tableaux ==== */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) {
+  --bl-accent: var(--fill-color, #5f004d);
+  --bl-entete-collant: 80px;   /* hauteur de la barre de navigation collante */
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) table.bl-tableau {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  table-layout: auto;
+  border-collapse: separate;      /* un th collant garde ses filets */
+  border-spacing: 0;
+  font-size: .93rem;
+  line-height: 1.45;
+  text-align: left;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau-legende {
+  caption-side: top;
+  padding: 0 0 .5rem;
+  color: #777;
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* En-têtes : titres de colonnes ET ligne des filtres collent en haut, pour
+   filtrer sans remonter. */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau thead {
+  position: sticky;
+  top: var(--bl-entete-collant);
+  z-index: 2;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau thead th {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--bl-accent);
+  background: #f4f1ee;
+  vertical-align: bottom;
+}
+/* Une ligne désignée par un lien est placée en haut par Document.vue : l'en-tête
+   collant la couvrirait. Il cesse de coller tant qu'une ligne porte dots-target. */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau:has(.dots-target) thead {
+  position: static;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau button.bl-tri {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .5rem .6rem .45rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #4a4a4a;
+  font: 600 .78rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+  letter-spacing: .03em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau button.bl-tri::after {
+  content: "\2195";               /* ↕ : colonne triable, non triée */
+  display: inline-block;
+  margin-left: .35em;
+  color: #b9b2ab;
+  font-size: .95em;
+  letter-spacing: 0;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau th[aria-sort="ascending"] button.bl-tri::after {
+  content: "\25B2";               /* ▲ */
+  color: var(--bl-accent);
+  font-size: .75em;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau th[aria-sort="descending"] button.bl-tri::after {
+  content: "\25BC";               /* ▼ */
+  color: var(--bl-accent);
+  font-size: .75em;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau button.bl-tri:hover,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau th[aria-sort="ascending"] button.bl-tri,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau th[aria-sort="descending"] button.bl-tri {
+  color: var(--bl-accent);
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau button.bl-tri:hover { background: #ece7e2; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau button.bl-tri:focus-visible {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: -2px;
+}
+
+/* Cellules : filet fin, zébrage léger, survol. */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td {
+  padding: .35rem .6rem;
+  border: 0;
+  border-bottom: 1px solid #ebe7e3;
+  vertical-align: top;
+  text-align: left;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau tbody tr:nth-child(even) > td { background: #faf8f6; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau tbody tr:hover > td { background: #f3efe9; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau tbody tr:target > td:first-child,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau tbody tr.dots-target > td:first-child {
+  box-shadow: inset 3px 0 0 var(--bl-accent);
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau .bl-vide { color: #c4bdb6; }
+
+/* Colonnes : Genre, Mode étroits ; Incipit en gras ; Fête et Feuillets sans retour à la ligne. */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau .bl-c1 { white-space: nowrap; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau .bl-c2 { width: 5.5rem; text-align: center; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c3 { font-weight: 600; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c4,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c7 { color: #555; font-size: .9em; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c6 { font-variant-numeric: tabular-nums; }  /* retour à la ligne permis : le tableau tient dans la colonne quand le sommaire est ouvert */
+
+/* Écran étroit : le tableau défile de côté dans son cadre, en-tête non collant. */
+@media (max-width: 760px) {
+  #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau-cadre { overflow-x: auto; }
+  #article :is(#legacy-indexmanuscrit, .bl-interventions) table.bl-tableau { min-width: 48rem; }
+  #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau thead { position: static; }
+}
+
+/* Filtres par colonne. dots-vue met les tableaux en flex : sans !important,
+   l'attribut hidden posé par le filtre ne masquerait pas la ligne. */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau tr[hidden] {
+  display: none !important;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-barre-filtres {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: .4rem 0 .5rem;
+  font-size: .85rem;
+  color: #555;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-compteur {
+  font-variant-numeric: tabular-nums;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-effacer:hover,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-csv:hover {
+  border-color: var(--bl-accent);
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-csv { margin-left: auto; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-effacer[hidden] { display: none; }
+#article :is(#legacy-indexmanuscrit, .bl-interventions) tr.bl-filtres td {
+  padding: .2rem .3rem .4rem;
+  background: #faf8f5;
+  border-bottom: 1px solid #e3ddd6;
+  vertical-align: top;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) tr.bl-filtres input,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) tr.bl-filtres select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .15rem .35rem;
+  border: 1px solid #d6cfc8;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+  font-size: .8rem;
+  color: #333;
+}
+#article :is(#legacy-indexmanuscrit, .bl-interventions) tr.bl-filtres input:focus,
+#article :is(#legacy-indexmanuscrit, .bl-interventions) tr.bl-filtres select:focus {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: -1px;
+}
+/* Les six listes d'interventions (div.bl-interventions) prennent le même tableau ;
+   colonne des feuillets étroite, remarques en texte courant. */
+#article .bl-interventions { margin: 1.2rem 0 2rem; }
+#article .bl-interventions .bl-tableau .bl-i1 { width: 6.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#article .bl-interventions .bl-tableau .bl-i2 { width: 9rem; }
+#article .bl-interventions .bl-tableau td.bl-i3 { font-weight: 600; }
+#article .bl-interventions .bl-tableau td.bl-i4 { color: #444; }
+/* Annexe 1 de l'étude (tableau comparatif triable) : chiffres centrés, psaume à gauche. */
+#article .bl-comparatif .bl-tableau td { text-align: center !important; font-variant-numeric: tabular-nums; }
+#article .bl-comparatif .bl-tableau td:last-child { text-align: left !important; }
+#article .bl-comparatif .bl-tableau td.bl-k1 { font-weight: 600; }
+/* ==== fin index du manuscrit en tableau ==== */
+
+/* Tableaux : police du texte, au lieu du « sans-serif » générique du navigateur. */
+[collid="bellelay"] #main #article :is(table, th, td, caption) { font-family: inherit; }
+
+/* ==== Arrivée sur une ancre (bloc commun) : élément visé en jaune 1,8 s puis fondu jusqu'à 3 s ; classe cible-arrivee posée
+   par elec.customJs.js (hors titres et sommaire) ; ligne de tableau : ses cellules ; details : son résumé ==== */
+@keyframes elec-cible {
+  0%, 60% { background-color: #fbeeb8; }
+  100%    { background-color: transparent; }
+}
+#main #article .cible-arrivee,
+#main #article tr.cible-arrivee > td,
+#main #article details.cible-arrivee > summary { animation: elec-cible 3s ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  #main #article .cible-arrivee,
+  #main #article tr.cible-arrivee > td,
+  #main #article details.cible-arrivee > summary { animation: none; outline: 2px solid #fbeeb8; }
+}
+#main #article :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
+.toc-aside-is-opened #main #article .cible-arrivee,
+.toc-aside-is-opened #main #article tr.cible-arrivee > td,
+.toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
+/* ==== fin arrivée sur une ancre ==== */
+
+
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover sans refId) : bloc commun aux corpus. */
+#main #article .titlestmt {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: "Georgia", "Iowan Old Style", serif;
+  text-align: center;
+}
+#main #article .titlestmt h1 {
+  margin: 0 0 1rem !important;
+  color: var(--fill-color) !important;
+  font-size: clamp(1.4rem, 4vw, 2.1rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  border: 0 !important;
+}
+#main #article .titlestmt .editors { text-align: center; text-indent: 0; }
+#main #article .titlestmt .editors-label { font-style: italic; color: #666; font-variant: normal; }
+#main #article .titlestmt .editor { font-variant: small-caps; letter-spacing: 0.03em; color: #333; }
+#main #article .titlestmt .date {
+  display: inline-block;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--fill-color);
+  border-top: 1px solid var(--fill-color);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+
+/* Volet Mirador en mode texte : `#mirador-view { position: relative }` de DocumentPage.vue l'emporte sur
+   `.text-mode .mirador-view` ; le volet invisible est mis hors du flux, en position absolue. */
+
+.text-mode #mirador-view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+/* Élément visé par une ancre (bloc d'images, entrée de liste), aux couleurs du corpus ; `.dots-target` double
+   `:target` : dots-vue pose cette classe quand une URL à ancre est ouverte à froid. */
+.document-area #article li:target,
+.document-area #article li.dots-target {
+  background: #f3edf2;
+  box-shadow: inset 3px 0 0 var(--fill-color, #5f004d);
+}
+
+/* ==== Tableau filtrable (tableau-filtrable.xsl, bloc commun aux tf-*, deux ids pour l'emporter) : petit écran en boutons
+   et blocs empilés ; saisie à 16px sur écran tactile, sous laquelle Safari iOS zoome ==== */
+@media (max-width: 760px), (pointer: coarse) {
+  #main #article .tf-cadre tr.tf-filtres input,
+  #main #article .tf-cadre tr.tf-filtres select { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  #main #article .tf-cadre { overflow: visible; }
+  #main #article .tf-cadre table,
+  #main #article .tf-cadre thead,
+  #main #article .tf-cadre tbody,
+  #main #article .tf-cadre tr,
+  #main #article .tf-cadre th,
+  #main #article .tf-cadre td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #main #article .tf-cadre thead { position: static; background: none; }
+  #main #article .tf-cadre caption { display: block; width: auto; }
+  #main #article .tf-cadre .tf-barre { flex-wrap: wrap; }
+  #main #article .tf-cadre .tf-csv { margin-left: 0; }
+
+  /* En-têtes : rangée de boutons de même largeur, indicateur au-dessus du nom */
+  #main #article .tf-cadre thead tr:first-child {
+    display: flex;
+    gap: .25rem;
+    padding: .5rem 0;
+    border-top: 2px solid var(--fill-color, #5f004d);
+    border-bottom: 2px solid var(--fill-color, #5f004d);
+    background: none;
+  }
+  #main #article .tf-cadre thead tr:first-child th {
+    flex: 1 1 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre thead button.tf-tri {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    width: 100%;
+    padding: .2rem .1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #222;
+    font: 600 .8rem/1.2 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #main #article .tf-cadre thead button.tf-tri::after {
+    order: -1;
+    display: block;
+    margin: 0;
+    padding: .15rem .45rem;
+    border-radius: 3px;
+    background: #ece9e6;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  #main #article .tf-cadre thead button.tf-tri:hover { background: none; }
+
+  /* Filtres : un par ligne, libellé à gauche */
+  #main #article .tf-cadre tr.tf-filtres {
+    margin-top: .6rem;
+    padding: .4rem .5rem;
+    border: 1px solid #e3ddd6;
+    border-radius: 4px;
+    background: #faf8f5;
+  }
+  /* Libellé posé à gauche en position absolue : le contenu de la cellule reste du texte
+     courant, ce qu'une grille découperait */
+  #main #article .tf-cadre tr.tf-filtres td {
+    position: relative;
+    padding: .2rem 0 .2rem calc(30% + .6rem);
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tr.tf-filtres td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: .55rem;
+    width: 30%;
+    color: #77706a;
+    font: 600 .7rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  /* Lignes : valeurs empilées, sans cadre ni libellé, un filet entre deux lignes */
+  #main #article .tf-cadre tbody tr {
+    margin: 0;
+    padding: .7rem .2rem;
+    border: 0;
+    border-bottom: 1px solid #e3ddd6;
+    border-radius: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td {
+    padding: .1rem 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td::before { content: none; }
+  #main #article .tf-cadre tbody tr:nth-child(even) > td,
+  #main #article .tf-cadre tbody tr:hover > td { background: none; }
+  #main #article .tf-cadre tbody tr.dots-target,
+  #main #article .tf-cadre tbody tr.tf-vise { box-shadow: inset 3px 0 0 var(--fill-color, #5f004d); padding-left: .7rem; }
+  #main #article .tf-cadre tbody tr > td:first-child { box-shadow: none; }
+  /* Première colonne (l'entrée) en tête du bloc */
+  #main #article .tf-cadre tbody td:first-child { font-weight: 600; }
+  /* Cellule vide (tiret) : rien à montrer */
+  #main #article .tf-cadre tbody td:has(> .tf-vide:only-child) { display: none; }
+  #main #article .tf-cadre tbody tr[hidden] { display: none !important; }
+}
+/* ==== fin tableau filtrable ==== */
+
+/* ==== BLOC TITRES (commun aux corpus) : h1 en violet, h2 à h6 en gris ; couleur seule.
+   !important : la norme passe devant les couleurs de titre des corpus. ==== */
+.document-views #article h1 { color: #5f004d !important; }
+.document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
+/* ==== fin bloc titres ==== */
+
+/* ==== BLOC LIENS (commun aux corpus) : liens en bleu (#315ba7), numéros de note en violet ; à part : a.pb, a.noteref,
+   a.bookmark et noms liés à l'index (a.persName, a.placeName, a.rs), en couleur du corpus ==== */
+.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
+.document-views #article .footnotes a.noteback { color: #5f004d !important; }
+/* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
+.document-views #article a.pb { color: #8a8a8a !important; }
+/* ==== fin bloc liens ==== */
+
+/* Ouvrages d'un même auteur (« _____ » dans la source) : entrée en retrait sous celle de l'auteur,
+   ouverte par un tiret long, sans filet entre les ouvrages. */
+[collid="bellelay"] #main #article ul.biblio-liste > li.bibl:has(+ li.bl-meme-auteur) { border-bottom-color: transparent; padding-bottom: .15em; }
+[collid="bellelay"] #main #article ul.biblio-liste > li.bibl.bl-meme-auteur { padding-top: .15em; }
+[collid="bellelay"] #main #article ul.biblio-liste > li.bl-meme-auteur > .bibl-texte { padding-left: 3.2em; }
+[collid="bellelay"] #main #article li.bl-meme-auteur .bl-idem { color: #8a837c; margin-right: .2em; }
+
+/* Remarque sur une pièce : italique entre parenthèses. */
+[collid="bellelay"] #article .remarques { font-style: italic; }
+[collid="bellelay"] #article .remarques::before { content: "("; }
+[collid="bellelay"] #article .remarques::after { content: ")"; }
+
+/* ==== Pièce de l'Analyse : vues des feuillets à droite (vignettes légendées), fiche à gauche, une ligne par rubrique ;
+   pages de feuillet et de description : liens vers les autres pages de la pièce (p.bl-retour) ==== */
+/* Mosaïque (vignettes absentes en grand de la page) : sous la fiche, en ligne. */
+#main #article .bl-mosaique { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.5rem; }
+#main #article .bl-mosaique .bl-vue { flex: 1 1 10rem; max-width: 14rem; margin: 0; padding: 0; border: 0; background: none; }
+#main #article .bl-mosaique .bl-vue img {
+  display: block; width: 100%; height: auto; max-height: none; border-radius: 3px;
+  box-shadow: 0 .15rem .6rem rgba(45, 37, 36, .18); transition: transform .15s, box-shadow .15s;
+}
+#main #article .bl-mosaique .bl-vue a:hover img { transform: translateY(-2px); box-shadow: 0 .3rem 1rem rgba(45, 37, 36, .25); }
+#main #article .bl-mosaique .bl-vue figcaption { margin-top: .4rem; text-align: center; font-size: .85rem; color: #6b6b6b; }
+#main #article dl.bl-fiche {
+  display: grid; grid-template-columns: max-content 1fr; margin: 0 0 1.5rem; padding: 0;
+  border-top: 2px solid #5f004d; line-height: 1.5;
+}
+#main #article dl.bl-fiche .bl-fiche-ligne { display: contents; }
+#main #article dl.bl-fiche dt,
+#main #article dl.bl-fiche dd { margin: 0; padding: .6rem .8rem; border-bottom: 1px solid #ebe6e0; }
+#main #article dl.bl-fiche dt {
+  padding-left: 0; color: #6b625f; font-weight: 600; font-size: .8rem; font-variant: small-caps;
+  letter-spacing: .04em; text-transform: lowercase; white-space: nowrap;
+}
+#main #article dl.bl-fiche dt::first-letter { text-transform: uppercase; }
+#main #article dl.bl-fiche dd { color: #202020; }
+#main #article .bl-sep { color: #b3aaa1; }
+#main #article p.bl-retour { margin: 0 0 1.2rem; padding: .4rem 0; border-bottom: 1px solid #ebe6e0; font-size: .9rem; }
+#main #article p.bl-retour a::before { content: "← "; color: #b3aaa1; }
+#main #article section.page::after { content: ""; display: block; clear: both; }
+/* Feuillets et commentaires de la pièce, sur la même page : une section chacun, sous un filet. */
+#main #article section.bl-annexe { clear: both; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #ebe6e0; }
+#main #article section.bl-annexe > h2.head { margin-top: 0; }
+/* Feuillets d'une pièce côte à côte : colonnes d'au moins 20 rem, image bornée à 65 % de la hauteur de l'écran
+   (zones cliquables recalées par le bloc 7 du JS commun). */
+#main #article .bl-feuillets {
+  clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 2.5rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #ebe6e0; align-items: start;
+}
+/* chaque feuillet = 4 blocs (titre, image, annotations, pièces du feuillet) posés sur les mêmes rangées que ceux de la
+   colonne voisine (subgrid) : « Les pièces de ce feuillet » commencent à la même hauteur des deux côtés */
+#main #article .bl-feuillets > section.bl-annexe {
+  display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0;
+  margin: 0; padding: 0; border: 0; min-width: 0;
+}
+/* blanc sous un bloc seulement s'il a un contenu : un bloc vide (pas d'annotations, pas de liste) ne laisse aucun trou */
+#main #article .bl-feuillets > section.bl-annexe > * { margin-top: 0; margin-bottom: .8rem; }
+#main #article .bl-feuillets > section.bl-annexe > :is(:empty, :last-child) { margin-bottom: 0; }
+/* bloc vide : hauteur nulle (sans les marges internes de hteiml) ; gardé dans la grille pour l'alignement */
+#main #article .bl-feuillets > section.bl-annexe > :empty { height: 0; min-height: 0; padding: 0; border: 0; }
+/* rangées sans intervalle (les 4 blocs de chaque feuillet en portent un s'ils ont du contenu) ; feuillets empilés sur écran
+   étroit : un blanc entre deux feuillets */
+@media (max-width: 900px) { #main #article .bl-feuillets { row-gap: 1.5rem; } }
+#main #article .bl-feuillets .bl-pieces-feuillet > section { margin: 0; padding: 0; }
+/* image calée à gauche, sous son titre */
+#main #article .bl-feuillets .imagefeuillet { margin: 0; text-align: left; }
+#main #article .bl-feuillets .imagefeuillet img,
+#main #article .bl-feuillets .bl-zones img {
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 65vh; margin: 0;
+}
+#main #article .bl-feuillets .imagefeuillet .credit { text-align: left; }
+#main #article .bl-feuillets .bl-annotations { margin: 0; font-size: .92rem; }
+#main #article .bl-feuillets .bl-annotations-titre { margin: 0 0 .3rem; font-weight: 600; }
+#main #article .bl-feuillets .bl-annotations ol { margin: 0; padding-left: 1.4em; }
+#main #article .bl-feuillets .bl-annotations li { margin: 0 0 .4rem; line-height: 1.45; text-align: left; }
+
+/* ==== Lecture d'une pièce : espacements resserrés ==== */
+/* Un seul feuillet : l'image à gauche, titre, annotations et pièces du feuillet à droite. */
+@media (min-width: 761px) {
+  #main #article .bl-feuillets:has(> section.bl-annexe:only-child) { display: block; }
+  #main #article .bl-feuillets > section.bl-annexe:only-child {
+    grid-template-columns: fit-content(24rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+    column-gap: 2.5rem; row-gap: 0;
+  }
+  #main #article .bl-feuillets > section.bl-annexe:only-child > h2.head { grid-column: 2; grid-row: 1; }
+  #main #article .bl-feuillets > section.bl-annexe:only-child > .imagefeuillet { grid-column: 1; grid-row: 1 / span 3; }
+  #main #article .bl-feuillets > section.bl-annexe:only-child > .bl-annotations { grid-column: 2; grid-row: 2; }
+  #main #article .bl-feuillets > section.bl-annexe:only-child > :last-child { grid-column: 2; grid-row: 3; }
+}
+/* Sections de la page moins espacées (filet, puis titre). */
+#main #article .bl-feuillets,
+#main #article section.bl-annexe { margin-top: 1.8rem; padding-top: 1rem; }
+#main #article .bl-feuillets :is(h3, h4, h5).head { margin: 0 0 .4rem; font-size: 1rem; }
+#main #article .bl-feuillets ul { margin: 0; }
+#main #article .bl-feuillets li { margin: 0 0 .15rem; }
+/* Commentaires : intertitres resserrés ; exemples musicaux sans cadre, côte à côte, légende discrète sous l'exemple. */
+#main #article section.bl-annexe-commentaires h3.head { margin: 1.2rem 0 .5rem; font-size: 1.1rem; }
+#main #article section.bl-annexe-commentaires h2.head + span + h3.head { margin-top: 0; }
+#main #article section.bl-annexe-commentaires figure {
+  display: inline-block; vertical-align: top; width: auto; max-width: 100%;
+  margin: .3rem 2rem .8rem 0; padding: 0; border: 0; background: none; text-align: left;
+}
+#main #article section.bl-annexe-commentaires figure img { display: block; padding: 0; max-height: 9rem; }
+#main #article section.bl-annexe-commentaires figure figcaption { margin-top: .3rem; padding: 0; font-size: .8rem; color: #6b6b6b; text-align: left; }
+/* Fin de page : 2 rem de fond sous la zone de texte de dots-vue ; sections et dernier paragraphe sans marge finale. */
+[collid="bellelay"] .document-views .text-view { padding-bottom: 2rem; }
+#main #article section.page:has(> section.bl-annexe),
+#main #article section.page > section.bl-annexe:last-child { padding-bottom: 0; }
+#main #article section.page > section.bl-annexe:last-child > :last-child { margin-bottom: 0; }
+/* Haut de page : sans le 1 rem en haut de la section ni le 1,6 em au-dessus du h1 que met hteiml. */
+#main #article > section.div.page { padding-top: 0; }
+#main #article > section.div.page > h1.head { padding-top: 0; margin-top: 0; }
+/* ==== fin lecture fluide ==== */
+#main #article .bl-feuillets .bl-zones { overflow: visible; }
+#main #article .bl-feuillets ul { padding-left: 1.2em; }
+#main #article .bl-feuillets li { font-size: .92rem; }
+@media (max-width: 760px) {
+  #main #article dl.bl-fiche { grid-template-columns: 1fr; }
+  #main #article dl.bl-fiche dt { padding-bottom: 0; border-bottom: 0; }
+}
+/* ==== fin pièce de l'Analyse ==== */
+
+/* Interligne du texte, pour la lecture. */
+#main #article {
+  line-height: 28px;
+}
+
+/* ==== Feuillets du manuscrit : vue e-codices et bouton « Annotations » ====
+   Vignette dots-vue (a.pb.bl-ec-vue → visionneuse) ; annotations des images en texte, derrière un petit bouton. */
+#main #article .imagefeuillet.bl-ec { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .4rem 0 1rem; text-align: left; }
+#main #article .imagefeuillet.bl-ec .credit { margin: 0; font-size: .8rem; color: #6b6b6b; text-align: left; flex: 1 1 16rem; }
+#main #article details.bl-annotations-feuillet { flex-basis: 100%; margin: 0; }
+#main #article details.bl-annotations-feuillet > summary { display: inline-block; padding: .15rem .65rem; border: 1px solid #c9bfc6;
+  border-radius: 3px; background: #fff; color: #5f004d; font-size: .85rem; font-weight: 500; cursor: pointer; list-style: none; }
+#main #article details.bl-annotations-feuillet > summary::-webkit-details-marker { display: none; }
+#main #article details.bl-annotations-feuillet > summary:hover, #main #article details.bl-annotations-feuillet[open] > summary { background: #f3edf2; border-color: #5f004d; }
+#main #article details.bl-annotations-feuillet ol { margin: .6rem 0 0 1.2rem; padding: 0; }
+#main #article details.bl-annotations-feuillet li { margin: .3rem 0; }
+/* note d'une zone annotée, en bulle au survol du cadre rouge dans la visionneuse */
+.bl-bulle { position: fixed; z-index: 2000; max-width: 22rem; padding: .35rem .6rem; background: #fff; color: #222;
+  border: 1px solid #e00000; border-radius: 3px; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); font: 14px/1.4 Roboto, Arial, sans-serif; pointer-events: none; }
+/* ==== fin feuillets e-codices ==== */

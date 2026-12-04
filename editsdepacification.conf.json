@@ -6,9 +6,9 @@
       "collectionShortTitle": "Édits de pacification"
     },
     "pageHeader": {
+      "collectionBannerImg": "banner_edits.png",
       "collectionAltTitle": "Édits de pacification",
       "aboutButtonText": "À propos",
-      "collectionBannerImg": "banner_edits.png",
       "aboutOpenState": true
     },
     "descriptionSection": {
@@ -16,11 +16,12 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
+      "logo": "edits.png",
       "browseButtonText": "Découvrir la collection",
-      "logo": "edits.png"
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "L'édit de Nantes et ses antécédents",
     "footerSubtitles": [
@@ -43,7 +44,6 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "editsdepacification",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

@@ -1,37 +1,10 @@
-// Cartulaires : comportements des pages. Chargé par dots-vue via "collectionCustomJs": "cartulaires". Les comportements
-// communs (tableaux triables et filtrables, arrivée sur une ancre, bibliographie…) sont ceux du JS générique de l'ÉLEC,
-// importé ci-dessous ; ce fichier n'ajoute que ce qui est propre à l'Inventaire général des chartes de Saint-Denis :
-// l'export PDF d'une notice ou d'une période et le porte-documents (boutons posés par cartulaires-inventaire.xsl dans
-// div.elec-outils). Repris le 2026-11-24 du JS du projet saint-denis, supprimé quand l'Inventaire et les pages du site
-// sont passés dans la collection « Chartes médiévales de l'abbaye de Saint-Denis » des cartulaires. Sans bouton
-// .elec-pdf dans la page, ces blocs ne font rien : les autres cartulaires gardent le seul comportement commun.
+// Cartulaires : export PDF et porte-documents de l'Inventaire de Saint-Denis (boutons de div.elec-outils) ;
+// sans ces boutons, rien ne se passe. Les comportements communs viennent du JS de l'ÉLEC.
 
-import '../../../elec/assets/js/elec.customJs.js'
+import { aLAffichage } from '../../../elec/assets/js/elec.customJs.js'
 
-// Appeler fn sur chaque élément qui correspond à selecteur dès qu'il entre dans la page
-// (documents chargés après coup par dots-vue) : pour ce qui doit se faire à l'affichage.
-function aLAffichage (selecteur, fn) {
-  const vus = new WeakSet()
-  const passe = () => document.querySelectorAll(selecteur).forEach(el => {
-    if (vus.has(el)) return
-    vus.add(el)
-    fn(el)
-  })
-  new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
-  passe()
-}
-
-// 1. Export PDF (2026-11-16, à la manière de l'ancien site : « obtenir cette
-//    unité de description en format PDF », seule ou « avec ses sous-unités »). Aucun appel réseau dans la XSL : elle pose
-//    des <button class="elec-pdf"> ; un clic ouvre une fenêtre qui ne contient que ce qu'il faut imprimer, avec les
-//    feuilles de style de la page, un titre, l'adresse et la date, puis lance l'impression (le navigateur y propose
-//    « Enregistrer en PDF »). Les vignettes d'images restent repliées (libellé de la page, pas l'image).
-//      button.elec-pdf                       → l'unité qui le contient ([data-pdf], sinon article ou section) ;
-//      button.elec-pdf[data-pdf-ref="ID"]    → l'unité ID du même document, demandée à l'API DoTS ; data-pdf-titre ;
-//      button.elec-pdf[data-pdf-parent="ID"] → l'unité qui CONTIENT l'unité ID (une période et toutes ses notices) :
-//                                              DoTS sert chaque notice seule, la XSL ne voit pas sa section ; le parent
-//                                              et son titre sont demandés à l'API de navigation.
-//    L'adresse de l'API n'est pas connue du JS : on la lit dans les requêtes que la page a déjà faites vers /api/dts/.
+// Export PDF : button.elec-pdf imprime son unité, data-pdf-ref l'unité ID demandée à l'API, data-pdf-parent
+// l'unité qui contient ID ; adresse de l'API lue dans les requêtes de la page vers /api/dts/.
 const RE_DTS = /\/api\/dts\/(document|navigation|collection)\b/
 const baseDts = u => u.replace(/(\/api\/dts)\/.*$/, '$1')
 function apiDts () {
@@ -158,11 +131,8 @@ if (!window.elecPdf) {
   })
 }
 
-// 2. Porte-documents (2026-11-16, comme sur l'ancien site : « ajouter au porte-documents »). La XSL pose dans une unité un
-//    <button class="elec-panier" data-panier-id="ID" data-panier-titre="…">. Le porte-documents est gardé dans ce
-//    navigateur (localStorage : rien n'est envoyé ni partagé) et montré par un bouton fixe en bas à droite de l'écran :
-//    liste des unités retenues (lien vers chacune, retrait), « Tout en PDF » (chaque unité est demandée à l'API DoTS,
-//    comme au bloc 1) et « Vider ». Chaque entrée garde son adresse et sa ressource.
+// Porte-documents : button.elec-panier ajoute ou retire son unité, gardée en localStorage ; un bouton fixe
+// en bas à droite liste les unités (lien, retrait), avec « Tout en PDF » et « Vider ».
 const PANIER = 'elec-porte-documents'
 function lirePanier () {
   try { return JSON.parse(localStorage.getItem(PANIER)) || [] } catch (e) { return [] }

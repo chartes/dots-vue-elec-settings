@@ -1,0 +1,11 @@
+/* Images de l'accueil et de l'introduction absentes aux chemins du TEI : content:url() les remplace par celles d'assets/images
+   (feuille importée par Vite, url() résolues, contrairement à customCss importée en ?raw). */
+img[src$="/enveloppe-testamentNicolon-v2.jpg"] { content: url("../images/enveloppe-testamentNicolon-v2.jpg"); }
+img[src$="/introduction-image-1-ter.jpg"] { content: url("../images/introduction-image-1-ter.jpg"); }
+img[src$="/introduction-image-2-bis.jpg"] { content: url("../images/introduction-image-2-bis.jpg"); }
+img[src$="/procedure-image-1.jpg"] { content: url("../images/procedure-image-1.jpg"); }
+img[src$="/procedure-image-2.jpg"] { content: url("../images/procedure-image-2.jpg"); }
+img[src$="/procedure-image-3.jpg"] { content: url("../images/procedure-image-3.jpg"); }
+img[src$="/introduction/FRAN_0045_00365_ptt.jpg"] { content: url("../images/FRAN_0045_00365_ptt.jpg"); }
+/* Taille réelle (≤ 672 × 487) dans la limite de la colonne : hteiml borne toute image à 40vh. */
+img[src*="/testaments-de-poilus/"] { max-height: none; max-width: 100%; width: auto; height: auto; }

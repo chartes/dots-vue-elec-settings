@@ -18,9 +18,9 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Lire les chroniques",
-      "singleResourceButtonText": "Accéder au document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
   "footerSettings": {
@@ -43,10 +43,12 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "collectionCustomCss": "chroniqueslatines",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

@@ -26,6 +26,7 @@
       }
     ]
   },
+  "excludeCollectionIds": ["corpus", "bfm"],
   "homePageSettings": {
     "appNavBar": {
       "appNavBarLogo": {
@@ -66,7 +67,7 @@
       "allLabel": "Tous"
     }
   },
-
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "ELEC",
     "footerSubtitles": [
@@ -77,18 +78,17 @@
       "biblissima": null
     }
   },
-
-  "aboutPageSettings": [
-    null,
-    null,
-    null
-  ],
-
   "collectionCustomCss": "elec",
   "collectionCustomFonts": "elec",
   "collectionCustomJs": "elec",
-  "excludeCollectionIds": ["corpus", "bfm"],
   "searchConfig": {
+    "searchType": {
+      "default": "fulltext",
+      "options": {
+        "notice": { "labels": { "long": "notices", "short": "notices" }, "prefix": false, "minTermLength": 3 },
+        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
+      }
+    },
     "facets": [
       {
         "key": "resources",
@@ -108,13 +108,6 @@
         "enabled": true,
         "order": 2
       }
-    ],
-    "searchType": {
-      "default": "fulltext",
-      "options": {
-        "notice": { "labels": { "long": "notices", "short": "notices" }, "prefix": false, "minTermLength": 3 },
-        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
-      }
-    }
+    ]
   }
 }

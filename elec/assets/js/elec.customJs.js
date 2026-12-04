@@ -1,13 +1,5 @@
-// ÉLEC : comportements communs des pages de l'édition, pour tous les corpus (JS générique, chargé
-// par dots-vue via "collectionCustomJs": "elec" dans la conf du corpus). La XSL ne produit que des
-// classes et des data-* ; aucun JavaScript dans le HTML. Les écouteurs sont posés une seule fois
-// sur document (délégation), donc valables pour tout document chargé ensuite.
-//   1. Tableaux triables et filtrables (module commun transform/commun/tableau-filtrable.xsl,
-//      classes tf-*) : tri, filtres, « Effacer », export CSV, renvoi « Voir » vers une ligne.
-//   2. Arrivée sur une ancre : la cible visée par l'URL est placée sous ce qui reste collé en haut
-//      et surlignée d'un jaune qui fond (bloc CSS « Arrivée sur une ancre » de chaque corpus).
-// Un corpus qui a un comportement propre (Bellelay : présélection par fête) garde son
-// <corpus>.customJs.js, qui importe celui-ci puis ajoute le sien.
+// ÉLEC : comportements communs aux corpus (tableaux tf-*, arrivée sur une ancre, copie des références,
+// attribut collid), chargé via "collectionCustomJs": "elec" ou importé par le customJs d'un corpus.
 
 const plat = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 let collator
@@ -36,8 +28,8 @@ function trier (bouton) {
   th.setAttribute('aria-sort', d === 1 ? 'ascending' : 'descending')
 }
 
-// Une cellule satisfait-elle un critère ? k : t (contient), eq (un des mots), min/max
-// (bornes sur data-sort), num (un des numéros de data-f dans « 12 », « 12-15 », « de 12 à 15 »)
+// Une cellule satisfait-elle un critère ? k : t (contient), eq (un des mots), min/max (bornes sur data-sort),
+// num (un des numéros de data-f dans « 12 », « 12-15 », « de 12 à 15 »)
 function satisfait (r, c) {
   const f = r.cells[c.i].getAttribute('data-f') || ''
   if (c.k === 't') return f.indexOf(c.v) !== -1
@@ -71,8 +63,8 @@ function filtrer (cadre) {
     r.hidden = !ok
     if (ok) nb++
   })
-  // Suggestions : n'offrir que les valeurs encore présentes avec les autres filtres ; une
-  // option retenue au prix des accents prend sa forme aplatie pour libellé (sinon Chrome la masque)
+  // Suggestions : seules les valeurs encore présentes avec les autres filtres ; une option retenue sans tenir
+  // compte des accents prend sa forme sans accents pour valeur, la forme d'origine est gardée dans data-v.
   cadre.querySelectorAll('.tf-filtres input[list]').forEach(e => {
     const d = document.getElementById(e.getAttribute('list'))
     if (!d) return
@@ -87,15 +79,15 @@ function filtrer (cadre) {
     const q = plat(e.value)
     const qb = e.value.toLowerCase().replace(/\s+/g, '')
     Array.from(d.options).forEach(o => {
-      const v = o.getAttribute('data-n') || plat(o.value)
+      if (!o.hasAttribute('data-v')) o.setAttribute('data-v', o.value)
+      const orig = o.getAttribute('data-v')
+      const v = o.getAttribute('data-n') || plat(orig)
       let ok = v.indexOf(q) !== -1
       if (ok && aut.length) ok = txt.indexOf(v) !== -1
       o.disabled = !ok
-      if (ok && o.value.toLowerCase().replace(/\s+/g, '').indexOf(qb) === -1) {
-        o.label = v
-        return
-      }
-      o.removeAttribute('label')
+      o.value = ok && orig.toLowerCase().replace(/\s+/g, '').indexOf(qb) === -1
+        ? orig.normalize('NFD').replace(/[̀-ͯ]/g, '')
+        : orig
     })
   })
   const cp = cadre.querySelector('.tf-compteur')
@@ -141,9 +133,8 @@ function exporter (cadre) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 
-// Renvoi vers une ligne d'un tableau de la page : la rendre visible (filtres effacés si elle
-// était cachée), la surligner et la placer sous l'en-tête collant. Ligne absente de la page :
-// le lien suit son cours (autre fragment).
+// Renvoi vers une ligne d'un tableau de la page : filtres effacés si elle est cachée, ligne surlignée et placée
+// sous l'en-tête collant ; ligne absente de la page : le lien suit son cours.
 function voir (lien, event) {
   const cible = document.getElementById(decodeURIComponent((lien.getAttribute('href') || '').split('#')[1] || ''))
   const cadre = cible && cible.closest('.tf-cadre')
@@ -161,9 +152,9 @@ function voir (lien, event) {
   arriverSur(cible)
 }
 
-// Appeler fn sur chaque élément qui correspond à selecteur dès qu'il entre dans la page
-// (documents chargés après coup par dots-vue) : pour ce qui doit se faire à l'affichage.
-function aLAffichage (selecteur, fn) {
+// Appelle fn une fois sur chaque élément de selecteur, y compris ceux que dots-vue ajoute ensuite ;
+// exportée pour les corpus qui importent ce fichier.
+export function aLAffichage (selecteur, fn) {
   const vus = new WeakSet()
   const passe = () => document.querySelectorAll(selecteur).forEach(el => {
     if (vus.has(el)) return
@@ -207,15 +198,8 @@ if (!window.tfComportements) {
   document.addEventListener('change', saisie)
 }
 
-// --- Arrivée sur une ancre : bloc commun à tous les corpus (2026-10-15), copié à l'identique ---
-// Quand l'URL vise un élément de la page (#note1, ?refId=…#Daugerant, renvoi d'un tableau…) :
-// on ouvre les details repliés qui le contiennent, on le place juste sous ce qui reste collé en
-// haut (barre de navigation de dots-vue, en-tête et barre de filtres d'un tableau) et on le
-// surligne d'un jaune qui fond en 3 s (classe cible-arrivee, bloc CSS « Arrivée sur une ancre »).
-// Pas de jaune pour un clic sur un numéro de note dans la même page (appel → note, note → appel) :
-// la cible est seulement placée.
-// Le front ne pose plus .dots-target et monte le contenu après la navigation : d'où
-// l'observation du document plutôt que :target.
+// Arrivée sur une ancre : la cible de l'URL est dépliée, placée sous ce qui colle en haut et, venant d'un lien
+// du texte, surlignée (cible-arrivee) ; pas de surlignage sur un titre, sommaire ouvert, clic hors texte ou note.
 
 // Hauteur occupée en haut de l'écran par ce qui colle au-dessus de la cible
 function hauteurCollee (cible) {
@@ -237,23 +221,53 @@ function placerSous (cible) {
   if (Math.abs(window.scrollY - y) > 3) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' })
 }
 
+const TITRES = 'h1, h2, h3, h4, h5, h6'
+const estTitre = el => el.matches(TITRES) || !!(el.firstElementChild && el.firstElementChild.matches(TITRES))
+const sommaireOuvert = () => !!document.querySelector('.document-area.toc-aside-is-opened, .breadcrumb-panel.is-opened')
+const HORS_TEXTE = '#toc-tree, .toc-content, .bottom-toc, .breadcrumb-panel, nav.navigation-row'
+
 function arriverSur (cible, jaune = true) {
   for (let d = cible.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true
   document.querySelectorAll('.cible-arrivee').forEach(x => x.classList.remove('cible-arrivee'))
-  if (jaune) {
+  if (jaune && !estTitre(cible) && !sommaireOuvert()) {
     void cible.offsetWidth
     cible.classList.add('cible-arrivee')
   }
   placerSous(cible)
+  // Saint-Denis : arriver sur un chapitre (section.sd-subpart) ouvre son image dans la visionneuse.
+  if (cible.matches('section.sd-subpart')) {
+    // la vignette n'existe qu'une fois le manifeste chargé, et la visionneuse peut n'être pas encore prête à la
+    // recevoir : on clique, puis on revérifie toutes les 1,5 s (18 s au plus)
+    let n = 0
+    // la vignette est un interrupteur (un 2e clic referme la visionneuse) : on ne clique que si la visionneuse
+    // n'affiche pas déjà l'image du chapitre (repérée par le n° de vue du fichier : « 0231R »)
+    const ouvrir = () => {
+      if (++n > 12) return
+      const sec = document.getElementById(cible.id)
+      const v = sec && sec.querySelector('button.pb-thumbnail')
+      const lien = sec && sec.querySelector('aside.pb-component a[href]')
+      const vue = lien && (lien.getAttribute('href').match(/_(\d+[RV])_L\.jpg$/) || [])[1]
+      const vu = (document.querySelector('.mirador-viewer') || {}).innerText || ''
+      if (v && vue && vu.includes(vue)) return
+      if (v) v.click()
+      setTimeout(ouvrir, 1500)
+    }
+    setTimeout(ouvrir, 300)
+  }
   // le front peut encore faire défiler la page ou décaler la mise en page (images) : on recale
   setTimeout(() => placerSous(cible), 300)
   setTimeout(() => placerSous(cible), 1000)
 }
 
+// Ancre vide (span ou a sans texte en tête de paragraphe) : la cible devient son bloc parent ;
+// .mh-edition : texte des Monuments historiques, rendu sans #article.
+const ancreVide = el => !el.textContent.replace(/[\s\u200b-\u200d\u00a0]/g, '') && !el.querySelector('img')
 function cibleDeLUrl () {
   const id = decodeURIComponent(location.hash.slice(1))
-  const el = id && document.getElementById(id)
-  return el && el.closest('#article') ? el : null
+  let el = id && document.getElementById(id)
+  if (!el || !el.closest('#article, .mh-edition') || el.closest('.bottom-toc')) return null
+  if (ancreVide(el) && el.parentElement) el = el.parentElement
+  return el
 }
 
 // Lien ou cible qui relève d'une note (appel, retour, corps de note)
@@ -262,31 +276,89 @@ const estNote = x => !!x && (x.matches('[class*="note"]') || !!x.closest('[class
 if (!window.arriveeAncre) {
   window.arriveeAncre = true
   let faite = ''
-  let sansJaune = false
+  // Dernier clic sur un lien { t, sansJaune }, valable 10 s pour l'arrivée suivante ; gardé aussi en
+  // sessionStorage, car un lien vers une autre page recharge l'application.
+  let clic = null
+  const noterClic = c => {
+    clic = c
+    try { c ? sessionStorage.setItem('elec-clic', JSON.stringify(c)) : sessionStorage.removeItem('elec-clic') } catch (e) {}
+  }
+  const dernierClic = () => {
+    if (clic) return clic
+    try { return JSON.parse(sessionStorage.getItem('elec-clic')) } catch (e) { return null }
+  }
   const passe = () => {
     if (location.href === faite) return
     const el = cibleDeLUrl()
     if (!el) return
     faite = location.href
-    const jaune = !sansJaune
-    sansJaune = false
+    const c = dernierClic()
+    const jaune = !(c && c.sansJaune && Date.now() - c.t < 10000)
+    noterClic(null)
     setTimeout(() => arriverSur(el, jaune), 150)
   }
   new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
   window.addEventListener('hashchange', passe)
   window.addEventListener('popstate', passe)
-  // Clic sur un lien de la page : numéro de note → pas de jaune ; lien vers l'ancre déjà dans
-  // l'URL → pas de hashchange, on rejoue l'arrivée
   document.addEventListener('click', event => {
-    const a = event.target.closest('a[href*="#"]')
-    if (!a || a.closest('.tf-cadre') && a.matches('a.tf-voir')) return
+    const a = event.target instanceof Element && event.target.closest('a, .toc-title')
+    if (!a) return
+    // sommaire, fil d'Ariane, barre de navigation (ou sommaire ouvert) → pas de jaune à l'arrivée
+    const c = { t: Date.now(), sansJaune: !!a.closest(HORS_TEXTE) || sommaireOuvert() }
+    noterClic(c)
+    if (c.sansJaune || !a.matches('a[href*="#"]') || a.closest('.tf-cadre') && a.matches('a.tf-voir')) return
     const u = new URL(a.href, location.href)
     if (u.pathname + u.search !== location.pathname + location.search) return
+    // même page : numéro de note → pas de jaune ; lien vers l'ancre déjà dans l'URL → pas de
+    // hashchange, on rejoue l'arrivée
     const vise = document.getElementById(decodeURIComponent(u.hash.slice(1)))
-    const note = estNote(a) || estNote(vise)
-    if (u.href !== location.href) { sansJaune = note; return }
+    c.sansJaune = estNote(a) || estNote(vise)
+    noterClic(c)
+    if (u.href !== location.href) return
     const el = cibleDeLUrl()
-    if (el) { event.preventDefault(); arriverSur(el, !note) }
+    if (el) { event.preventDefault(); arriverSur(el, !c.sansJaune); noterClic(null) }
   }, true)
   passe()
 }
+
+// Bibliographie : un clic sur une référence (span.bibl-texte), hors liens, en copie le texte ;
+// span.bibl-copie « Copié » s'affiche un instant.
+if (!window.biblCopie) {
+  window.biblCopie = true
+
+  aLAffichage('li.bibl > .bibl-texte', el => {
+    el.setAttribute('title', 'Cliquer pour copier la référence')
+  })
+
+  document.addEventListener('click', event => {
+    if (event.target.closest('a')) return
+    const texte = event.target.closest('li.bibl > .bibl-texte')
+    if (!texte || !navigator.clipboard) return
+    const ref = texte.innerText.replace(/\s+/g, ' ').trim()
+    navigator.clipboard.writeText(ref).then(() => {
+      const li = texte.parentNode
+      li.querySelectorAll('.bibl-copie').forEach(x => x.remove())
+      const ok = document.createElement('span')
+      ok.className = 'bibl-copie'
+      ok.textContent = ' Copié'
+      texte.after(ok)
+      setTimeout(() => ok.remove(), 1500)
+    })
+  })
+}
+
+// Attribut collid sur <html> pour les règles [collid="…"] des CSS de corpus : valeur la plus fréquente dans
+// la feuille customCss, ou premier segment de l'URL quand la feuille en cite plusieurs.
+function poserCollid () {
+  const el = document.getElementById('customCss')
+  const html = document.documentElement
+  if (!el) { html.removeAttribute('collid'); return }
+  const n = {}
+  for (const m of el.textContent.matchAll(/\[collid="([^"]+)"\]/g)) n[m[1]] = (n[m[1]] || 0) + 1
+  const ids = Object.keys(n).sort((a, b) => n[b] - n[a])
+  const seg = location.pathname.split('/').filter(Boolean).find(s => ids.includes(s))
+  const id = seg || ids[0]
+  if (id && html.getAttribute('collid') !== id) html.setAttribute('collid', id)
+}
+poserCollid()
+new MutationObserver(poserCollid).observe(document.head, { childList: true, subtree: true, characterData: true })

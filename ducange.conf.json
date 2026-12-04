@@ -1,14 +1,15 @@
 {
   "collectionId": "ducange",
   "mediaTypeEndpoint": "html",
+  "facsimileViewer": "image",
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Du Cange"
     },
     "pageHeader": {
+      "collectionBannerImg": "glossarium_favre_10vol.jpg",
       "collectionAltTitle": "Glossarium mediae et infimae latinitatis",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "glossarium_favre_10vol.jpg"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -22,6 +23,7 @@
       "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "Glossarium mediae et infimae latinitatis",
     "footerSubtitles": null,
@@ -42,8 +44,8 @@
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "ducange",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -98,8 +100,7 @@
     "onlyDeclared": true,
     "fields": []
   },
-  "collectionCustomJs": "elec",
-"customRoutes": [
+  "customRoutes": [
     {
       "name": "Search",
       "path": "search",
@@ -110,16 +111,16 @@
     "target": "fragment",
     "defaultSort": "corpus_order",
     "include": { "citeTypes": ["entry"] },
-    "countLabel": { "singular": "entrée", "plural": "entrées" },
-    "columns": [
-      { "key": "dublinCore.title", "label": "Entrée", "sortKey": "corpus_order" }
-    ],
     "searchType": {
       "default": "notice",
       "options": {
-        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1 },
+        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1, "autocomplete": { "minTermLength": 3, "size": 10, "children": true } },
         "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
       }
-    }
+    },
+    "countLabel": { "singular": "entrée", "plural": "entrées" },
+    "columns": [
+      { "key": "dublinCore.title", "label": "Entrée", "sortKey": "corpus_order" }
+    ]
   }
 }

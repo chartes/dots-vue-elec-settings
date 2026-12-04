@@ -1,9 +1,5 @@
-/*=============================================================
- Fonts of Élec and the titles set in them. Named by
- "collectionCustomFonts" in elec.conf.json, inherited by the
- collections (like "collectionCustomCss", a collection can set its
- own). Built by Vite: url() paths are relative to this file.
- =============================================================*/
+/* Fonts of Élec and the titles set in them, named by "collectionCustomFonts" in elec.conf.json
+   and inherited by the child collections. Built by Vite: url() paths are relative to this file. */
 
 /* CartaNova Texte, for the non-scientific titles */
 @font-face {

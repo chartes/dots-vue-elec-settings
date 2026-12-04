@@ -15,11 +15,15 @@
     },
     "listSection": {
       "displayMode": "mixed",
-      "openState": true,
       "cardCollectionPerPage": 5,
-      "logo": "miroir_couv.jpg"
+      "logo": "miroir_couv.jpg",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    { "tabName": "Genèse du projet", "compName": "about1" },
+    { "tabName": "Définition du Corpus", "compName": "about2" }
+  ],
   "footerSettings": {
     "footerTitle": "Miroir des classiques",
     "footerSubtitles": null,
@@ -41,16 +45,13 @@
       "partie"
     ]
   },
-  "aboutPageSettings": [
-    { "tabName": "Genèse du projet", "compName": "about1" },
-    { "tabName": "Définition du Corpus", "compName": "about2" },
-    null
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "collectionCustomCss": "miroir",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

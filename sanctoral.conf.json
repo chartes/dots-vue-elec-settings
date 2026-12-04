@@ -15,13 +15,18 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "logo": "sanctoral_200.jpg",
-      "browseButtonText": "Découvrir la collection"
-,
-      "singleResourceButtonText": "Accéder au document"
+      "browseButtonText": "Découvrir la collection",
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Présentation",
+      "compName": "about1"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": ["Édition de Anne-Élisabeth Urfels-Capot et Olivier Canteaut"],
@@ -35,16 +40,12 @@
       "dies"
     ]
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Présentation",
-      "compName": "about1"
-    }
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "collectionCustomCss": "sanctoral",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

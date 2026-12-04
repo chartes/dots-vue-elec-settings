@@ -16,12 +16,13 @@
     },
     "listSection": {
       "displayMode": "mixed",
-      "logo": "cjc_logo.svg",
       "cardCollectionPerPage": 5,
+      "logo": "cjc_logo.svg",
       "browseButtonText": "Consulter les documents",
       "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [
@@ -45,14 +46,13 @@
       "section"
     ]
   },
-  "aboutPageSettings": [
-    null
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "extensions.dots:shortTitle"
+    ]
+  },
   "collectionCustomCss": "cjc",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "extensions.dots:shortTitle"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",

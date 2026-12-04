@@ -1,9 +1,4 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection obituairestmont
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — couleurs de la collection (variables CSS) */
 
 /* Using css variables */
 :root {
@@ -14,16 +9,10 @@
   line-height: 28px;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection obituairestmont
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — règles propres aux éléments HTML de la collection */
 
-/* Design du cover
-   Page de titre de l'édition (.titlestmt) : titre, éditeurs, date. Contenu centré dans
-   une colonne de 42rem ; la taille du titre est fluide (clamp) entre 1.4rem et 2.1rem. */
+/* Page de titre de l'édition (.titlestmt) : titre, éditeurs, date, centrés dans une colonne
+   de 42rem ; taille du titre fluide (clamp) entre 1.4rem et 2.1rem. */
 
 /* Conteneur : colonne centrée */
 #main #article .titlestmt {
@@ -96,9 +85,7 @@ h1.head {
 /* fin couleur titres */
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique commun aux corpus à notes ; les écarts se règlent dans le bloc propre au projet. */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -116,9 +103,8 @@ h1.head {
   color: var(--fill-color);
 }
 
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (html.css : .5ex de retrait en haut et en bas de chaque
+   note) ; texte des notes aligné, avec ou sans signe de citation avant lui. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
@@ -133,7 +119,7 @@ h1.head {
   font-weight: 700;
   line-height: 1.25;
 }
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+/* Survol du numéro : seul le chiffre est souligné, pas toute la boîte (html.css). */
 .document-views #article .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
@@ -153,10 +139,8 @@ section.front[id="obituairestmont-edition_intro"] {
   border: 0 !important;
 }
 
-/* design front d'un édit
-   Cartouche de l'acte sur le modèle des cartulaires : cadre pointillé prune à angles droits ; n° de l'acte (h1.head)
-   gris foncé puis date centrés ; analyse sans retrait (hteiml : 100 px à gauche) ; témoins en plus petit, sigle droit
-   et gras ; même blanc (1,5 rem) entre les blocs. */
+/* Cartouche de l'acte : cadre pointillé prune, n° (h1.head) gris foncé et date centrés, analyse sans le
+   retrait de 100 px de hteiml, témoins plus petits à sigle droit et gras ; 1,5 rem entre les blocs. */
 #main #article .front {
   --acte-blanc: 1.5rem;
   position: relative;
@@ -189,7 +173,7 @@ section.front[id="obituairestmont-edition_intro"] {
 }
 /* fin design front  */
 
-/* ==== BLOC BIBLIOGRAPHIE (module commun bibliographie.xsl, 2026-11-03) ==== */
+/* ==== BLOC BIBLIOGRAPHIE (module commun bibliographie.xsl) ==== */
 
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article details.biblio > summary { display: block; list-style: none; cursor: pointer; }

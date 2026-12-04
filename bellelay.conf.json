@@ -1,9 +1,167 @@
 {
   "collectionId": "bellelay",
-  "homePageSettings": {
-    "appNavBar": { "collectionShortTitle": "Bellelay" },
-    "pageHeader": { "collectionAltTitle": "Le Graduel de Bellelay", "aboutButtonText": "À propos" },
-    "descriptionSection": { "collectionDescription": "Édition électronique du Graduel de Bellelay." }
+  "mediaTypeEndpoint": "html",
+  "renderer": {
+    "css": [
+      "https://dots.chartes.psl.eu/assets/html.css"
+    ],
+    "documentContainer": "#center",
+    "pageSelectors": [
+      "html",
+      "body",
+      ":root"
+    ],
+    "facsimiles": [
+      {
+        "selector": "a.pb.bl-ec-vue",
+        "image": {
+          "attribute": "href"
+        }
+      },
+      {
+        "selector": "a.pb[href*='iiif']",
+        "image": {
+          "attribute": "href"
+        }
+      },
+      {
+        "selector": ".lg figure",
+        "image": {
+          "selector": "a img",
+          "attribute": "src"
+        }
+      }
+    ]
   },
-  "collectionCustomCss": "bellelay"
+  "homePageSettings": {
+    "appNavBar": {
+      "collectionShortTitle": "Bellelay"
+    },
+    "pageHeader": {
+      "collectionBannerImg": "banner_bellelay.jpg",
+      "collectionAltTitle": "Le Graduel de Bellelay",
+      "aboutButtonText": "À propos",
+      "aboutOpenState": true
+    },
+    "descriptionSection": {
+      "collectionDescription": "Le graduel de Bellelay est l'un des premiers livres liturgiques notés de l'ordre des Prémontrés. Cette édition donne accès à la présentation, à l'introduction, à l'étude générale, au manuscrit feuilletable, à la liste des interventions, à l'index et aux analyses.",
+      "customCollectionDescription": {
+        "compName": "HomePageContent"
+      }
+    },
+    "listSection": {
+      "displayMode": "toc",
+      "logo": "img-19.jpg",
+      "browseButtonText": "Découvrir l'édition",
+      "singleResourceButtonText": "Ouvrir le document",
+      "openState": true
+    }
+  },
+  "aboutPageSettings": [
+    {
+      "tabName": "Présentation",
+      "compName": "about1"
+    }
+  ],
+  "footerSettings": {
+    "footerTitle": "Le Graduel de Bellelay",
+    "footerSubtitles": [
+      "Édition d'Olivier Cullin"
+    ],
+    "footerDescription": "Toute reproduction des textes et des images à des fins autres que strictement personnelles et notamment toute reproduction destinée à une publication électronique, papier, ou audio, destinée à des tiers, est strictement prohibée et constitutive du délit de contrefaçon. Images du manuscrit : e-codices – Bibliothèque virtuelle des manuscrits en Suisse (Porrentruy, Bibliothèque cantonale jurassienne, Ms. 18), CC BY-NC 4.0.",
+    "footerLogos": {
+      "biblissima": null,
+      "cnrs": {
+        "imgName": "logo_cnrs.svg",
+        "href": "https://www.cnrs.fr/",
+        "alt": "Logo du CNRS"
+      },
+      "cescm": {
+        "imgName": "logo_cescm.jpg",
+        "href": "https://cescm.labo.univ-poitiers.fr/",
+        "alt": "Logo du CESCM"
+      },
+      "jura": {
+        "imgName": "logo_jura.svg",
+        "href": "https://www.jura.ch/",
+        "alt": "Logo de la République et canton du Jura"
+      },
+      "axiane": {
+        "imgName": "logo_axiane.png",
+        "href": "https://www.axiane.ch/",
+        "alt": "Logo de la Fondation Axiane"
+      }
+    }
+  },
+  "tableOfContentsSettings": {
+    "tableOfContentDepth": 3,
+    "editByLevel": 2,
+    "editByCiteType": [
+      "page"
+    ],
+    "countByCiteType": [],
+    "leftTocFragmentIsDocument": false
+  },
+  "collectionCustomCss": "bellelay",
+  "collectionCustomFonts": "bellelay",
+  "collectionCustomJs": "bellelay",
+  "metadataDisplayOrder": [
+    "dct:title",
+    "schema:author",
+    "dct:created",
+    "schema:exampleOfWork",
+    "dct:language",
+    "schema:editor",
+    "schema:isBasedOn",
+    "schema:publisher",
+    "dct:issued",
+    "dct:bibliographicCitation",
+    "dct:coverage",
+    "dct:description",
+    "dct:license",
+    "dct:rights",
+    "schema:funder",
+    "dct:identifier",
+    "schema:identifier",
+    "schema:encoding",
+    "schema:associatedMedia",
+    "schema:subjectOf",
+    "schema:about",
+    "dcat:accessURL"
+  ],
+  "metadataRename": {
+    "dct:title": "Titre",
+    "schema:author": "Auteur",
+    "dct:created": "Date du document",
+    "schema:exampleOfWork": "Notice",
+    "dct:language": "Langue",
+    "schema:editor": "Éditeur scientifique",
+    "schema:isBasedOn": "Source",
+    "schema:publisher": "Éditeur",
+    "dct:issued": "Date de publication",
+    "dct:bibliographicCitation": "Citer",
+    "dct:coverage": "Période",
+    "dct:description": "Présentation",
+    "dct:license": "Licence",
+    "dct:rights": "Mentions de droits",
+    "schema:funder": "Financement",
+    "dct:identifier": "Identifiant",
+    "schema:identifier": "Identifiant",
+    "schema:encoding": "Exports",
+    "schema:associatedMedia": "Images",
+    "schema:subjectOf": "Voir aussi",
+    "schema:about": "Sujet",
+    "dcat:accessURL": "URL"
+  },
+  "excludeMetadata": {
+    "onlyDeclared": true,
+    "fields": []
+  },
+  "customRoutes": [
+    {
+      "name": "Search",
+      "path": "search",
+      "compName": "SearchPage"
+    }
+  ]
 }

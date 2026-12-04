@@ -1,9 +1,4 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection edits
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color scheme of the collection edits and its children */
 
 /* Using css variables */
 :root {
@@ -13,16 +8,9 @@
   line-height: 28px;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection edits
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — specific HTML elements of the collection edits and its children */
 
-/* Design du cover
-   Page de titre de l'édition (.titlestmt) : titre, éditeurs, date. Contenu centré dans
-   une colonne de 42rem ; la taille du titre est fluide (clamp) entre 1.4rem et 2.1rem. */
+/* Cover : page de titre de l'édition (.titlestmt), colonne centrée de 42rem, titre fluide (clamp 1.4rem–2.1rem). */
 
 /* Conteneur : colonne centrée */
 #main #article .titlestmt {
@@ -111,10 +99,8 @@ h1.head {
 }
 /* fin design front  */
 
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml), commun aux corpus :
+   ne pas le modifier ici, régler l'écart dans le bloc propre au projet. ==== */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -132,9 +118,8 @@ h1.head {
   color: var(--fill-color);
 }
 
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (retrait .5ex de html.css passé dans la marge) ;
+   texte des notes aligné, avec ou sans signe de citation. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
@@ -156,17 +141,15 @@ h1.head {
 }
 /* ==== fin bloc notes ==== */
 
-/* design apparat critique
-   Apparat en notes de bas de page (.footnotes .apparatus) : une note par ligne, avec filet
-   vertical à gauche, sigle dans la marge, lemme fermé par un crochet et sigles de témoins. */
+/* design apparat critique : notes de bas de page (.footnotes .apparatus), une par ligne, filet vertical
+   à gauche, sigle dans la marge, lemme fermé par un crochet, sigles de témoins. */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
   padding-left: 0;
   line-height: 1.55;
 }
-/* Espace après chaque élément de l'apparat.
-   NB : avec l'espace dans « * ::after », le sélecteur ne vise que les éléments situés
-   au moins deux niveaux sous .apparatus. */
+/* Espace après chaque élément de l'apparat ; avec l'espace dans « * ::after », seuls les éléments
+   au moins deux niveaux sous .apparatus sont visés. */
 .document-views #article .footnotes .apparatus * ::after { content: " "; }
 /* Note : bloc avec filet vertical gris à gauche */
 .document-views #article .footnotes .apparatus span.note {
@@ -205,8 +188,7 @@ a.wit {
 
 /* ==== fin bloc apparat ==== */
 
-/* --------------------------------------------------------------------------
-/*  section saint */
+/* Section saint */
 
 .document-views #article .rubric {
   color: var(--fill-color);

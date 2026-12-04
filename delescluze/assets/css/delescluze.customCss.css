@@ -1,0 +1,937 @@
+/* Delescluze — 1. couleurs ; 2. mise en page ÉLEC ; 3. blocs hteiml génériques ; 4. propre au projet
+   (menus, index des personnes) ; 5. mécanismes dots-vue (Mirador, sommaire, ancres, page de titre, tableau filtrable) */
+
+/* 1. COULEURS DU CORPUS */
+
+/* Aucune : couleurs par défaut de dots-vue. */
+
+/* 2. MISE EN PAGE ÉLEC (theme/delescluze.css) */
+
+/* Styles de theme/delescluze.css de l'ÉLEC sur les classes de DoTS, et mise en page de delescluze-edition.xsl
+   (fac-similé, tableaux de comptes, onglets Édition / Transcription). Écarts à l'ÉLEC marqués [dots]. */
+
+/* 1. Colonne de texte — theme/delescluze.css : body { Arial 14px, 133% } */
+
+#main #article {
+  color: #000;
+  max-width: 74rem;
+  margin: 0 auto; }
+
+#main #article p { text-align: justify; }
+/* sans la marge basse des paragraphes de html.css (p.p : 1em) */
+:where(#article) p.p { margin-bottom: 0; }
+/* Aucun retrait de première ligne : les paragraphes restent alignés sur le titre
+   et sur les lignes suivantes. */
+#main #article p, #main #article .p { text-indent: 0; }
+/* Une illustration éditoriale n'est pas un encadré : le cadre reste réservé
+   aux composants qui l'appellent explicitement. */
+#main #article > section.div.page > figure,
+#main #article > section.div.page > section.div > figure { padding: 0; border: 0; background: transparent; }
+/* Toutes les figures du corpus, y compris hors des pages à fac-similé : sans le cadre de html.css. */
+#main #article figure.figure { padding: 0; border: 0; background: transparent; }
+
+
+/* 2. Titres */
+
+#main #article h1 {
+  /* Titre en gris sombre commun (#202020) ; liens et appels de note gardent le rouge #A73136,
+     qui signale ce qui est cliquable. */
+  color: #202020;
+  font-size: 150%;
+  font-weight: bold;
+  margin: 0 0 1em;
+  padding-top: .5em;
+}
+
+#main #article h2,
+#main #article .head.page {
+  /* Titre en gris sombre commun (#202020) ; liens et appels de note gardent le rouge #A73136,
+     qui signale ce qui est cliquable. */
+  color: #202020;
+  font-size: 115%;
+  font-weight: normal;
+  margin: 1.5em 0 .8em;
+}
+
+#main #article h3 { font-size: 105%; font-weight: bold; margin: 1.2em 0 .6em; }
+
+
+/* 3. Liens du texte : liens internes et renvois d'index en #A73136, liens externes en #4A4A4A,
+   renvois soulignés d'un pointillé. */
+
+#main #article a { color: #5f004d; text-decoration: none; font-weight: normal; }
+#main #article a:hover { font-weight: bold; }
+#main #article a[href^="http"]:not([href*="localhost"]) { color: #4A4A4A; }
+
+
+/* 4. Micro-typographie éditoriale — theme/delescluze.css */
+
+/* Titres d'œuvres : italique dans l'édition. */
+#main #article .title { font-style: italic; text-decoration: none; font-weight: inherit; }
+/* Titres soulignés (span.title_underline, <title rend="underline">) : italique dans l'édition,
+   soulignés et droits dans la transcription, comme theme/delescluze.css. */
+#main #article .title_underline { font-style: italic; text-decoration: none; }
+#main #article:has(.dl-mode-tr:checked) .title_underline { font-style: normal; text-decoration: underline; }
+
+/* Références bibliographiques : appel en ligne <a class="bibl"> dans les notes (tei:ref[@type='bibl']
+   de delescluze-edition.xsl) ; les entrées de la bibliographie relèvent du bloc BIBLIOGRAPHIE (li.bibl). */
+#main #article a.bibl { display: inline; }
+
+/* Sauts de page. */
+#main #article .pb { font-style: normal; font-size: inherit; }
+
+
+
+
+/* hteiml met color: transparent !important sur a.bookmark et dessine le « § » en ::before : la couleur se pose sur le ::before */
+#main #article a.bookmark { border-bottom: none; }
+#main #article a.bookmark::before { color: #ccc; }
+#main #article a.bookmark:hover::before { color: #5f004d; }
+
+
+/* 7. Fac-similés — theme/responsive.css */
+
+@media screen and (min-width: 1280px) {
+  #main #article figure img { max-width: 250px; }
+}
+@media screen and (min-width: 1850px) {
+  #main #article figure img { max-width: 350px; }
+}
+#main #article figure figcaption { font-size: 80%; }
+
+
+/* 8. États « Édition » / « Transcription » : deux boutons radio émis par la XSL en tête du document.
+   Édition : formes régularisées, suppressions masquées ; transcription : formes originales, suppressions barrées. */
+
+#main #article .dl-mode { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+#main #article .dl-mode + label {
+  display: inline-block; margin: 0 .4rem .6rem 0; padding: .15rem .7rem;
+  border: 1px solid #5f004d; border-radius: 3px; color: #5f004d; background: #fff;
+  font: bold .85rem var(--font-primary), sans-serif; cursor: pointer;
+}
+#main #article .dl-mode:checked + label { background: #5f004d; color: #fff; }
+#main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
+
+#main #article:not(:has(.dl-mode-tr:checked)) .orig,
+#main #article:not(:has(.dl-mode-tr:checked)) del { display: none; }
+#main #article:has(.dl-mode-tr:checked) .reg { display: none; }
+#main #article:has(.dl-mode-tr:checked) del { text-decoration: line-through; }
+/* Notes et apparat suivent le texte : leur forme suit également le sélecteur du document. */
+#main #article:has(.dl-mode-tr:checked) .footnotes .reg { display: none; }
+#main #article:not(:has(.dl-mode-tr:checked)) .footnotes .orig { display: none; }
+/* Le soulignement du manuscrit (hi rend="underline") n'est pas reproduit dans les notes. */
+#main #article .footnotes .underline { text-decoration: none; }
+
+/* ==== Navigation et cote du fac-similé ==== */
+/* 1. Cote du fac-similé sous l'image (« Archives nationales, 494AP/1, dossier 4 : carnet 1, page 5 »). */
+#main #article .facsimile-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #555;
+}
+/* 2. Menu « Aller au mois » et intervalle de dates de la page, émis par delescluze-edition.xsl
+      depuis transform/delescluze/delescluze-mois.xml. */
+#main #article .dl-page-nav { margin: 0.4rem 0 1.2rem; }
+#main #article .dl-page-dates {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+}
+/* DoTS-vue impose `details > * { display: none }` (src/assets/css/html.css) : sans les deux
+   règles qui suivent, le menu est vide (même contournement que Bellelay). */
+#main #article details.dl-mois > summary { display: list-item; cursor: pointer; }
+/* restreint à [open] : sans cela la règle écrase aussi le masquage natif de l'état
+   fermé et la liste reste visible */
+#main #article details.dl-mois[open] > :not(summary) { display: block; }
+#main #article details.dl-mois > summary {
+  font-size: 0.9rem;
+  color: #5f004d;
+  list-style: none;
+}
+#main #article details.dl-mois > summary::after { content: " ▾"; }
+#main #article details.dl-mois[open] > summary::after { content: " ▴"; }
+/* le display est porté par l'état [open] ci-dessous, pour ne pas écraser le masquage natif
+   du navigateur menu fermé */
+#main #article ul.dl-mois-liste {
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.8rem;
+  list-style: none;
+  border: 1px solid #d8d2c8;
+  background: #faf8f5;
+  font-size: 0.9rem;
+}
+#main #article details.dl-mois[open] > ul.dl-mois-liste { display: flex; flex-wrap: wrap; }
+#main #article details.dl-mois:not([open]) > ul.dl-mois-liste { display: none; }
+#main #article ul.dl-mois-liste li { margin: 0; }
+#main #article ul.dl-mois-liste a:hover { text-decoration: underline; }
+#main #article ul.dl-mois-liste a[aria-current="page"] { font-weight: bold; color: #5f004d; }
+/* ==== fin navigation et cote ==== */
+
+/* Vers, textes insérés, post-scriptum, adresses, lacunes illisibles — règles de
+   theme/delescluze.css de l'ÉLEC. */
+
+/* Vers : <l> rendu en div.l (groupe hors paragraphe) ou span.l (groupe cité dans un paragraphe). */
+#main #article .lg { margin: .6em 0 .6em 1.5em; }
+#main #article span.lg,
+#main #article span.l { display: block; }
+
+/* hteiml met les textes insérés (div.floatingText) dans un cadre gris en retrait, à interligne serré,
+   et les choice sur fond gris : ici, texte courant. */
+#main #article div.floatingText { background: none; padding: 0; margin: 0; line-height: inherit; }
+#main #article div.floatingText p { line-height: inherit; }
+#main #article span.choice { background: none; }
+/* Textes insérés dans les carnets (div.floatingText) : titre en gras, en retrait. */
+#main #article .floatingTextTitle { margin-left: 15%; font-weight: bold; }
+
+/* Lettres : post-scriptum et adresse, avec leur libellé en italique. */
+#main #article .postscriptLabel { font-style: italic; }
+#main #article .addressLabel { font-style: italic; display: block; }
+
+/* Lacune illisible dans une rature : commentaire éditorial, non barré. */
+#main #article .gapInDel {
+  display: inline-block; text-decoration: none;
+  color: #4A4A4A; font-style: italic; font-size: 80%;
+}
+
+/* Page sans image numérique (lettre14-page01) : mention de l'ÉLEC. */
+#main #article .facsimile-absent { font-style: italic; }
+
+/* Pages de carnet — theme/delescluze.css (#facsimile, #text, .account) */
+/* Fac-similé au-dessus du texte de la page, sur 24rem de large au plus. */
+#main #article section.page > .facsimile img { width: 24rem; max-width: 100%; max-height: none; height: auto; }  /* hteiml borne les img à 40vh, ce qui écrase l'image */
+#main #article section.page > .facsimile .facsimile-desc { font-size: 80%; font-style: normal; }
+/* Fac-similé sans image dans la page (vignette de dots-vue, qui ouvre la visionneuse à côté du texte) :
+   vignette, cote et lien vers la salle des inventaires sur une ligne. */
+#main #article section.page > .facsimile:not(:has(img)) { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin: 0 0 .6rem; }
+#main #article section.page > .facsimile:not(:has(img)) > p { margin: 0; font-size: 85%; line-height: 1.4; }
+
+/* Onglets Édition / Transcription : petites capitales, l'état actif en rouge gras (#text-menu) */
+#main #article .dl-mode + label {
+  display: inline-block; margin: 0 .6rem .8rem 0; padding: 0; border: none; background: none;
+  color: #000; font-family: var(--font-primary), sans-serif; font-size: 100%; font-weight: normal; line-height: normal; font-variant: small-caps; cursor: pointer;
+}
+#main #article .dl-mode:checked + label { color: #5f004d; font-weight: bold; background: none; }
+
+/* Ajouts de l'éditeur : sans marque dans l'édition, absents de la transcription */
+#main #article .add { text-decoration: none; }
+#main #article:has(.dl-mode-tr:checked) .add { display: none; }
+
+/* Tableaux de comptes (.account) */
+#main #article section.page table { border-collapse: separate; border: 1px solid #d8d2c8; margin: 8px 0; width: 50%; font-size: inherit; }
+#main #article section.page td, #main #article section.page th { border: 1px solid #d8d2c8; padding: 2px 4px; text-align: left; background: none; font-weight: normal; text-transform: none; letter-spacing: 0; }
+#main #article section.page th[scope="colgroup"] { font-weight: bold; }
+/* Deux colonnes : mêmes largeurs dans tous les tableaux, la 1re à la mesure du libellé le plus long
+   de l'édition (carnet 1, p. 6, 341 px), la 2e à celle des sommes */
+#main #article section.page table:not(:has(tr > :nth-child(3))) { display: table; width: 27.5em; max-width: 100%; }
+#main #article section.page table:not(:has(tr > :nth-child(3))) tr > :nth-child(2) { width: 5.2em; }
+
+/* Tableaux ordinaires de l'introduction (table.table hors section.page) : filets clairs, en-tête sur fond
+   doux et filet au rouge du corpus, colonne de tête fixe. Les tableaux de comptes suivent la règle ci-dessus. */
+#main #article table.table:not(section.page table) {
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  border: 0;
+  border-collapse: collapse;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#main #article table.table:not(section.page table) caption {
+  caption-side: top;
+  margin: 0 0 .7rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #202020;
+  text-align: left;
+}
+#main #article table.table:not(section.page table) th {
+  padding: .45em .6em;
+  border: 0;
+  border-bottom: 2px solid #5f004d;
+  background: #f6f3ef;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  vertical-align: bottom;
+}
+#main #article table.table:not(section.page table) td {
+  padding: .5em .6em;
+  border: 0;
+  border-bottom: 1px solid #ece7e2;
+  font-size: inherit;
+  vertical-align: top;
+  text-align: left;
+}
+#main #article table.table:not(section.page table) td:first-child { width: 6em; font-weight: 600; white-space: nowrap; }
+/* Tableau d'évaluation des carnets (7 colonnes) : largeurs fixées pour que « Adresses », la colonne
+   la plus fournie, ne soit pas écrasée par « Description matérielle ». */
+#main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(2) { width: 8em; }
+#main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(4) { width: 6em; }
+#main #article table.table:not(section.page table):has(tr > th:nth-child(7)) :is(th, td):nth-child(6) { width: 7em; }
+#main #article table.table:not(section.page table) td p { margin: 0; text-indent: 0; text-align: left; }
+#main #article table.table:not(section.page table) :is(ul, ol) { margin: 0; padding-left: 1.1em; }
+#main #article table.table:not(section.page table) li { margin: 0 0 .15em; }
+@media screen and (max-width: 900px) {
+  #main #article table.table:not(section.page table) { display: block; overflow-x: auto; }
+}
+
+/* Jour : la date en titre centré et gras (time.head) ; [dots] hteiml espace beaucoup les sections */
+#main #article section.page section.div { margin: 0 0 2em; padding: 0; }
+/* Seules les dates des jours (section.day) sont centrées, pas les titres de l'introduction (div type="page"). */
+#main #article section.day > .head { text-align: center; font-weight: bold; }
+/* Date du jour comme la date d'un acte (.docDate des cartulaires) : centrée, taille et graisse
+   du texte, gris foncé, sans intertitre gras. */
+[collid="delescluze"] #main #article section.day > h2.head.day {
+  font-size: 1em; font-weight: 400; line-height: 1.5; text-align: center;
+  margin: 1.5rem 0 .75rem; padding: 0;
+}
+.document-views #main #article section.day > h2.head.day { color: #333 !important; }
+
+
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
+
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
+   Bloc générique, identique dans chaque corpus à notes : l'écart propre au projet se règle ailleurs. */
+.document-views #article .footnotes::before {
+  content: "";
+  display: block;
+  width: 33.333%;
+  height: 2px;
+  margin-bottom: 1em;
+  background: #e4e4e4;
+}
+/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas de chaque
+   note, que le trait recouvre ; l'écart passe dans la marge. Texte aligné avec ou sans signe. */
+.document-views #article .footnotes :is(aside, div).note {
+  margin-bottom: .75rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 1.3em;
+}
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
+   calée à gauche, même police, en violet. */
+.document-views #article .footnotes :is(aside, div).note { position: relative; }
+.document-views #article .footnotes :is(aside, div).note a.noteback {
+  position: absolute;
+  right: calc(100% + .76em);
+  margin: 0;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
+  width: 1.6em;
+  text-align: left;
+  color: #5f004d !important;
+}
+/* Survol du numéro : soulignement du chiffre seul, et non de toute la boîte. */
+.document-views #article .footnotes :is(aside, div).note a.noteback:hover {
+  border-bottom: none;
+  text-decoration: underline;
+}
+/* ==== fin bloc notes ==== */
+
+/* ==== BLOC BIBLIOGRAPHIE (module bibliographie.xsl) : rubriques repliables « Titre (N) », une ligne par
+   référence entre deux filets, année en gris à droite, auteurs en petites capitales ; tailles de hteiml. ==== */
+.document-views #article .biblio { margin: 0 0 1.2rem; }
+.document-views #article details.biblio > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+.document-views #article details.biblio > summary::-webkit-details-marker { display: none; }
+.document-views #article .biblio-compte {
+  margin-left: .3em;
+  color: #8a837c;
+  font-size: .85em;
+  font-weight: normal;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+.document-views #article ul.biblio-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.document-views #article ul.biblio-liste > li.bibl {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: .5em .4rem .5em 0;
+  border-bottom: 1px solid #f1ece6;
+  font-size: 1rem;
+  text-indent: 0;
+  line-height: 1.4;
+  text-align: left;
+}
+.document-views #article ul.biblio-liste > li.bibl::marker { content: none; }
+.document-views #article ul.biblio-liste > li.bibl:hover { background: #f7f4f1; }
+.document-views #article ul.biblio-liste > li.bibl[hidden] { display: none; }
+/* Référence entière, retrait suspendu */
+.document-views #article li.bibl > .bibl-texte {
+  flex: 1 1 auto;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+}
+/* Année, à droite, alignée d'une ligne à l'autre */
+.document-views #article li.bibl > .bibl-annee {
+  flex: 0 0 auto;
+  color: #8a837c;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Auteur et sigle : comme les auteurs de la page « Références » (petites capitales, sans gras) */
+.document-views #article li.bibl .author,
+.document-views #article li.bibl .sigle {
+  font-variant: small-caps;
+  font-weight: normal;
+  letter-spacing: .02em;
+}
+.document-views #article li.bibl cite.title { font-style: italic; }
+.document-views #article li.bibl a {
+  color: inherit;
+  text-decoration: underline dotted #b9afa5;
+  text-underline-offset: .18em;
+}
+@media (max-width: 700px) {
+  .document-views #article ul.biblio-liste > li.bibl { flex-direction: column; gap: .1rem; }
+}
+/* Rubrique dans une rubrique (« Sources » > « Sources manuscrites ») : en retrait, un cran plus petite */
+.document-views #article .biblio details.biblio { margin-left: 1.2rem; }
+/* ==== fin bloc bibliographie ==== */
+
+/* Delescluze : cote d'archives en tête de notice (Sources manuscrites, par dépôt) */
+.document-views #article li.bibl .biblio-cote { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* nom du dépôt (h4) sous « Sources manuscrites », en italique */
+.document-views #article .biblio h4.biblio-rubrique { font-size: .98rem; font-style: italic; font-weight: normal; }
+
+/* 4. PROPRE AU PROJET */
+
+/* ==== Sommaire, références, sélecteur Édition / Transcription, pages de lettre ==== */
+/* Page de regroupement sans texte propre : le sommaire du bas ne garde que ses sous-pages ; une ligne
+   moins en retrait que la première et tout ce qui suit sont masqués. */
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 15px"]) > li[style*="margin-left: 0px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 15px"]) > li[style*="margin-left: 0px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 30px"]) > li[style*="margin-left: 0px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 30px"]) > li[style*="margin-left: 0px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 30px"]) > li[style*="margin-left: 15px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 30px"]) > li[style*="margin-left: 15px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 0px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 0px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 15px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 15px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 30px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 45px"]) > li[style*="margin-left: 30px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 0px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 0px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 15px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 15px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 30px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 30px"] ~ li,
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 45px"],
+[collid="delescluze"] .bottom-toc > ul.tree:has(> li:first-child[style*="margin-left: 60px"]) > li[style*="margin-left: 45px"] ~ li { display: none; }
+
+/* Tableaux et figures de l'introduction : règles de la section 2. */
+/* Référence en note : lien vers la bibliographie, à l'allure du module bibliographie (auteur en petites
+   capitales, titres en italique) ; le lien se signale par un pointillé. */
+[collid="delescluze"] .document-views #main #article .footnotes a.bibl {
+  /* même lien que partout ailleurs (bleu, filet pointillé) */
+  color: rgb(49, 91, 167) !important;
+  text-decoration: none;
+}
+[collid="delescluze"] #main #article .footnotes a.bibl .author { font-variant: small-caps; letter-spacing: .02em; }
+/* Les deux boutons radio de chaque page (dl-mode-ed / dl-mode-tr) en sélecteur segmenté : segments accolés,
+   état actif au rouge du corpus sur fond doux, l'autre en gris ; CSS seule. */
+[collid="delescluze"] #main #article .dl-mode + label {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .25rem .9rem;
+  border: 1px solid #d8d0c8;
+  border-radius: 0;
+  background: #fff;
+  color: #6f6a65;
+  font-family: var(--font-primary), sans-serif;
+  font-variant: normal;
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+[collid="delescluze"] #main #article .dl-mode-ed + label { border-radius: 4px 0 0 4px; }
+[collid="delescluze"] #main #article .dl-mode-tr + label { margin-left: -1px; margin-right: 1rem; border-radius: 0 4px 4px 0; }
+[collid="delescluze"] #main #article .dl-mode:not(:checked) + label:hover { background: #f7f4f1; color: #3d3833; }
+[collid="delescluze"] #main #article .dl-mode:checked + label {
+  position: relative;
+  z-index: 1;
+  border-color: #5f004d;
+  background: #f8eeee;
+  color: #5f004d;
+  font-weight: 700;
+}
+[collid="delescluze"] #main #article .dl-mode:focus-visible + label { outline: 2px solid #5f004d; outline-offset: 2px; }
+/* Pages du manuscrit sans grand blanc entre elles, séparées par un filet fin ;
+   fac-similé au-dessus du texte. */
+[collid="delescluze"] #main #article section.page + section.page { border-top: 1px solid #ece7e2; padding-top: .9rem; }
+[collid="delescluze"] #main #article section.page :is(p, section, div, table):last-child { margin-bottom: 0; }
+[collid="delescluze"] #main #article .dl-mode + label { margin-bottom: .6rem; }
+/* ==== fin propre au projet ==== */
+
+
+
+
+/* Index des personnes en fiches repliables : lettres repliables (« A (7) »), une ligne repliable par
+   personne, dépliée en fiche ; liens du corpus en gris foncé soulignés en pointillé. */
+#main #article .dl-index {
+  --dl-encre: #3d3833;
+  --dl-gris: #8a837c;
+  --dl-filet: #e6dfd7;
+  --dl-fond: #faf8f5;
+}
+/* une personne */
+#main #article .dl-index .dl-fiche-dates { color: var(--dl-gris); }
+#main #article .dl-index .dl-fiche-fonction { margin-left: .6em; color: var(--dl-gris); font-style: italic; font-size: .9em; }
+/* la fiche dépliée : un encart doux, filet à gauche */
+#main #article .dl-index .dl-fiche-corps {
+  margin: 0 0 .7rem 1.3rem;
+  padding: .55rem .9rem .6rem;
+  border-left: 3px solid var(--dl-filet);
+  background: var(--dl-fond);
+  border-radius: 0 3px 3px 0;
+  color: var(--dl-encre);
+  font-size: .93rem;
+  line-height: 1.5;
+}
+#main #article .dl-index .dl-fiche-corps p { margin: 0 0 .5rem; text-indent: 0; text-align: left; }
+#main #article .dl-index .dl-fiche-bio { font-size: .97rem; }
+#main #article .dl-index .dl-etiquette {
+  color: var(--dl-gris);
+  font-size: .78rem;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+}
+#main #article .dl-index dl.dl-fiche-mentions {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+  row-gap: .25rem;
+  margin: .2rem 0 .55rem;
+  padding-top: .45rem;
+  border-top: 1px solid var(--dl-filet);
+}
+#main #article .dl-index dl.dl-fiche-mentions > dt {
+  margin: 0;
+  color: var(--dl-gris);
+  font-weight: normal;
+  font-size: .8rem;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  line-height: 1.85;
+}
+#main #article .dl-index .dl-fiche-corps a {
+  color: var(--dl-encre);
+  font-weight: normal;
+  text-decoration: underline dotted #b9afa5;
+  text-underline-offset: .18em;
+}
+#main #article .dl-index .dl-fiche-corps a:hover {
+  font-weight: normal;
+  color: #000;
+  text-decoration: underline solid #6f6a65;
+}
+#main #article .dl-index .dl-sep { color: #b3aaa1; }
+#main #article .dl-index .dl-passage,
+#main #article .dl-index .dl-passage a { color: var(--dl-gris); font-style: italic; }
+#main #article .dl-index .dl-fiche-autorites { margin-bottom: 0; font-size: .85rem; }
+/* Index des personnes en tableau triable et filtrable : marqueurs tf-* de tableau-filtrable.xsl,
+   comportement dans delescluze.customJs.js ; règles des tableaux des Édits, au rouge de Delescluze. */
+#main #article .tf-cadre { margin: 1.2rem 0 2rem; }
+/* Arrivée par un lien (dots-target) : l'en-tête collant couvrirait la ligne, sauf après un « voir ». */
+#main #article .tf-barre {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: .4rem 0 .5rem;
+  font-size: .85rem;
+  color: #555;
+}
+#main #article .tf-compteur { font-variant-numeric: tabular-nums; }
+#main #article .tf-effacer,
+#main #article .tf-csv {
+  padding: .1rem .6rem;
+  border: 1px solid #c9c2bc;
+  border-radius: 3px;
+  background: #fff;
+  color: #315ba7;
+  font-size: .8rem;
+  cursor: pointer;
+}
+#main #article .tf-effacer:hover,
+#main #article .tf-csv:hover { border-color: #315ba7; }
+#main #article .tf-csv { margin-left: auto; }
+#main #article .tf-effacer[hidden] { display: none; }
+#main #article tr.tf-filtres td {
+  padding: .2rem .3rem .4rem;
+  background: #faf8f5;
+  border-bottom: 1px solid #e3ddd6;
+  vertical-align: top;
+}
+#main #article tr.tf-filtres input,
+#main #article tr.tf-filtres select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .15rem .35rem;
+  border: 1px solid #d6cfc8;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+  font-size: .8rem;
+  color: #333;
+}
+#main #article tr.tf-filtres input:focus,
+#main #article tr.tf-filtres select:focus { outline: 2px solid #315ba7; outline-offset: -1px; }
+@media (max-width: 760px) {
+  #main #article .tf-cadre { overflow-x: auto; }
+    }
+[collid="delescluze"] #main #article :is(a.app-ref, .app > a.noteref) sup { font-style: italic; }    /* même pas que les notes */
+
+/* Tableaux : police du texte, et non le « sans-serif » générique du navigateur. */
+[collid="delescluze"] #main #article :is(table, th, td, caption) { font-family: inherit; }
+/* ==== fin appels de note ==== */
+/* ==== Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre un titre
+   et son texte ; blancs resserrés hors des actes (pas de header.front). ==== */
+[collid="delescluze"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
+[collid="delescluze"] #main #article h2.head { font-size: 140%; }
+[collid="delescluze"] #main #article h3.head { font-size: 130%; }
+[collid="delescluze"] #main #article h4.head { font-size: 120%; }
+[collid="delescluze"] #main #article :is(h2, h3, h4).head { font-weight: 900; line-height: 1.3; }
+[collid="delescluze"] #main #article:not(:has(header.front)) :is(h2, h3, h4).head { margin: 1.5rem 0 .75rem; padding-top: 0; }
+[collid="delescluze"] #main #article:not(:has(header.front)) section.div { padding: 0; }
+/* ==== fin titres et espacements ==== */
+
+
+/* ==== Arrivée sur une ancre (bloc commun) : jaune 1,8 s puis fondu jusqu'à 3 s, classe cible-arrivee posée
+   par elec.customJs.js (pas sur un titre ni depuis le sommaire) ; ligne de tableau : ses cellules ; details : son résumé. ==== */
+@keyframes elec-cible {
+  0%, 60% { background-color: #fbeeb8; }
+  100%    { background-color: transparent; }
+}
+#main #article .cible-arrivee,
+#main #article tr.cible-arrivee > td,
+#main #article details.cible-arrivee > summary { animation: elec-cible 3s ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  #main #article .cible-arrivee,
+  #main #article tr.cible-arrivee > td,
+  #main #article details.cible-arrivee > summary { animation: none; outline: 2px solid #fbeeb8; }
+}
+#main #article :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
+.toc-aside-is-opened #main #article .cible-arrivee,
+.toc-aside-is-opened #main #article tr.cible-arrivee > td,
+.toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
+/* ==== fin arrivée sur une ancre ==== */
+
+
+/* Volet Mirador en mode texte : `#mirador-view { position: relative }` de DocumentPage.vue l'emporte sur
+   `.text-mode .mirador-view` ; sans cette règle, le volet invisible reste dans le flux. */
+
+.text-mode #mirador-view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+/* Élément visé par une ancre, surligné aux couleurs du corpus ; `.dots-target` double `:target` (ancre
+   ouverte à froid). Les grands blocs ne sont pas repeints : un filet ou leur seul titre. */
+.document-area #main #article aside.edition:target,
+.document-area #main #article aside.edition.dots-target,
+.document-area #main #article a.noteref:target,
+.document-area #main #article a.noteref.dots-target,
+.document-area #main #article a.pb:target,
+.document-area #main #article a.pb.dots-target {
+  background: #faf8f5;
+  box-shadow: inset 3px 0 0 #5f004d;
+}
+.document-area #main #article div.facsimile:target,
+.document-area #main #article div.facsimile.dots-target {
+  box-shadow: inset 3px 0 0 #5f004d;
+}
+.document-area #main #article section.div:target > h1,
+.document-area #main #article section.div.dots-target > h1,
+.document-area #main #article section.div:target > h2,
+.document-area #main #article section.div.dots-target > h2,
+.document-area #main #article section.div:target > h3,
+.document-area #main #article section.div.dots-target > h3 {
+  background: #faf8f5;
+  box-shadow: inset 3px 0 0 #5f004d;
+}
+
+/* === SECTION GARDE DEBUT (page de garde commune ; ne modifier qu'entre ces deux marqueurs) === */
+/* Page de garde commune à tous les projets (commun/garde.xsl), identique à Montferrand ;
+   seule la couleur suit le corpus (--fill-color). */
+.document-area #article .titlestmt {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: "Georgia", "Iowan Old Style", serif;
+  text-align: center;
+}
+.document-area #article .titlestmt h1 {
+  margin: 0 0 1rem !important;
+  color: var(--fill-color, #5f004d) !important;
+  font-size: clamp(1.4rem, 4vw, 2.1rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+}
+.document-area #article .titlestmt .editors { text-align: center; text-indent: 0; }
+.document-area #article .titlestmt .editors-label { font-style: italic; color: #666; font-variant: normal; }
+.document-area #article .titlestmt .editor {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: #333;
+  margin-bottom: 0.75rem;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.document-area #article .titlestmt .date {
+  display: inline-block;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--fill-color, #5f004d);
+  border-top: 1px solid #e2c5cb;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+/* === SECTION GARDE FIN === */
+
+/* ==== Tableau filtrable (bloc commun tf-*, deux ids pour l'emporter sur le corpus) : cellules ni justifiées ni
+   en retrait ; petit écran : en-têtes en boutons, lignes en blocs empilés, champs à 16px (zoom de Safari iOS). ==== */
+#main #article .tf-cadre td p {
+  margin: 0;
+  text-align: left;
+  text-indent: 0;
+}
+#main #article .tf-cadre td p + p { margin-top: .4em; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  #main #article .tf-cadre tr.tf-filtres input,
+  #main #article .tf-cadre tr.tf-filtres select { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  #main #article .tf-cadre { overflow: visible; }
+  #main #article .tf-cadre table,
+  #main #article .tf-cadre thead,
+  #main #article .tf-cadre tbody,
+  #main #article .tf-cadre tr,
+  #main #article .tf-cadre th,
+  #main #article .tf-cadre td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #main #article .tf-cadre thead { position: static; background: none; }
+  #main #article .tf-cadre caption { display: block; width: auto; }
+  #main #article .tf-cadre .tf-barre { flex-wrap: wrap; }
+  #main #article .tf-cadre .tf-csv { margin-left: 0; }
+
+  /* En-têtes : rangée de boutons de même largeur, indicateur au-dessus du nom */
+  #main #article .tf-cadre thead tr:first-child {
+    display: flex;
+    gap: .25rem;
+    padding: .5rem 0;
+    border-top: 2px solid var(--fill-color, #5f004d);
+    border-bottom: 2px solid var(--fill-color, #5f004d);
+    background: none;
+  }
+  #main #article .tf-cadre thead tr:first-child th {
+    flex: 1 1 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre thead button.tf-tri {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    width: 100%;
+    padding: .2rem .1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #222;
+    font: 600 .8rem/1.2 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #main #article .tf-cadre thead button.tf-tri::after {
+    order: -1;
+    display: block;
+    margin: 0;
+    padding: .15rem .45rem;
+    border-radius: 3px;
+    background: #ece9e6;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  #main #article .tf-cadre thead button.tf-tri:hover { background: none; }
+
+  /* Filtres : un par ligne, libellé à gauche */
+  #main #article .tf-cadre tr.tf-filtres {
+    margin-top: .6rem;
+    padding: .4rem .5rem;
+    border: 1px solid #e3ddd6;
+    border-radius: 4px;
+    background: #faf8f5;
+  }
+  /* Libellé posé à gauche en position absolue : le contenu de la cellule reste du texte
+     courant, ce qu'une grille découperait */
+  #main #article .tf-cadre tr.tf-filtres td {
+    position: relative;
+    padding: .2rem 0 .2rem calc(30% + .6rem);
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tr.tf-filtres td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: .55rem;
+    width: 30%;
+    color: #77706a;
+    font: 600 .7rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  /* Lignes : valeurs empilées, sans cadre ni libellé, un filet entre deux lignes */
+  #main #article .tf-cadre tbody tr {
+    margin: 0;
+    padding: .7rem .2rem;
+    border: 0;
+    border-bottom: 1px solid #e3ddd6;
+    border-radius: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td {
+    padding: .1rem 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td::before { content: none; }
+  #main #article .tf-cadre tbody tr:nth-child(even) > td,
+  #main #article .tf-cadre tbody tr:hover > td { background: none; }
+  #main #article .tf-cadre tbody tr.dots-target,
+  #main #article .tf-cadre tbody tr.tf-vise { box-shadow: inset 3px 0 0 var(--fill-color, #5f004d); padding-left: .7rem; }
+  #main #article .tf-cadre tbody tr > td:first-child { box-shadow: none; }
+  /* Première colonne (l'entrée) en tête du bloc */
+  #main #article .tf-cadre tbody td:first-child { font-weight: 600; }
+  /* Cellule vide (tiret) : rien à montrer */
+  #main #article .tf-cadre tbody td:has(> .tf-vide:only-child) { display: none; }
+  #main #article .tf-cadre tbody tr[hidden] { display: none !important; }
+}
+/* ==== fin tableau filtrable ==== */
+
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) : bloc générique, même mise en page que les notes
+   (trait vertical au même endroit, lettre calée à droite juste avant, comme les numéros). ==== */
+.document-views #article .footnotes p.apparatus {
+  margin-bottom: 1.25rem;
+  /* apparat dans le cadre grisé de hteiml, comme les autres corpus */
+  padding: 1em;
+  background-color: #f3f4f6;
+  margin-left: -1em;
+  line-height: 1.55;
+}
+.document-views #article .footnotes .apparatus * ::after { content: " "; }
+.document-views #article .footnotes .apparatus span.note {
+  display: block;
+  position: relative;
+  margin-bottom: .3em;
+  line-height: 1.25;
+  margin-left: 2.5em;
+  padding-left: 1.3em;
+  border-left: 1px solid #ccc;
+}
+.document-views #article .footnotes .apparatus span.note > a {
+  position: absolute;
+  right: calc(100% + .76em);
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), pour garder la colonne alignée */
+  color: var(--fill-color);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: none;
+}
+/* Lemme fermé par un crochet */
+.document-views #article .footnotes .apparatus .lem::after {
+  content: "]\00a0";
+  color: #8a837c;
+}
+.document-views #article .footnotes .apparatus .wit { font-family: inherit; }
+/* ==== fin bloc apparat ==== */
+
+/* ==== BLOC TITRES : h1 en violet, h2 à h6 en gris ; couleur seule, identique dans chaque corpus.
+   !important : passe devant les couleurs de titre des corpus. ==== */
+.document-views #article h1 { color: #5f004d !important; }
+.document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
+/* ==== fin bloc titres ==== */
+
+/* ==== INDEX DES PERSONNES EN LISTE (modèle des index des cartulaires) : une entrée par personne
+   (li.dl-personne, ancre = @xml:id), vedette en petites capitales, dates, fonction, numéros d'actes en liens. ==== */
+#main #article .dl-personnes { list-style: none; margin: 0 0 2rem; padding: 0; }
+#main #article .dl-personnes > li { margin: 0; padding: .6em 0 .7em; border-bottom: 1px solid #ebe6e0; text-indent: 0; line-height: 1.45; scroll-margin-top: 90px; }
+#main #article .dl-personnes > li:target,
+#main #article .dl-personnes > li.dots-target { background: #fbf3d5; }
+#main #article .dl-personnes .dl-fiche-vedette { font-variant: small-caps; font-size: 1.08em; letter-spacing: .02em; color: #000; }
+#main #article .dl-personnes .dl-fiche-dates { color: #5f5a55; }
+#main #article .dl-personnes .dl-fiche-fonction { color: #5f5a55; font-style: italic; }
+#main #article .dl-personnes .dl-fiche-formes { display: block; font-size: .85rem; color: #8a837c; }
+#main #article .dl-personnes .dl-etiquette { font-variant: small-caps; letter-spacing: .03em; }
+#main #article .dl-personnes .dl-fiche-corps { margin-top: .3em; font-size: .95rem; }
+#main #article .dl-personnes .dl-fiche-corps p { margin: 0 0 .4em; text-align: left; }
+#main #article .dl-personnes .dl-fiche-autorites { font-size: .85rem; margin: 0; }
+#main #article .dl-personnes .dl-personne-mentions { margin-top: .3em; font-size: .92rem; }
+#main #article .dl-personnes .dl-personne-mentions dl { margin: 0; }
+#main #article .dl-personnes .dl-personne-mentions dt { font-variant: small-caps; color: #5f5a55; margin-top: .2em; }
+#main #article .dl-personnes .dl-personne-mentions dd { margin: 0 0 0 1.2em; }
+#main #article .dl-personnes .dl-passage,
+#main #article .dl-personnes .dl-passage a { color: #8a837c; font-style: italic; }
+/* ==== fin index des personnes en liste ==== */
+
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; a.pb, a.noteref, a.bookmark et noms
+   liés à l'index (a.persName, a.placeName, a.rs) gardent la couleur du corpus. ==== */
+.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
+.document-views #article .footnotes a.noteback { color: #5f004d !important; }
+/* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
+.document-views #article a.pb { color: #8a8a8a !important; }
+/* ==== fin bloc liens ==== */
+
+/* Paragraphe coupé par un changement de page (pb break="no") : flèche en fin de page et en début de la suite, sans alinéa */
+[collid="delescluze"] #article p.coupe-reprise { text-indent: 0 !important; }
+[collid="delescluze"] #article p.coupe-reprise::before { content: "→ "; color: #999; }
+[collid="delescluze"] #article p.coupe-fin::after { content: " →"; color: #999; }
+
+/* La référence (élément flex) peut rétrécir et ses URL se couper, sur téléphone. */
+[collid="delescluze"] #main #article li.bibl > .bibl-texte { min-width: 0; overflow-wrap: anywhere; }
+
+/* Interligne du texte, comme Actes royaux du Poitou. */
+#main #article {
+  line-height: 28px;
+}

@@ -1,21 +1,11 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection moliere
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color scheme of the collection moliere and its children */
 
 /* Using css variables */
 :root {
   --fill-color: #4051b5;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection moliere
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — specific HTML elements of the collection moliere and its children */
 .about > h1 {
   font-style: italic !important;
 }
@@ -25,12 +15,7 @@ button {
   }
 }
 
-/*=============================================================
- PART 3
- Updating the css of the DTS API tei response for:
-  - the collection moliere
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 3 — DTS API TEI response of the collection moliere and its children */
 .document-views > * {
   .row:not(.remove-bottom-padding):not(.bottom-toc) {
     & tei > div {

@@ -19,11 +19,12 @@
     "listSection": {
       "displayMode": "toc",
       "logo": "banner_christofle.jpg",
-      "openState": true,
       "browseButtonText": "Consulter l’édition",
-      "singleResourceButtonText": "Ouvrir le document"
+      "singleResourceButtonText": "Ouvrir le document",
+      "openState": true
     }
   },
+  "aboutPageSettings": null,
   "footerSettings": {
     "footerTitle": "L’année 1437 dans la pratique de Pierre Christofle, notaire du Châtelet d’Orléans",
     "footerSubtitles": [
@@ -48,7 +49,6 @@
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": null,
   "collectionCustomCss": "christofle",
   "collectionCustomFonts": "christofle",
   "collectionCustomJs": "elec",

@@ -1,0 +1,8 @@
+/* Pied de page : logos des partenaires en couleur sur une pastille blanche, lisibles sur le gris foncé.
+   Feuille customFonts (globale) : le pied est hors de la portée de customCss. */
+.footer img.footer-logo.cnrs-logo,
+.footer img.footer-logo.cescm-logo,
+.footer img.footer-logo.jura-logo,
+.footer img.footer-logo.axiane-logo {
+  background: #fff; padding: 5px; border-radius: 4px; height: 56px; width: auto; max-width: none; object-fit: contain; box-sizing: border-box;
+}

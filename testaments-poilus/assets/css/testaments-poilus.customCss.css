@@ -1,43 +1,812 @@
-:root { --fill-color:#a73136; --meta-area-fill-color:#f8eeee; --default-text-color:#2d2524; }
-.document-area #article { font-family: Georgia, "Times New Roman", serif; line-height:1.65; max-width:74rem; margin:auto; }
-.document-area #article h1,.document-area #article h2,.document-area #article h3 { color:#a73136; font-family:Arial,Helvetica,sans-serif; }
-.document-area #article .summary,.document-area #article .physdesc,.document-area #article .reference { background:#fbf6f5; border-left:4px solid #a73136; margin:1rem 0; padding:.8rem 1rem; }
+/* Testaments de poilus — 1. couleurs ; 2. page d'un testament (ÉLEC) ; 3. apparat hteiml ;
+   4. propre au projet (index) ; 5. mécanismes communs (sommaire, page de titre, tableau filtrable) */
+
+/* 1. COULEURS DU CORPUS */
+
+:root { --fill-color:#5f004d; --meta-area-fill-color:#e6e4e5; --default-text-color:#2d2524; }
+
+/* 2. MISE EN PAGE ÉLEC (page d'un testament, comportements en CSS seul) */
+
+/* Page d'un testament : notice header.recordMetadata, bascule Transcription/Édition, repères de page,
+   apparat, index. Écarts propres à dots-vue marqués [dots]. */
+
+.document-area #article { max-width:74rem; margin:auto; }
+/* Pages de présentation (accueil, projet, introduction, sous-sections comprises) : sans alinéa
+   automatique, contrairement aux transcriptions de testament. */
+.document-area #article > section.div.level1 p { text-indent: 0; }
+/* L'enveloppe et les autres illustrations de présentation ne reçoivent pas
+   le cadre générique de hteiml. */
+.document-area #article > section.div.level1 > figure { padding: 0; border: 0; background: transparent; }
+.document-area #article .summary,.document-area #article .physdesc,.document-area #article .reference { background:#fbf6f5; border-left:4px solid #5f004d; margin:1rem 0; padding:.8rem 1rem; }
 .document-area #article .dateline,.document-area #article .signed { text-align:center; }
 .document-area #article .orig { color:#6b625f; } .document-area #article .reg { color:#171313; }
 .document-area #article .tp-facsimile { display:block; width:min(100%, 44rem); height:auto; margin:1.4rem auto; border:1px solid #d7d1ca; box-shadow:0 .2rem .8rem rgba(45,37,36,.14); }
-.document-area #article .tp-index { max-width:62rem; margin:0 auto; }
-.document-area #article .tp-index .index-entry { border-bottom:1px dotted #e0dcd5; padding:.65rem 0; }
-.document-area #article .tp-index .index-entry h4 { margin:0 0 .3rem; font-size:1.05rem; }
-.document-area #article .tp-index .surname { font-variant:small-caps; font-weight:700; }
-.document-area #article .tp-index .dates, .document-area #article .tp-index .bibl { color:#655b58; }
-.document-area #article .tp-index .bio { margin:.25rem 0; }
-.description-section nav { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem; }
-.description-section nav a { border:1px solid var(--fill-color); border-radius:999px; color:var(--fill-color); padding:.35rem .7rem; text-decoration:none; }
-.description-section nav a:hover { background:var(--fill-color); color:white; }
-.document-area #article .note, .document-area #article .fn-app { scroll-margin-top:6rem; }
-.document-area #article .note:target, .document-area #article .fn-app:target { background:#fff3cc; outline:2px solid #d2a323; }
+.document-area #article .note:target, .document-area #article .fn-app:target,
+.document-area #article .note.dots-target, .document-area #article .fn-app.dots-target { background:#fff3cc; outline:2px solid #d2a323; }
 
-/* --------------------------------------------------------------------------
-   Index paginés par lettre. Chaque sous-liste listPerson/listPlace devient une
-   page ; sa lettre sert de titre, comme sur les 38 pages-lettres de l'ÉLEC.
-   -------------------------------------------------------------------------- */
-.document-area #article .tp-index-letter { margin:0 0 1.6rem; }
-.document-area #article .tp-index-initial { font-size:1.6rem; color:#a73136; font-weight:700; margin:1.2rem 0 .4rem; border-bottom:1px solid #e0dcd5; }
-.document-area #article .tp-index .addName { font-style:italic; }
-.document-area #article .tp-index .displayedLocation { font-weight:400; color:#655b58; }
+/* Comportements interactifs en CSS seul : aucun script ne s'exécute dans un fragment DoTS-vue. */
 
-/* Fac-similés : la vignette ouvre la pleine résolution, comme l'agrandissement
-   qu'offrait l'ÉLEC. Le lien ne doit pas souligner l'image. */
-.document-area #article a.tp-facsimile-link { display:block; text-decoration:none; border:0; }
-.document-area #article a.tp-facsimile-link:hover .tp-facsimile { box-shadow:0 .2rem 1rem rgba(45,37,36,.3); }
-.document-area #article .tp-page-break { display:block; text-align:center; font-size:.85em; color:#7a6f6c; margin-top:1.2rem; }
+/* --- 1. Bascule Transcription / Édition ----------- */
+.document-area #article .tp-mode { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.document-area #article .tp-mode-label {
+  display: inline-block; margin: 0 .35rem 1rem 0; padding: .3rem .85rem;
+  border: 1px solid #5f004d; border-radius: 3px; color: #5f004d;
+  font-family: var(--font-primary), sans-serif; font-size: .88rem; cursor: pointer;
+}
+.document-area #article .tp-mode:checked + .tp-mode-label { background: #5f004d; color: #fff; font-weight: 700; }
+.document-area #article .tp-mode:focus-visible + .tp-mode-label { outline: 2px solid #5f004d; outline-offset: 2px; }
+/* état choisi : on masque l'autre version (mêmes sélecteurs que delescluze) */
+.document-area #article .tp-mode-tr:checked ~ .tp-ed,
+.document-area #article .tp-mode-tr:checked ~ * .tp-ed { display: none; }
+.document-area #article .tp-mode-ed:checked ~ .tp-tr,
+.document-area #article .tp-mode-ed:checked ~ * .tp-tr { display: none; }
 
-/* Pages courtes : pas de min-height, calculée pour la vue en deux volets, d'où un
-   défilement dans le vide, l'index par lettre en particulier. */
-.text-mode .document-views,
-.text-mode.layout-main { min-height:0 !important; }
+/* --- 2. Marques éditoriales --------------- */
+.document-area #article .tp-supplied::before { content: "["; }
+.document-area #article .tp-supplied::after { content: "]"; }
+.document-area #article ins.tp-add { text-decoration: none; }
+/* @place vaut inline, above, marginLeft, below, interline (classes tp-add-<place>) ;
+   pas de mention « (En marge : ) » dans les testaments. */
+.document-area #article .supUnderlined { vertical-align: super; font-size: .72em; text-decoration: underline; }
+.document-area #article .underlined { text-decoration: underline; }
+.document-area #article .doubleUnderlined { text-decoration: underline double; }
+/* repère de page dans le texte : [Première page], en bloc dans la transcription,
+   en ligne dans l'édition */
+.document-area #article .tp-pb { color: #6b625f; font-size: .9em; font-style: italic; }
+.document-area #article .tp-pb::before { content: "["; font-style: normal; }
+.document-area #article .tp-pb::after { content: "]"; font-style: normal; }
+.document-area #article .tp-mode-tr:checked ~ * .tp-pb { display: block; margin: 1em 0; }
 
-/* Barre des lettres de l'index, précalculée dans la source. */
-.document-area #article .tp-letter-nav { margin:.4rem 0 1rem; font-size:1.05rem; }
-.document-area #article .tp-letter-link { text-decoration:none; border-bottom:1px solid rgba(167,49,54,.35); padding:0 .15rem; }
-.document-area #article .tp-letter-link:hover { border-bottom-color:currentColor; }
+/* --- 3. Apparat en bulle au survol ---------- */
+.document-area #article .tp-app-anchor { position: relative; cursor: help; }
+.document-area #article .tp-app-call { color: #97add1; font-weight: normal; text-decoration: none; }
+.document-area #article .tp-app-note {
+  display: none; position: absolute; left: 0; top: 1.5em; z-index: 30;
+  box-sizing: border-box; width: 24rem; max-width: 72vw; padding: 3px 6px;
+  border: 1px solid #4a4a4a; background: #e8e8e8; color: #000;
+  font-size: .78rem; font-style: normal; line-height: normal; text-align: left;
+}
+.document-area #article .tp-app-anchor:hover > .tp-app-note,
+.document-area #article .tp-app-anchor:focus > .tp-app-note,
+.document-area #article .tp-app-anchor:focus-within > .tp-app-note { display: block; }
+
+
+
+/* Page d'un testament : disposition de l'ÉLEC (testaments/testament-NNN). */
+
+/* --- B. Vignette de page : texte en pleine largeur ; au repère [Nième page], vignette de la page
+   (lien vers l'image en grand, cote en infobulle). --- */
+/* article.testament : passe devant « .tp-mode-tr:checked ~ * .tp-pb { display: block } » (bloc 2) */
+.document-area #article article.testament .tp-pb.tp-pb-facs {
+  display: flex; align-items: center; gap: .6rem; margin: 1.2em 0 .6em;
+}
+.document-area #article .tp-pb.tp-pb-facs::before,
+.document-area #article .tp-pb.tp-pb-facs::after { content: none; }
+.document-area #article .tp-pb-lib::before { content: "["; font-style: normal; }
+.document-area #article .tp-pb-lib::after { content: "]"; font-style: normal; }
+.document-area #article .tp-page-facs-lien { display: inline-block; line-height: 0; border: 0; cursor: zoom-in; }
+.document-area #article .tp-page-img {
+  display: block; width: auto; height: 3.2rem; max-height: none; max-width: none;
+  border: 1px solid #d7d1ca; border-radius: 2px; box-shadow: 0 .1rem .4rem rgba(45, 37, 36, .15);
+  transition: transform .15s;
+}
+.document-area #article .tp-page-facs-lien:hover .tp-page-img { transform: scale(1.06); }
+
+/* --- B2. Transcription = feuille (colonne centrée, fond papier, date et signature à droite, filet de page) ;
+   Édition = rendu hteiml, repère en ligne. Vignettes masquées ; espace des sauts de ligne (tp-lb-sp). --- */
+.document-area #article article.testament .tp-page-facs-lien { display: none; }
+.document-area #article .tp-lb-sp::before { content: " "; }
+.document-area #article article.testament .tp-pb.tp-pb-facs { display: block; margin: 1em 0; }
+.document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0; }
+/* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » */
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div {
+  max-width: 38rem; margin: 1.5rem auto 2rem; padding: 2.2rem 2.8rem 2.4rem;
+  background: #fffdf8; border: 1px solid #e7e0d5; box-shadow: 0 .3rem 1.2rem rgba(45, 37, 36, .08);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.04rem; line-height: 1.75; color: #2a2421;
+}
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div.envelope { max-width: 30rem; }
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div p { margin: .35rem 0; }
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div .dateline { text-align: right; margin: 0 0 1.2rem; }
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div .signed { text-align: right; margin: 1.4rem 0 0; }
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div ul { margin: .4rem 0; }
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .metamark,
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .editorialComment {
+  font-family: var(--font-primary, "Roboto"), Arial, sans-serif; font-size: .8rem; font-style: italic; color: #8a817a;
+}
+.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .editorialComment { display: block; text-align: center; margin: .3rem 0 .8rem; }
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb {
+  display: flex; align-items: center; gap: .8rem; margin: 1.6rem 0 1rem;
+  font: 400 .7rem/1 var(--font-primary, "Roboto"), Arial, sans-serif; font-style: normal;
+  letter-spacing: .1em; text-transform: uppercase; color: #a39a92;
+}
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb::before,
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb::after {
+  content: ""; flex: 1; border-top: 1px dashed #d9d1c6;
+}
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::before,
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::after { content: none; }
+.document-area #article article.testament .tp-mode-tr:checked ~ * section.div > .tp-pb:first-child { margin-top: 0; }
+@media (max-width: 760px) {
+  .document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div { padding: 1.4rem 1.1rem; }
+}
+
+/* --- C. En-tête de notice (header.recordMetadata) : numéro du testament centré au-dessus
+   de la date, puis filet pointillé qui sépare la notice du texte. */
+.document-area #article h2.tp-num {
+  margin: 0 0 .6rem; padding: 0; font-size: 1.05rem; line-height: 1.5;
+  text-align: center; font-weight: 700; color: #2d2524;
+}
+.document-area #article h2.tp-num .tp-num-n { font-size: 1.35rem; }
+.document-area #article h2.tp-num .tp-docDate { font-weight: 400; font-size: .95rem; }
+.document-area #article article.testament > header.front {
+  /* la feuille de base encadre tout <header> d'un cadre pointillé arrondi :
+     ici un simple bloc souligné d'un filet. */
+  border: 0; border-bottom: 1px dotted #4a4a4a; border-radius: 0;
+  padding: 0 0 .6rem; font-size: 92%;
+}
+/* La CSS de hteiml met tout <front> sur fond gris : fond blanc ici, le reste de sa mise en page gardé. */
+.document-area #article article.testament .front { background-color: #fff; }
+.document-area #article article.testament .summary { font-style: italic; }
+.document-area #article .tp-referenceLabel { font-style: normal; color: #4a4a4a; }
+
+/* --- D. Mentions éditoriales des <pb> et <space> (span.editorialComment) : italique,
+   en bloc dans la transcription, en ligne dans l'édition. */
+.document-area #article .editorialComment { font-style: italic; color: #6b625f; font-size: .9em; }
+.document-area #article .tp-mode-tr:checked ~ * .tp-pb-comment { display: block; margin: 0 0 1em; }
+.document-area #article .tp-space { display: block; margin: 1em 0; width: auto; }
+
+/* --- E. Notice du testament : summary, physdesc et reference au fil du texte, sans cartouche ;
+   les cartouches restent en place hors des testaments. */
+.document-area #article article.testament > header.front > .summary,
+.document-area #article article.testament > header.front > .physdesc,
+.document-area #article article.testament > header.front > .reference {
+  background: none; border-left: 0; margin: .35rem 0; padding: 0;
+}
+.document-area #article article.testament > header.front p { margin: .3rem 0; text-align: left; }
+.document-area #article article.testament > header.front .summary p { font-style: italic; }
+
+/* --- F. « (En marge de gauche) » posé en CSS devant le postscript.margin-left de hteiml. */
+.document-area #article .postscript.margin-left > p:first-child::before {
+  content: "(En marge de gauche)";
+  display: block; font-style: italic; color: #6b625f; font-size: .9em;
+}
+
+/* --- G. Noms de famille sans petites capitales dans un testament ; l'index des testateurs
+   garde la vedette en petites capitales. */
+.document-area #article article.testament .surname {
+  /* neutralise les deux règles de html.css : font-variant: small-caps et text-transform: uppercase */
+  font-variant: normal; text-transform: none;
+}
+
+/* ---------- Mise en page d'un testament (theme/testaments-poilus.css) ---------- */
+.document-area #article article.testament::after { content: ""; display: block; clear: both; }
+/* En-tête (header.recordMetadata) : 90 %, analyse en italique, filet pointillé dessous */
+.document-area #article article.testament > section.front {
+  font-size: 90%; margin-bottom: 20px; padding: 0 0 1em; border: none;
+  border-bottom: dotted 1px #4A4A4A; background: none;
+}
+.document-area #article article.testament > section.front .summary { font-style: italic; }
+.document-area #article .summary, .document-area #article .physdesc, .document-area #article .reference {
+  background: none; border: none; margin: .6em 0; padding: 0;
+}
+/* ==== fin bloc apparat ==== */
+
+/* ==== BLOC BIBLIOGRAPHIE (bibliographie.xsl) : rubriques repliables « Titre (N) », une référence par ligne
+   entre deux filets, année grise à droite, auteurs en petites capitales ; tailles de hteiml. ==== */
+.document-views #article .biblio { margin: 0 0 1.2rem; }
+.document-views #article details.biblio > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+.document-views #article details.biblio > summary::-webkit-details-marker { display: none; }
+.document-views #article .biblio-compte {
+  margin-left: .3em;
+  color: #8a837c;
+  font-size: .85em;
+  font-weight: normal;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+.document-views #article ul.biblio-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.document-views #article ul.biblio-liste > li.bibl {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: .5em .4rem .5em 0;
+  border-bottom: 1px solid #f1ece6;
+  font-size: 1rem;
+  text-indent: 0;
+  line-height: 1.4;
+  text-align: left;
+}
+.document-views #article ul.biblio-liste > li.bibl::marker { content: none; }
+.document-views #article ul.biblio-liste > li.bibl:hover { background: #f7f4f1; }
+.document-views #article ul.biblio-liste > li.bibl[hidden] { display: none; }
+/* Référence entière, retrait suspendu */
+.document-views #article li.bibl > .bibl-texte {
+  flex: 1 1 auto;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+}
+/* Année, à droite, alignée d'une ligne à l'autre */
+.document-views #article li.bibl > .bibl-annee {
+  flex: 0 0 auto;
+  color: #8a837c;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Auteur et sigle : comme les auteurs de la page « Références » (petites capitales, sans gras) */
+.document-views #article li.bibl .author,
+.document-views #article li.bibl .sigle {
+  font-variant: small-caps;
+  font-weight: normal;
+  letter-spacing: .02em;
+}
+.document-views #article li.bibl cite.title { font-style: italic; }
+.document-views #article li.bibl a {
+  color: inherit;
+  text-decoration: underline dotted #b9afa5;
+  text-underline-offset: .18em;
+}
+@media (max-width: 700px) {
+  .document-views #article ul.biblio-liste > li.bibl { flex-direction: column; gap: .1rem; }
+}
+/* Rubrique dans une rubrique (« Sources » > « Sources manuscrites ») : en retrait, un cran plus petite */
+.document-views #article .biblio details.biblio { margin-left: 1.2rem; }
+/* ==== fin bloc bibliographie ==== */
+
+/* 4. PROPRE AU PROJET */
+
+/* Index : intitulés de groupe dans le sommaire, avant la lettre A de chaque index (refId=testateurs-A / lieux-A).
+   À supprimer si le refsDecl déclare les unités parentes « Index des testateurs » / « Index des lieux de décès ». */
+.toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=testateurs-A"])::before,
+.toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=lieux-A"])::before {
+  /* DoTS-vue pose float: left sur les ::before des <li> du sommaire : float: none met l'intitulé
+     sur sa propre ligne. */
+  display: block;
+  float: none;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 .35rem;
+  padding-bottom: .2rem;
+  border-bottom: 1px solid rgba(95, 0, 77, .3);
+  color: #5f004d;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=testateurs-A"])::before {
+  content: "Index des testateurs";
+  margin-top: .2rem;
+}
+.toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=lieux-A"])::before {
+  content: "Index des lieux de décès";
+}
+
+/* Index des testateurs et des lieux de décès en tableaux triables et filtrables : marqueurs tf-*
+   de tableau-filtrable.xsl, comportement dans testaments-poilus.customJs.js ; violet #5f004d. */
+#main #article .tf-cadre { margin: 1.2rem 0 2rem; }
+#main #article table.tf-tableau {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .93rem;
+  line-height: 1.45;
+  text-align: left;
+}
+#main #article .tf-tableau .tf-legende {
+  caption-side: top;
+  padding: 0 0 .5rem;
+  color: #77706a;
+  font: .8rem/1.4 var(--font-primary, "Roboto"), Arial, sans-serif;
+  text-align: left;
+}
+#main #article .tf-tableau thead {
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+}
+/* Arrivée par un lien (dots-target) : l'en-tête collant couvrirait la ligne, sauf après un « voir ». */
+#main #article .tf-tableau:has(.dots-target):not(.tf-par-voir) thead { position: static; }
+#main #article .tf-tableau thead th {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid #5f004d;
+  background: #f4f1ee;
+  vertical-align: bottom;
+}
+#main #article .tf-tableau button.tf-tri {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .5rem .6rem .45rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #4a4a4a;
+  font: 600 .78rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+  letter-spacing: .03em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#main #article .tf-tableau button.tf-tri::after {
+  content: "\2195";
+  display: inline-block;
+  margin-left: .35em;
+  color: #b9b2ab;
+  font-size: .95em;
+  letter-spacing: 0;
+}
+#main #article .tf-tableau th[aria-sort="ascending"] button.tf-tri::after { content: "\25B2"; color: #5f004d; font-size: .75em; }
+#main #article .tf-tableau th[aria-sort="descending"] button.tf-tri::after { content: "\25BC"; color: #5f004d; font-size: .75em; }
+#main #article .tf-tableau button.tf-tri:hover,
+#main #article .tf-tableau th[aria-sort="ascending"] button.tf-tri,
+#main #article .tf-tableau th[aria-sort="descending"] button.tf-tri { color: #5f004d; }
+#main #article .tf-tableau button.tf-tri:hover { background: #ece7e2; }
+#main #article .tf-tableau button.tf-tri:focus-visible { outline: 2px solid #315ba7; outline-offset: -2px; }
+#main #article .tf-tableau td {
+  padding: .4rem .6rem;
+  border: 0;
+  border-bottom: 1px solid #ebe7e3;
+  vertical-align: top;
+  text-align: left;
+}
+#main #article .tf-tableau tbody tr:nth-child(even) > td { background: #faf8f6; }
+#main #article .tf-tableau tbody tr:hover > td { background: #f3efe9; }
+#main #article .tf-tableau tbody tr:target > td:first-child,
+#main #article .tf-tableau tbody tr.dots-target > td:first-child,
+#main #article .tf-tableau tbody tr.tf-vise > td:first-child { box-shadow: inset 3px 0 0 #5f004d; }
+#main #article .tf-tableau tbody tr.tf-vise > td { background: #fbf3d5; }
+#main #article .tf-tableau .tf-vide { color: #c4bdb6; }
+#main #article .tf-tableau tr[hidden] { display: none !important; }
+#main #article .tf-barre {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: .4rem 0 .5rem;
+  font-size: .85rem;
+  color: #555;
+}
+#main #article .tf-compteur { font-variant-numeric: tabular-nums; }
+#main #article .tf-effacer,
+#main #article .tf-csv {
+  padding: .1rem .6rem;
+  border: 1px solid #c9c2bc;
+  border-radius: 3px;
+  background: #fff;
+  color: #315ba7;
+  font-size: .8rem;
+  cursor: pointer;
+}
+#main #article .tf-effacer:hover,
+#main #article .tf-csv:hover { border-color: #315ba7; }
+#main #article .tf-csv { margin-left: auto; }
+#main #article .tf-effacer[hidden] { display: none; }
+#main #article tr.tf-filtres td {
+  padding: .2rem .3rem .4rem;
+  background: #faf8f5;
+  border-bottom: 1px solid #e3ddd6;
+  vertical-align: top;
+}
+#main #article tr.tf-filtres input,
+#main #article tr.tf-filtres select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .15rem .35rem;
+  border: 1px solid #d6cfc8;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+  font-size: .8rem;
+  color: #333;
+}
+#main #article tr.tf-filtres input:focus,
+#main #article tr.tf-filtres select:focus { outline: 2px solid #315ba7; outline-offset: -1px; }
+@media (max-width: 760px) {
+  #main #article .tf-cadre { overflow-x: auto; }
+  #main #article table.tf-tableau { min-width: 40rem; }
+  #main #article .tf-tableau thead { position: static; }
+}
+/* Les URL citées en entier dans les références (archives en ligne) peuvent se couper :
+   sinon elles élargissent la colonne et font déborder le tableau */
+#main #article .tp-tableau td { overflow-wrap: anywhere; }
+#main #article .tp-tableau td p { margin: 0 0 .25rem; }
+#main #article .tp-tableau td.tp-c-nom { min-width: 10rem; }
+#main #article .tp-tableau td.tp-c-dates,
+#main #article .tp-tableau td.tp-c-testament { white-space: nowrap; color: #555; }
+#main #article .tp-tableau .tp-refs { margin-top: .3rem; font-size: .82rem; color: #666; }
+#main #article .tp-tableau .tp-geonames { display: block; font-size: .78rem; }
+#main #article .tp-tableau td a { color: #5f004d; }
+#main #article .tp-tableau td.tp-c-morts { min-width: 14rem; }
+
+/* 5. MÉCANISMES COMMUNS DOTS-VUE */
+
+
+[collid="testaments-poilus"] #main #article :is(a.app-ref, .app > a.noteref) sup { font-style: italic; }    /* même pas que les notes */
+/* Notes plus près du texte : sans la section.back vide de hteiml (36 px) ni le grand retrait du pied de page. */
+[collid="testaments-poilus"] #main #article section.back:empty { display: none; }
+/* hteiml ferme chaque section du corps par un filet plein et 3 em de blanc (.body > .div) : la
+   dernière, juste avant les notes, n'en a pas besoin (le pied de page a déjà son filet court). */
+[collid="testaments-poilus"] #main #article .body > .div:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* Tableaux : police du texte, et non le « sans-serif » générique du navigateur. */
+[collid="testaments-poilus"] #main #article :is(table, th, td, caption) { font-family: inherit; }
+/* Signature d'une page d'introduction (.byline) : à droite, en italique, séparée du texte. */
+[collid="testaments-poilus"] #main #article .byline { text-align: right; font-style: italic; font-size: .9rem; color: #5a5257; margin: 0 0 1.5rem; }
+/* ==== fin appels de note ==== */
+/* ==== Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre titre et texte ;
+   blancs resserrés hors des actes seulement (pas de header.front). ==== */
+[collid="testaments-poilus"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
+[collid="testaments-poilus"] #main #article h2.head { font-size: 140%; }
+[collid="testaments-poilus"] #main #article h3.head { font-size: 130%; }
+[collid="testaments-poilus"] #main #article h4.head { font-size: 120%; }
+[collid="testaments-poilus"] #main #article :is(h2, h3, h4).head { font-weight: 900; line-height: 1.3; }
+[collid="testaments-poilus"] #main #article:not(:has(header.front)) :is(h2, h3, h4).head { margin: 1.5rem 0 .75rem; padding-top: 0; }
+[collid="testaments-poilus"] #main #article:not(:has(header.front)) section.div { padding: 0; }
+/* ==== fin titres et espacements ==== */
+
+
+/* ==== Arrivée sur une ancre : .cible-arrivee (posée par elec.customJs.js) en jaune 1,8 s puis fondu jusqu'à 3 s ;
+   rien sur un titre ni sommaire ouvert. Ligne de tableau : ses cellules ; details : son résumé. ==== */
+@keyframes elec-cible {
+  0%, 60% { background-color: #fbeeb8; }
+  100%    { background-color: transparent; }
+}
+#main #article .cible-arrivee,
+#main #article tr.cible-arrivee > td,
+#main #article details.cible-arrivee > summary { animation: elec-cible 3s ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  #main #article .cible-arrivee,
+  #main #article tr.cible-arrivee > td,
+  #main #article details.cible-arrivee > summary { animation: none; outline: 2px solid #fbeeb8; }
+}
+#main #article :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
+.toc-aside-is-opened #main #article .cible-arrivee,
+.toc-aside-is-opened #main #article tr.cible-arrivee > td,
+.toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
+/* ==== fin arrivée sur une ancre ==== */
+
+
+
+
+/* Sommaire : titres longs tronqués à l'affichage sur deux lignes (texte complet dans le DOM). Sélecteur limité
+   à #toc-tree a.toc-title, à ne pas élargir ; display:-webkit-box requis par -webkit-line-clamp. */
+
+#toc-tree a.toc-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert sans refId). */
+.document-area #article .titlestmt {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: "Georgia", "Iowan Old Style", serif;
+  text-align: center;
+}
+.document-area #article .titlestmt h1 {
+  margin: 0 0 1rem !important;
+  color: var(--fill-color) !important;
+  font-size: clamp(1.4rem, 4vw, 2.1rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+.document-area #article .titlestmt .editors { text-align: center; text-indent: 0; }
+.document-area #article .titlestmt .editors-label { font-style: italic; color: #666; font-variant: normal; }
+.document-area #article .titlestmt .editor { font-variant: small-caps; letter-spacing: 0.03em; color: #333; }
+.document-area #article .titlestmt .date {
+  display: inline-block;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--fill-color);
+  border-top: 1px solid var(--fill-color);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ==== Tableau filtrable (tf-*, tableau-filtrable.xsl) : deux ids en tête pour l'emporter sur le corpus ; cellules
+   ni justifiées ni en retrait ; petit écran : tris en boutons, lignes empilées, saisie à 16px (zoom Safari iOS). ==== */
+#main #article .tf-cadre td p {
+  margin: 0;
+  text-align: left;
+  text-indent: 0;
+}
+#main #article .tf-cadre td p + p { margin-top: .4em; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  #main #article .tf-cadre tr.tf-filtres input,
+  #main #article .tf-cadre tr.tf-filtres select { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  #main #article .tf-cadre { overflow: visible; }
+  #main #article .tf-cadre table,
+  #main #article .tf-cadre thead,
+  #main #article .tf-cadre tbody,
+  #main #article .tf-cadre tr,
+  #main #article .tf-cadre th,
+  #main #article .tf-cadre td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #main #article .tf-cadre thead { position: static; background: none; }
+  #main #article .tf-cadre caption { display: block; width: auto; }
+  #main #article .tf-cadre .tf-barre { flex-wrap: wrap; }
+  #main #article .tf-cadre .tf-csv { margin-left: 0; }
+
+  /* En-têtes : rangée de boutons de même largeur, indicateur au-dessus du nom */
+  #main #article .tf-cadre thead tr:first-child {
+    display: flex;
+    gap: .25rem;
+    padding: .5rem 0;
+    border-top: 2px solid var(--fill-color, #5f004d);
+    border-bottom: 2px solid var(--fill-color, #5f004d);
+    background: none;
+  }
+  #main #article .tf-cadre thead tr:first-child th {
+    flex: 1 1 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre thead button.tf-tri {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    width: 100%;
+    padding: .2rem .1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #222;
+    font: 600 .8rem/1.2 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #main #article .tf-cadre thead button.tf-tri::after {
+    order: -1;
+    display: block;
+    margin: 0;
+    padding: .15rem .45rem;
+    border-radius: 3px;
+    background: #ece9e6;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  #main #article .tf-cadre thead button.tf-tri:hover { background: none; }
+
+  /* Filtres : un par ligne, libellé à gauche */
+  #main #article .tf-cadre tr.tf-filtres {
+    margin-top: .6rem;
+    padding: .4rem .5rem;
+    border: 1px solid #e3ddd6;
+    border-radius: 4px;
+    background: #faf8f5;
+  }
+  /* Libellé posé à gauche en position absolue : le contenu de la cellule reste du texte
+     courant, ce qu'une grille découperait */
+  #main #article .tf-cadre tr.tf-filtres td {
+    position: relative;
+    padding: .2rem 0 .2rem calc(30% + .6rem);
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tr.tf-filtres td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: .55rem;
+    width: 30%;
+    color: #77706a;
+    font: 600 .7rem/1.3 var(--font-secondary, var(--font-primary, "Roboto")), Arial, sans-serif;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  /* Lignes : valeurs empilées, sans cadre ni libellé, un filet entre deux lignes */
+  #main #article .tf-cadre tbody tr {
+    margin: 0;
+    padding: .7rem .2rem;
+    border: 0;
+    border-bottom: 1px solid #e3ddd6;
+    border-radius: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td {
+    padding: .1rem 0;
+    border: 0;
+    background: none;
+  }
+  #main #article .tf-cadre tbody td::before { content: none; }
+  #main #article .tf-cadre tbody tr:nth-child(even) > td,
+  #main #article .tf-cadre tbody tr:hover > td { background: none; }
+  #main #article .tf-cadre tbody tr.dots-target,
+  #main #article .tf-cadre tbody tr.tf-vise { box-shadow: inset 3px 0 0 var(--fill-color, #5f004d); padding-left: .7rem; }
+  #main #article .tf-cadre tbody tr > td:first-child { box-shadow: none; }
+  /* Première colonne (l'entrée) en tête du bloc */
+  #main #article .tf-cadre tbody td:first-child { font-weight: 600; }
+  /* Cellule vide (tiret) : rien à montrer */
+  #main #article .tf-cadre tbody td:has(> .tf-vide:only-child) { display: none; }
+  #main #article .tf-cadre tbody tr[hidden] { display: none !important; }
+}
+/* ==== fin tableau filtrable ==== */
+
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml), commun aux corpus : même mise en page que les notes,
+   trait vertical au même endroit, lettre calée juste avant comme les numéros. ==== */
+.document-views #article .footnotes p.apparatus {
+  margin-bottom: 1.25rem;
+  padding: 0;
+  background: none;   /* sans le fond gris de html.css (hteiml), comme les notes */
+  line-height: 1.55;
+}
+.document-views #article .footnotes .apparatus * ::after { content: " "; }
+.document-views #article .footnotes .apparatus span.note {
+  display: block;
+  position: relative;
+  margin-bottom: .3em;
+  line-height: 1.25;
+  margin-left: 2.5em;
+  padding-left: 1.3em;
+  border-left: 1px solid #ccc;
+}
+.document-views #article .footnotes .apparatus span.note > a {
+  position: absolute;
+  right: calc(100% + .76em);
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
+  color: var(--fill-color);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: none;
+}
+/* Lemme fermé par un crochet */
+.document-views #article .footnotes .apparatus .lem::after {
+  content: "]\00a0";
+  color: #8a837c;
+}
+.document-views #article .footnotes .apparatus .wit { font-family: inherit; }
+/* ==== fin bloc apparat ==== */
+
+/* ==== APPARAT SANS LETTRE DANS LA SOURCE (corpus edits) : lettres a, b, c… numérotées en CSS dans l'ordre,
+   même rendu que le bloc apparat ; une lettre présente dans la source est gardée. ==== */
+[collid="edits"] #main #article .footnotes p.apparatus { counter-reset: lettre-app; }
+[collid="edits"] #main #article .footnotes .apparatus span.note { counter-increment: lettre-app; }
+[collid="edits"] #main #article .footnotes .apparatus span.note > a:empty::before {
+  content: counter(lettre-app, lower-alpha);
+  font-size: 16px;
+  color: var(--fill-color);
+  font-weight: 700;
+}
+[collid="edits"] #main #article .footnotes .apparatus span.note > a:empty { right: calc(100% + .76rem); }
+/* Numéro de la XSL (1, 2…) remplacé par la lettre automatique */
+[collid="edits"] #main #article .footnotes .apparatus span.note > a:not(:empty) { font-size: 0; right: calc(100% + .76rem); }
+[collid="edits"] #main #article .footnotes .apparatus span.note > a:not(:empty)::before {
+  content: counter(lettre-app, lower-alpha);
+  font-size: 16px;
+  color: var(--fill-color);
+  font-weight: 700;
+}
+/* fin bloc apparat sans lettre */
+
+
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml), commun aux corpus :
+   ne pas le modifier ici, régler l'écart dans le bloc propre au projet. ==== */
+.document-views #article .footnotes::before {
+  content: "";
+  display: block;
+  width: 33.333%;
+  height: 2px;
+  margin-bottom: 1em;
+  background: #e4e4e4;
+}
+/* Trait vertical à la hauteur du texte (retrait .5ex de html.css passé dans la marge) ;
+   texte des notes aligné, avec ou sans signe de citation. */
+.document-views #article .footnotes :is(aside, div).note {
+  margin-bottom: .75rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 1.3em;
+}
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
+.document-views #article .footnotes :is(aside, div).note { position: relative; }
+.document-views #article .footnotes :is(aside, div).note a.noteback {
+  position: absolute;
+  right: calc(100% + .76em);
+  margin: 0;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
+  width: 1.6em;
+  text-align: left;
+  color: #5f004d !important;
+}
+/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+.document-views #article .footnotes :is(aside, div).note a.noteback:hover {
+  border-bottom: none;
+  text-decoration: underline;
+}
+/* ==== fin bloc notes ==== */
+
+/* ==== Notes et apparat sur la même colonne : retrait de 1,3 em pour la note sans numéro (p.note),
+   apparat (span.note) sans décalage. ==== */
+[collid="testaments-poilus"] #main #article section.back p.note { padding-left: 1.3em; }
+[collid="testaments-poilus"] #main #article .footnotes .apparatus span.note { margin-left: 0; }
+/* ==== fin notes alignées ==== */
+
+/* ==== BLOC TITRES : couleur seule (h1 violet, h2 à h6 gris), commune aux corpus ;
+   !important pour passer devant les couleurs de titre des corpus. ==== */
+.document-views #article h1 { color: #5f004d !important; }
+.document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
+/* ==== fin bloc titres ==== */
+
+/* Légendes de figure (figcaption.head de hteiml) sans fond gris. */
+.document-views #article figcaption.head { background: none; }
+
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; à part : a.pb, a.noteref,
+   a.bookmark et noms liés à l'index (a.persName, a.placeName, a.rs). ==== */
+.document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
+.document-views #article .footnotes a.noteback { color: #5f004d !important; }
+/* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
+.document-views #article a.pb { color: #8a8a8a !important; }
+/* ==== fin bloc liens ==== */
+
+/* Forme rétablie par l'éditeur soulignée en pointillé */
+[collid="testaments-poilus"] #article .tp-ed.tp-var:not(:empty) { border-bottom: 1px dotted #999; }
+
+/* Index des lieux : région du lieu sous le département */
+[collid="testaments-poilus"] #article .tp-region { display: block; font-size: .85em; color: #777; }
+
+
+
+/* Notice : numéro et date rapprochés (le <br> les met sur deux lignes). */
+[collid="testaments-poilus"] #article h2.tp-num { line-height: 1.15; }
+
+/* Date et lieu sont deux <span> collés dans la XSL : une virgule les sépare. */
+[collid="testaments-poilus"] #article .tp-docDate .placeName::before { content: ", "; }
+
+/* Page « Le projet » : signature à droite. */
+[collid="testaments-poilus"] #article .signed { text-align: right; }
+
+/* Moins de blanc sous la zone de texte. */
+[collid="testaments-poilus"] .document-views .text-view { padding-bottom: 2rem; }
+
+/* Verso d'enveloppe : un espace entre signatures successives. */
+[collid="testaments-poilus"] #article .signature + .signature { margin-left: 1.5em; }
+
+/* Interligne du texte. */
+#main #article {
+  line-height: 28px;
+}

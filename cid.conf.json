@@ -5,9 +5,9 @@
       "collectionShortTitle": "CID"
     },
     "pageHeader": {
+      "collectionBannerImg": "",
       "collectionAltTitle": "Actes des congrès de la Commission internationale de diplomatique",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": ""
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -17,6 +17,7 @@
       "displayMode": "list",
       "cardCollectionPerPage": 30,
       "logo": "logo_cid.svg",
+      "browseButtonText": "Découvrir la collection",
       "displaySort": [
         "cid1983",
         "cid1985",
@@ -33,7 +34,6 @@
         "cid2009",
         "cid2012"
       ],
-      "browseButtonText": "Découvrir la collection",
       "openState": true,
       "columns": [
         {
@@ -55,6 +55,16 @@
       ]
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Le projet",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Liste des réunions publiées",
+      "compName": "about2"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "",
     "footerSubtitles": [
@@ -68,25 +78,16 @@
     "editByCiteType": [
       "article"
     ],
-    "leftTocFragmentIsDocument": true,
-     "displayTopToc": true
+    "displayTopToc": true,
+    "leftTocFragmentIsDocument": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Le projet",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Liste des réunions publiées",
-      "compName": "about2"
-    },
-    null
-  ],
+  "documentPageSettings": {
+    "topBreadcrumbButtonLabel": [
+      "dublinCore.title"
+    ]
+  },
   "collectionCustomCss": "cid",
   "collectionCustomJs": "elec",
-  "topBreadcrumbButtonLabel": [
-    "dublinCore.title"
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -153,6 +154,16 @@
         "article"
       ]
     },
+    "facets": [
+      {
+        "key": "resources",
+        "label": "Actes de colloque"
+      },
+      {
+        "key": "dublinCore.creator",
+        "label": "Auteur"
+      }
+    ],
     "countLabel": {
       "singular": "article",
       "plural": "articles"
@@ -167,16 +178,6 @@
         "key": "dublinCore.creator",
         "label": "Auteur",
         "width": "1fr"
-      }
-    ],
-    "facets": [
-      {
-        "key": "resources",
-        "label": "Actes de colloque"
-      },
-      {
-        "key": "dublinCore.creator",
-        "label": "Auteur"
       }
     ]
   }

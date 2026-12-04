@@ -2,6 +2,35 @@
   "collectionId": "ducange",
   "mediaTypeEndpoint": "html",
   "facsimileViewer": "image",
+  "mergedResources": {
+    "label": "Lettre",
+    "resources": [
+      "ducange_A",
+      "ducange_B",
+      "ducange_C",
+      "ducange_D",
+      "ducange_E",
+      "ducange_F",
+      "ducange_G",
+      "ducange_H",
+      "ducange_I",
+      "ducange_K",
+      "ducange_L",
+      "ducange_M",
+      "ducange_N",
+      "ducange_O",
+      "ducange_P",
+      "ducange_Q",
+      "ducange_R",
+      "ducange_S",
+      "ducange_T",
+      "ducange_V",
+      "ducange_W",
+      "ducange_X",
+      "ducange_Y",
+      "ducange_Z"
+    ]
+  },
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Du Cange"
@@ -36,9 +65,11 @@
     "tableOfContentDepth": 2,
     "editByLevel": 1,
     "editByCiteType": [
+      "vedette",
       "entry"
     ],
     "countByCiteType": [
+      "vedette",
       "entry"
     ],
     "displayTopToc": true,
@@ -110,7 +141,8 @@
   "searchConfig": {
     "target": "fragment",
     "defaultSort": "corpus_order",
-    "include": { "citeTypes": ["entry"] },
+    "displayResultsByDefault": false,
+    "include": { "citeTypes": ["vedette", "sous-vedette"] },
     "searchType": {
       "default": "notice",
       "options": {
@@ -118,7 +150,11 @@
         "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
       }
     },
+    "facets": [
+      { "key": "citeType", "enabled": false }
+    ],
     "countLabel": { "singular": "entrée", "plural": "entrées" },
+    "childrenCountLabel": { "singular": "sous-vedette", "plural": "sous-vedettes" },
     "columns": [
       { "key": "dublinCore.title", "label": "Entrée", "sortKey": "corpus_order" }
     ]

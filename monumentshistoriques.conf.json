@@ -47,13 +47,7 @@
         "maxWidth": "7rem",
         "order": 0
       }
-    },
-    "footerAboutLinks": [
-      {
-        "label": "Citer l’édition",
-        "tab": "citation"
-      }
-    ]
+    }
   },
   "tableOfContentsSettings": {
     "tableOfContentDepth": 4,
@@ -79,8 +73,7 @@
     },
     {
       "tabName": "Citer l'édition",
-      "compName": "about2",
-      "id": "citation"
+      "compName": "about2"
     }
   ],
   "collectionCustomCss": "monumentshistoriques",
@@ -242,10 +235,5 @@
   "excludeMetadata": {
     "onlyDeclared": true,
     "fields": []
-  },
-  "documentAboutSections": {
-    "mh-presentation": {
-      "credits": "about1"
-    }
   }
 }

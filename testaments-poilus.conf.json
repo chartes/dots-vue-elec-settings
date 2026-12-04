@@ -52,28 +52,10 @@
   "aboutPageSettings": [
     {
       "tabName": "Accueil",
-      "id": "accueil",
-      "compName": "Paratexte",
-      "contentRef": "homePageAbstract"
-    },
-    {
-      "tabName": "Choix éditoriaux",
-      "id": "choix-editoriaux",
-      "compName": "Paratexte",
-      "contentRef": "projet-partie-1"
-    },
-    {
-      "tabName": "Choix techniques",
-      "id": "choix-techniques",
-      "compName": "Paratexte",
-      "contentRef": "projet-partie-2"
-    },
-    {
-      "tabName": "Crédits",
       "compName": "about1"
     },
     {
-      "tabName": "Mentions légales",
+      "tabName": "Choix éditoriaux",
       "compName": "about2"
     }
   ],
@@ -131,16 +113,5 @@
   "excludeMetadata": {
     "onlyDeclared": true,
     "fields": []
-  },
-  "documentAboutSections": {
-    "testaments-poilus-edition": {
-      "homePageAbstract": "accueil",
-      "projet": "choix-editoriaux",
-      "projet-partie-1": "choix-editoriaux",
-      "projet-partie-2": "choix-techniques"
-    }
-  },
-  "documentStartSections": {
-    "testaments-poilus-edition": "introduction"
   }
 }

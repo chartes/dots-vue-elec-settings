@@ -33,11 +33,7 @@
     "footerDescription": "École nationale des chartes · Archives nationales",
     "footerLogos": {
       "biblissima": null
-    },
-    "footerAboutLinks": [
-      { "label": "Crédits", "tab": "about1" },
-      { "label": "Citer l’édition", "tab": "about2" }
-    ]
+    }
   },
   "tableOfContentsSettings": {
     "tableOfContentDepth": 4,
@@ -50,9 +46,7 @@
     "displayLeftToc": true
   },
   "aboutPageSettings": [
-    { "tabName": "Les choix éditoriaux", "compName": "about4" },
-    { "tabName": "Crédits", "compName": "about1" },
-    { "tabName": "Mentions légales", "compName": "about2" }
+    { "tabName": "Les choix éditoriaux", "compName": "about1" }
   ],
   "collectionCustomCss": "delescluze",
   "collectionCustomJs": "delescluze",

@@ -1,15 +1,5 @@
-// ÉLEC : comportements communs des pages de l'édition, pour tous les corpus (JS générique, chargé
-// par dots-vue via "collectionCustomJs": "elec" dans la conf du corpus). La XSL ne produit que des
-// classes et des data-* ; aucun JavaScript dans le HTML. Les écouteurs sont posés une seule fois
-// sur document (délégation), donc valables pour tout document chargé ensuite.
-//   1. Tableaux triables et filtrables (module commun transform/commun/tableau-filtrable.xsl,
-//      classes tf-*) : tri, filtres, « Effacer », export CSV, renvoi « Voir » vers une ligne.
-//   2. Arrivée sur une ancre : la cible visée par l'URL est placée sous ce qui reste collé en haut
-//      et surlignée d'un jaune qui fond (bloc CSS « Arrivée sur une ancre » de chaque corpus).
-//   3. Bibliographie (module commun transform/commun/bibliographie.xsl, li.bibl) : un clic sur une
-//      référence la copie dans le presse-papiers, en texte brut ; « Copié » s'affiche un instant.
-// Un corpus qui a un comportement propre (Bellelay : présélection par fête ; Saint-Denis : export PDF et
-// porte-documents de l'Inventaire) garde son <corpus>.customJs.js, qui importe celui-ci puis ajoute le sien.
+// ÉLEC : comportements communs aux corpus (tableaux tf-*, arrivée sur une ancre, copie des références,
+// attribut collid), chargé via "collectionCustomJs": "elec" ou importé par le customJs d'un corpus.
 
 const plat = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 let collator
@@ -38,8 +28,8 @@ function trier (bouton) {
   th.setAttribute('aria-sort', d === 1 ? 'ascending' : 'descending')
 }
 
-// Une cellule satisfait-elle un critère ? k : t (contient), eq (un des mots), min/max
-// (bornes sur data-sort), num (un des numéros de data-f dans « 12 », « 12-15 », « de 12 à 15 »)
+// Une cellule satisfait-elle un critère ? k : t (contient), eq (un des mots), min/max (bornes sur data-sort),
+// num (un des numéros de data-f dans « 12 », « 12-15 », « de 12 à 15 »)
 function satisfait (r, c) {
   const f = r.cells[c.i].getAttribute('data-f') || ''
   if (c.k === 't') return f.indexOf(c.v) !== -1
@@ -73,9 +63,8 @@ function filtrer (cadre) {
     r.hidden = !ok
     if (ok) nb++
   })
-  // Suggestions : n'offrir que les valeurs encore présentes avec les autres filtres ; une
-  // option retenue au prix des accents prend sa forme sans accents pour valeur (sinon Chrome la masque ;
-  // en libellé, Chrome l'afficherait en 2e ligne sous la forme accentuée), la forme d'origine est gardée dans data-v
+  // Suggestions : seules les valeurs encore présentes avec les autres filtres ; une option retenue sans tenir
+  // compte des accents prend sa forme sans accents pour valeur, la forme d'origine est gardée dans data-v.
   cadre.querySelectorAll('.tf-filtres input[list]').forEach(e => {
     const d = document.getElementById(e.getAttribute('list'))
     if (!d) return
@@ -144,9 +133,8 @@ function exporter (cadre) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 
-// Renvoi vers une ligne d'un tableau de la page : la rendre visible (filtres effacés si elle
-// était cachée), la surligner et la placer sous l'en-tête collant. Ligne absente de la page :
-// le lien suit son cours (autre fragment).
+// Renvoi vers une ligne d'un tableau de la page : filtres effacés si elle est cachée, ligne surlignée et placée
+// sous l'en-tête collant ; ligne absente de la page : le lien suit son cours.
 function voir (lien, event) {
   const cible = document.getElementById(decodeURIComponent((lien.getAttribute('href') || '').split('#')[1] || ''))
   const cadre = cible && cible.closest('.tf-cadre')
@@ -210,22 +198,8 @@ if (!window.tfComportements) {
   document.addEventListener('change', saisie)
 }
 
-// --- Arrivée sur une ancre : bloc commun à tous les corpus (2026-10-15, revu le 2026-10-29) ---
-// Quand l'URL vise un élément de la page (#note1, ?refId=…#Daugerant, renvoi d'un tableau…) :
-// on ouvre les details repliés qui le contiennent, on le place juste sous ce qui reste collé en
-// haut (barre de navigation de dots-vue, en-tête et barre de filtres d'un tableau) et, si l'on
-// vient d'un lien du texte, on le surligne d'un jaune qui fond en 3 s (classe cible-arrivee,
-// bloc CSS « Arrivée sur une ancre »).
-// Pas de jaune (la cible est seulement placée) :
-// - sur un titre (h1-h6, ou bloc qui commence par un titre) ;
-// - quand le sommaire est ouvert (latéral : .toc-aside-is-opened ; du haut : .breadcrumb-panel) ;
-// - quand on vient d'un clic hors du texte : sommaire (latéral, du haut, liste des sous-parties
-//   .bottom-toc), fil d'Ariane, barre de navigation ;
-// - pour un clic sur un numéro de note dans la même page (appel → note, note → appel).
-// Le jaune reste pour un lien du texte (note, renvoi, index…) vers une autre page ou un autre
-// endroit de la page, et pour une URL ouverte telle quelle.
-// Le front ne pose plus .dots-target et monte le contenu après la navigation : d'où
-// l'observation du document plutôt que :target.
+// Arrivée sur une ancre : la cible de l'URL est dépliée, placée sous ce qui colle en haut et, venant d'un lien
+// du texte, surlignée (cible-arrivee) ; pas de surlignage sur un titre, sommaire ouvert, clic hors texte ou note.
 
 // Hauteur occupée en haut de l'écran par ce qui colle au-dessus de la cible
 function hauteurCollee (cible) {
@@ -260,8 +234,7 @@ function arriverSur (cible, jaune = true) {
     cible.classList.add('cible-arrivee')
   }
   placerSous(cible)
-  // 2026-11-13 : galerie d'images de Saint-Denis : arriver sur un chapitre affiche son image (vignette de dots-vue,
-  // qui ouvre la visionneuse au bon folio), sinon l'image resterait masquée derrière la vignette.
+  // Saint-Denis : arriver sur un chapitre (section.sd-subpart) ouvre son image dans la visionneuse.
   if (cible.matches('section.sd-subpart')) {
     // la vignette n'existe qu'une fois le manifeste chargé, et la visionneuse peut n'être pas encore prête à la
     // recevoir : on clique, puis on revérifie toutes les 1,5 s (18 s au plus)
@@ -286,9 +259,8 @@ function arriverSur (cible, jaune = true) {
   setTimeout(() => placerSous(cible), 1000)
 }
 
-// Ancre vide (span ou a sans texte posé en tête d'un paragraphe : renvois des Monuments historiques) : le
-// jaune va au bloc qui la contient, sinon rien ne se verrait. Les Monuments historiques rendent leur texte
-// dans article.mh-edition, sans #article.
+// Ancre vide (span ou a sans texte en tête de paragraphe) : la cible devient son bloc parent ;
+// .mh-edition : texte des Monuments historiques, rendu sans #article.
 const ancreVide = el => !el.textContent.replace(/[\s\u200b-\u200d\u00a0]/g, '') && !el.querySelector('img')
 function cibleDeLUrl () {
   const id = decodeURIComponent(location.hash.slice(1))
@@ -304,9 +276,8 @@ const estNote = x => !!x && (x.matches('[class*="note"]') || !!x.closest('[class
 if (!window.arriveeAncre) {
   window.arriveeAncre = true
   let faite = ''
-  // Dernier clic sur un lien : { t: heure, sansJaune } ; vaut pour l'arrivée qui suit (10 s au plus,
-  // le temps que dots-vue charge l'autre page). Gardé aussi en sessionStorage : un lien du texte
-  // vers une autre page recharge toute l'application (et referme le sommaire).
+  // Dernier clic sur un lien { t, sansJaune }, valable 10 s pour l'arrivée suivante ; gardé aussi en
+  // sessionStorage, car un lien vers une autre page recharge l'application.
   let clic = null
   const noterClic = c => {
     clic = c
@@ -350,10 +321,8 @@ if (!window.arriveeAncre) {
   passe()
 }
 
-// --- Bibliographie : copier une référence au clic (2026-10-19) ---
-// Le texte copié est celui de la référence (span.bibl-texte), sans l'année de tri ; un clic sur un
-// lien de la référence garde son comportement. Retour visuel : span.bibl-copie « Copié » ajouté
-// après le texte puis retiré (style dans le bloc CSS de chaque corpus, lisible sans lui).
+// Bibliographie : un clic sur une référence (span.bibl-texte), hors liens, en copie le texte ;
+// span.bibl-copie « Copié » s'affiche un instant.
 if (!window.biblCopie) {
   window.biblCopie = true
 
@@ -378,11 +347,8 @@ if (!window.biblCopie) {
   })
 }
 
-// 4. Attribut collid sur <html> : les feuilles de corpus écrivent leurs règles sous la forme
-//    [collid="cjc"] #main #article …, mais rien dans dots-vue ne pose cet attribut. On le déduit
-//    de la feuille injectée (<style id="customCss">), sans toucher au composant Vue : c'est la
-//    valeur la plus fréquente dans ses sélecteurs, ou celle du premier segment de l'URL si la
-//    feuille en cite plusieurs (testaments-poilus reprend des règles de edits).
+// Attribut collid sur <html> pour les règles [collid="…"] des CSS de corpus : valeur la plus fréquente dans
+// la feuille customCss, ou premier segment de l'URL quand la feuille en cite plusieurs.
 function poserCollid () {
   const el = document.getElementById('customCss')
   const html = document.documentElement

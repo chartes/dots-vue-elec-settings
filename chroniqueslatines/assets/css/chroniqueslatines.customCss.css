@@ -1,21 +1,11 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection chroniqueslatines
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color schema of the collection chroniqueslatines and its children (CSS variables) */
 
 /* Using css variables */
 :root {
   --fill-color: #5f004d;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection chroniqueslatines
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — CSS of specific HTML elements of the collection chroniqueslatines and its children */
 
 .document-views #article {
   --accent: #5f004d;
@@ -66,8 +56,8 @@
 
   /* ---------- Texte courant ---------- */
   & blockquote { margin: 0; }
-  /* Citation de plusieurs paragraphes (div.cit_n) : même écart que les paragraphes du texte
-     (ils sortaient collés, et la lettrine de chacun débordait sur la ligne du dessus). */
+  /* Citation de plusieurs paragraphes (div.cit_n) : même écart que les paragraphes du texte,
+     sans que la lettrine de chacun déborde sur la ligne du dessus. */
   .cit_n > p { margin: 0 0 1rem; }
   & fieldset { border: none; }
   & q { font-style: italic; }
@@ -276,15 +266,15 @@
       }
 
     /* Notes resserrées, numéros à la taille du texte */
-    /* Trait vertical à la hauteur du texte (2026-10-14) : html.css met .5ex de retrait en
-       haut et en bas de chaque note, que le trait recouvre ; l'écart passe dans la marge. */
+    /* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
+       de chaque note, que le trait recouvre ; l'écart passe dans la marge. */
     aside.note { margin-bottom: .75rem; padding-top: 0; padding-bottom: 0; }
 
-    /* Texte des notes aligné, avec ou sans signe (2026-10-14) : le signe de la citation
+    /* Texte des notes aligné, avec ou sans signe : le signe de la citation
        (= identique, : approchant) se place avant la colonne du texte, entre le trait et lui. */
     aside.note { padding-left: 1.3em; }
-    /* Le numéro (absolu, placé depuis le début du texte) recule d'autant que la colonne a
-       avancé (1.3em au lieu de .5em), réglé pour finir là où finissent les lettres de l'apparat. */
+    /* Le numéro (absolu, placé depuis le début du texte) recule de la largeur de la colonne (1.3em),
+       pour finir là où finissent les lettres de l'apparat. */
     aside.note a.noteback {
       margin-left: calc(-8ex - .68em);
       font-size: 0.9em;
@@ -297,8 +287,8 @@
       color: var(--muted);
     }
 
-    /* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte,
-       5ex de large, d'où un trait trop long). */
+    /* Survol du numéro : soulignement du chiffre seul, et non de toute la boîte (5ex de large)
+       soulignée par html.css. */
     aside.note a.noteback:hover {
       border-bottom: none;
       text-decoration: underline;

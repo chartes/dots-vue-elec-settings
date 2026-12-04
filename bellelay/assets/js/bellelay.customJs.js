@@ -1,16 +1,10 @@
-// Bellelay : comportements des pages de l'édition. Chargé par dots-vue via
-// "collectionCustomJs": "bellelay". Les comportements communs (tableaux triables et filtrables,
-// arrivée sur une ancre) sont ceux du JS générique de l'ÉLEC, importé ci-dessous ; ce fichier
-// n'ajoute que ce qui est propre à Bellelay : la présélection d'une fête dans l'index et l'ouverture de l'image
-// sur les pages du manuscrit.
+// Bellelay : présélection d'une fête dans l'index et manuscrit (image ouverte, page et image synchronisées,
+// annotations) ; les comportements communs viennent du JS de l'ÉLEC.
 
 import { aLAffichage } from '../../../elec/assets/js/elec.customJs.js'
 
-// --- Index du manuscrit : présélection d'une fête depuis l'adresse (#fete=…) ---
-// Lien « Fête » d'une pièce : ?refId=legacy-indexmanuscrit#fete=… ouvre l'index filtré sur cette
-// fête. Reprend le gestionnaire de l'ancienne image-sonde : le hash est décodé jusqu'à stabilité
-// (le routeur de dots-vue le réencode : %20 devient %2520), puis la fête est choisie dans le
-// menu « Fête » (colonne 4) et le filtre est appliqué par un événement input.
+// Index du manuscrit : #fete=… dans l'adresse (décodé jusqu'à stabilité, le routeur le réencode) choisit
+// la fête dans le menu « Fête » (colonne 4) et applique le filtre.
 function preselectionFete (cadre) {
   const h = location.hash
   const k = h.indexOf('fete=')
@@ -32,17 +26,13 @@ aLAffichage('.bl-tableau-cadre', cadre => {
   if (cadre.querySelector('table.bl-index')) preselectionFete(cadre)
 })
 
-// --- Le manuscrit : image ouverte dès l'arrivée (2026-11-27, Maxime : « aller dans le manuscrit et tout feuilleter » ;
-// l'ancien site montrait l'image en grand sur chaque page de feuillet). Sur une page du manuscrit (vignette e-codices
-// .bl-ec, posée par bellelay.xsl), la vignette de dots-vue est ouverte une fois par page : la visionneuse vient à côté du
-// texte, sur ce feuillet ; on feuillette dans la visionneuse ou page par page avec les flèches. Si le lecteur referme
-// l'image, elle ne se rouvre pas tant qu'il reste sur la page. ---
+// Manuscrit : sur une page de feuillet (.bl-ec), la vignette de dots-vue est cliquée une fois par page pour
+// ouvrir la visionneuse ; refermée par le lecteur, elle ne se rouvre pas sur la même page.
 if (!window.bellelayImageOuverte) {
   window.bellelayImageOuverte = true
   let derniere = ''
-  // 2026-11-30 (Maxime : « on devrait pas avoir la vignette, directement la visionneuse ») : la vignette reste dans la page
-  // (cliquée ci-dessous pour ouvrir la visionneuse) mais ne s'affiche plus ; masquée ici, car la CSS de corpus n'atteint
-  // pas les éléments .dots-ui de dots-vue
+  // La vignette reste dans la page pour ouvrir la visionneuse mais est masquée ici,
+  // la CSS de corpus n'atteignant pas les éléments .dots-ui.
   aLAffichage('.bl-ec .pb-component', el => { el.style.display = 'none' })
   aLAffichage('.bl-ec button.pb-thumbnail', b => {
     const page = location.pathname + location.search
@@ -54,12 +44,8 @@ if (!window.bellelayImageOuverte) {
   })
 }
 
-// --- Le manuscrit : la page suit l'image (2026-11-27, Maxime : « naviguer dans les images et quand on change de page ça
-// change l'image » ; choix : Mirador synchronisé). Page → image : la vignette ouvre la visionneuse sur le feuillet (bloc
-// ci-dessus). Image → page : quand le lecteur change de vue dans la visionneuse, dots-vue passe à la page de ce feuillet.
-// La vue courante est lue dans l'information affichée par Mirador sous l'image (« 15 of 386 • 5 ») ; son libellé dans le
-// manifeste e-codices donne la page : N = feuillet N = legacy-feuillet(N+5) ; D-H = gardes I-V = legacy-feuillet1-5 ;
-// I-N = feuillets zI-zVI = legacy-feuillet368-373 ; les autres vues (reliure, A-C) ne changent pas la page. ---
+// Manuscrit : la page suit l'image affichée dans Mirador (« 15 of 386 • 5 ») : N → legacy-feuillet(N+5),
+// D-H → legacy-feuillet1-5, I-N → legacy-feuillet368-373 ; les autres vues ne changent pas la page.
 if (!window.bellelaySynchro) {
   window.bellelaySynchro = true
   const pageDeLibelle = l => {
@@ -93,13 +79,8 @@ if (!window.bellelaySynchro) {
   new MutationObserver(suivre).observe(document.documentElement, { childList: true, subtree: true, characterData: true })
 }
 
-// --- Le manuscrit : bouton « Annotations » (2026-11-30, Maxime : « un bouton Annotation, quand on clique dessus ça met le
-// carré rouge comme sur le site d'avant ») : le manifeste annoté (bellelay.xsl, $bl-ec-manifeste) porte les zones de l'ancien
-// site recalées sur les vues e-codices ; Mirador les charge avec la vue. Le bouton (summary de details.bl-annotations-feuillet,
-// posé par la XSL) affiche ou masque toutes les zones de la vue (action Mirador TOGGLE_ANNOTATION_DISPLAY), dessinées en
-// rouge (avec window.forceDrawAnnotations : sans panneau Annotations ouvert, Mirador ne dessine rien) ; au survol d'une
-// zone, sa note s'affiche dans une bulle, comme sur l'ancien site. La visionneuse est celle de
-// dots-vue : son store est retrouvé par l'injection « mirador » de la page de document (pas de composant ajouté). ---
+// Manuscrit : le bouton « Annotations » (details.bl-annotations-feuillet) affiche ou masque en rouge les zones
+// du manifeste annoté dans la visionneuse de dots-vue ; au survol, la note d'une zone s'affiche dans une bulle.
 if (!window.bellelayAnnotations) {
   window.bellelayAnnotations = true
   const FENETRE = 'document'
@@ -124,9 +105,8 @@ if (!window.bellelayAnnotations) {
     }
     return chercher(app._instance)
   }
-  // store Redux de Mirador. app._instance n'existe qu'avec le serveur de développement de Vue : dans l'application
-  // construite (dev.chartes, prod), il est vide et l'arbre des composants Vue est inaccessible. On remonte alors
-  // l'arbre React de Mirador depuis son DOM jusqu'au fournisseur Redux (props.store), présent dans les deux cas.
+  // Store Redux de Mirador : par l'arbre Vue avec le serveur de développement, sinon en remontant l'arbre React
+  // depuis le DOM de Mirador jusqu'au fournisseur Redux (seul moyen dans l'application construite).
   const storeDeLaPage = () => {
     const parVue = miradorDeLaPage()?.miradorStore
     if (parVue) return parVue

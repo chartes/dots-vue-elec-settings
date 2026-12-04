@@ -1,25 +1,13 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection miroir
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — couleurs de la collection (variables CSS) */
 
 /* Using css variables */
 :root {
   --fill-color: #5f004d;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection miroir
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — règles propres aux éléments HTML de la collection */
 
-/*=============================================================
-CSS historique du projet miroir (https://elec.chartes.psl.eu/miroir/)
- =============================================================*/
+/* Règles de mise en forme propres au projet miroir */
 .about > h1 {
   font-style: italic !important;
 }
@@ -43,17 +31,14 @@ footer.note {margin-left:1.5em;padding-left:0.5em;border-left:dotted 1px;}
     font-size: 13px !important;
 }
 
-/*=============================================================
-CSS dots-vue du projet miroir
- =============================================================*/
+/* Règles d'intégration du projet miroir dans dots-vue */
 
 #main #article {
   line-height: 28px;
 }
 
 /* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est
-   ouvert sans refId) : reprise de la page de garde de Montferrand et des chroniques
-   latines, à la couleur du corpus. */
+   ouvert sans refId), à la couleur du corpus. */
 #main #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -144,9 +129,7 @@ h1.head, h1.head>cite {
 
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique commun aux corpus à notes ; les écarts se règlent dans le bloc propre au projet. */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -164,9 +147,8 @@ h1.head, h1.head>cite {
   color: var(--fill-color);
 }
 
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (html.css : .5ex de retrait en haut et en bas de chaque
+   note) ; texte des notes aligné, avec ou sans signe de citation avant lui. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
@@ -181,7 +163,7 @@ h1.head, h1.head>cite {
   font-weight: 700;
   line-height: 1.25;
 }
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+/* Survol du numéro : seul le chiffre est souligné, pas toute la boîte (html.css). */
 .document-views #article .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
@@ -193,9 +175,7 @@ h1.head, h1.head>cite {
 }
 
 /* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
+   Bloc générique commun aux corpus à apparat ; trait vertical et lettre calée à droite comme les notes. */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
   padding-left: 0;
@@ -297,11 +277,8 @@ h1.head, h1.head>cite {
 /* ==== fin bloc bibliographie ==== */
 
 
- /*---------- Tableaux triables et filtrables (2026-10-19) ----------
-   Liste des actes de la page Édition, tables de l'introduction, table chronologique, appendice,
-   annexes, concordance : marqueurs tf-* de tableau-filtrable.xsl (constructeur cartu-tf du module
-   tableaux), comportement dans le JS générique de l'ÉLEC. Mêmes règles que les tableaux des Édits,
-   de Montferrand et de Du Bourg. */
+ /*---------- Tableaux triables et filtrables (marqueurs tf-* de tableau-filtrable.xsl) ----------
+   Actes, tables de l'introduction, chronologie, appendice, annexes, concordance ; comportement dans le JS de l'ÉLEC. */
 #main #article .tf-cadre { margin: 1.2rem 0 2rem; }
 
 #main #article table.tf-tableau {

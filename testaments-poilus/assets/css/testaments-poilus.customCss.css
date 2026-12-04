@@ -1,30 +1,14 @@
-/* Testaments de poilus — feuille en blocs (2026-10-14), reconstruite le 13/10/2026.
-   1. Couleurs du corpus
-   2. Historique ÉLEC : theme/testaments-poilus.css et comportements de l'ancien site
-      (D14e-1, E2, disposition d'une page de testament)
-   3. Blocs hteiml génériques : apparat critique (identique d'un corpus à l'autre)
-   4. Propre au projet : index par lettre et en tableaux
-   5. Mécanismes communs dots-vue : sommaire (D11, D42), page de titre, tableau filtrable */
+/* Testaments de poilus — 1. couleurs ; 2. page d'un testament (ÉLEC) ; 3. apparat hteiml ;
+   4. propre au projet (index) ; 5. mécanismes communs (sommaire, page de titre, tableau filtrable) */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* 1. COULEURS DU CORPUS */
 
 :root { --fill-color:#5f004d; --meta-area-fill-color:#e6e4e5; --default-text-color:#2d2524; }
 
-/*=============================================================
- 2. HISTORIQUE ÉLEC (theme/testaments-poilus.css, ancien site)
- =============================================================*/
+/* 2. MISE EN PAGE ÉLEC (page d'un testament, comportements en CSS seul) */
 
-/* Testaments de poilus — feuille reconstruite le 13/10/2026.
-   Base : la feuille du site historique (elec.enc.sorbonne.fr/testaments-de-poilus,
-   theme/testaments-poilus.css, Carta Nova sur 16px) pour la page d'un testament :
-   fac-similé à gauche (#facsimile), texte à droite (#text), en-tête au modèle
-   header.recordMetadata. Repris tels quels de la feuille précédente : tous les dispositifs
-   (barres année/mois/jour/testament, bascule Transcription/Édition, pages du fac-similé,
-   agrandissement, index par lettre, notes et apparat, cibles d'ancre, sommaire).
-   Retirés : le socle générique D12 et l'habillage Georgia / encadrés beiges, étranger au
-   site historique. Écarts marqués [dots]. */
+/* Page d'un testament : notice header.recordMetadata, bascule Transcription/Édition, repères de page,
+   apparat, index. Écarts propres à dots-vue marqués [dots]. */
 
 .document-area #article { max-width:74rem; margin:auto; }
 /* Pages de présentation (accueil, projet, introduction, sous-sections comprises) : sans alinéa
@@ -40,15 +24,9 @@
 .document-area #article .note:target, .document-area #article .fn-app:target,
 .document-area #article .note.dots-target, .document-area #article .fn-app.dots-target { background:#fff3cc; outline:2px solid #d2a323; }
 
-/* ==========================================================================
-   D14e-1 (2026-09-12) — comportements de l'ancien site ÉLEC, en CSS seul
-   (aucun script ne s'exécute dans un fragment DoTS-vue).
-   Relevé de l'ancien site : theme/utils.js + theme/testaments-poilus.css,
-   copiés dans dots-autopilot/logs/d14e1/old/.
-   Sauvegarde du fichier : *.bak_d14e1_20260912
-   ========================================================================== */
+/* Comportements interactifs en CSS seul : aucun script ne s'exécute dans un fragment DoTS-vue. */
 
-/* --- 1. Bascule Transcription / Édition (ancien displaySection) ----------- */
+/* --- 1. Bascule Transcription / Édition ----------- */
 .document-area #article .tp-mode { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
 .document-area #article .tp-mode-label {
   display: inline-block; margin: 0 .35rem 1rem 0; padding: .3rem .85rem;
@@ -63,25 +41,23 @@
 .document-area #article .tp-mode-ed:checked ~ .tp-tr,
 .document-area #article .tp-mode-ed:checked ~ * .tp-tr { display: none; }
 
-/* --- 2. Marques éditoriales (présentation de l'ancien site) --------------- */
+/* --- 2. Marques éditoriales --------------- */
 .document-area #article .tp-supplied::before { content: "["; }
 .document-area #article .tp-supplied::after { content: "]"; }
 .document-area #article ins.tp-add { text-decoration: none; }
-/* @place vaut inline, above, marginLeft, below, interline (classes tp-add-<place>).
-   L'ancien site ne prefixait « (En marge : ) » que dans la section des lettres
-   (.letters .margin_left_addition), pas dans les testaments : aucun habillage ici. */
+/* @place vaut inline, above, marginLeft, below, interline (classes tp-add-<place>) ;
+   pas de mention « (En marge : ) » dans les testaments. */
 .document-area #article .supUnderlined { vertical-align: super; font-size: .72em; text-decoration: underline; }
 .document-area #article .underlined { text-decoration: underline; }
 .document-area #article .doubleUnderlined { text-decoration: underline double; }
-/* repère de page dans le texte : [Première page], en bloc dans la
-   transcription et en ligne dans l'édition, comme #transcription-text .pb /
-   #edition-text .pb de l'ancien site */
+/* repère de page dans le texte : [Première page], en bloc dans la transcription,
+   en ligne dans l'édition */
 .document-area #article .tp-pb { color: #6b625f; font-size: .9em; font-style: italic; }
 .document-area #article .tp-pb::before { content: "["; font-style: normal; }
 .document-area #article .tp-pb::after { content: "]"; font-style: normal; }
 .document-area #article .tp-mode-tr:checked ~ * .tp-pb { display: block; margin: 1em 0; }
 
-/* --- 3. Apparat en bulle (ancien displayApparatusNote au survol) ---------- */
+/* --- 3. Apparat en bulle au survol ---------- */
 .document-area #article .tp-app-anchor { position: relative; cursor: help; }
 .document-area #article .tp-app-call { color: #97add1; font-weight: normal; text-decoration: none; }
 .document-area #article .tp-app-note {
@@ -94,21 +70,12 @@
 .document-area #article .tp-app-anchor:focus > .tp-app-note,
 .document-area #article .tp-app-anchor:focus-within > .tp-app-note { display: block; }
 
-/* --- 5. Index : sommaire des notices, retour en haut, notice visée -------- */
-/* ancien .marked (« ☞ » devant la notice atteinte depuis un renvoi), en :target */
-/* ==== fin D14e-1 ==== */
 
 
-/* ==========================================================================
-   agentwill (2026-09-14) — la page d'un testament reprend la disposition de
-   l'ÉLEC (elec.enc.sorbonne.fr/testaments-de-poilus/testaments/testament-NNN).
-   Sauvegarde du fichier : *.bak_agentwill_20260914
-   ========================================================================== */
+/* Page d'un testament : disposition de l'ÉLEC (testaments/testament-NNN). */
 
-/* --- B. Vignette de page (2026-11-26, Maxime : « arrêter cette séparation entre texte et image ») ---
-   Remplace la colonne d'images à onglets de l'ÉLEC puis, le même jour, la marge d'images : texte en pleine largeur ; au
-   repère [Nième page], une petite vignette de la page (lien vers l'image en grand, cote en infobulle). Les images seront
-   publiées sur Nakala (manifestes sur GitLab) : la vignette pourra alors passer à la visionneuse de dots-vue. */
+/* --- B. Vignette de page : texte en pleine largeur ; au repère [Nième page], vignette de la page
+   (lien vers l'image en grand, cote en infobulle). --- */
 /* article.testament : passe devant « .tp-mode-tr:checked ~ * .tp-pb { display: block } » (bloc 2) */
 .document-area #article article.testament .tp-pb.tp-pb-facs {
   display: flex; align-items: center; gap: .6rem; margin: 1.2em 0 .6em;
@@ -125,19 +92,13 @@
 }
 .document-area #article .tp-page-facs-lien:hover .tp-page-img { transform: scale(1.06); }
 
-/* --- B2. Transcription = lettre, Édition = hteiml (2026-11-26, Maxime : « garder rendu hteiml pour l'édition,
-   transcription rendu lettre ») ---
-   Commun : vignettes masquées (la XSL les garde : elles reviendront avec les images publiées sur Nakala) ; espace des
-   sauts de ligne (dots-vue retire l'espace seule écrite par la XSL : « A. DebainCapitaine… »).
-   Transcription (bouton coché par défaut, frère de section.body) : chaque partie du testament (le testament, l'enveloppe)
-   est une feuille — colonne étroite centrée, fond papier, police à empattements, date et signature à droite ; changement
-   de page = filet « — DEUXIÈME PAGE — ».
-   Édition : rendu hteiml, repère de page en ligne (bloc B2 hteiml du 26/11, inchangé). */
+/* --- B2. Transcription = feuille (colonne centrée, fond papier, date et signature à droite, filet de page) ;
+   Édition = rendu hteiml, repère en ligne. Vignettes masquées ; espace des sauts de ligne (tp-lb-sp). --- */
 .document-area #article article.testament .tp-page-facs-lien { display: none; }
 .document-area #article .tp-lb-sp::before { content: " "; }
 .document-area #article article.testament .tp-pb.tp-pb-facs { display: block; margin: 1em 0; }
 .document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0; }
-/* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » (05/11) */
+/* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » */
 [collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div {
   max-width: 38rem; margin: 1.5rem auto 2rem; padding: 2.2rem 2.8rem 2.4rem;
   background: #fffdf8; border: 1px solid #e7e0d5; box-shadow: 0 .3rem 1.2rem rgba(45, 37, 36, .08);
@@ -169,9 +130,8 @@
   .document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div { padding: 1.4rem 1.1rem; }
 }
 
-/* --- C. En-tête de notice (header.recordMetadata de l'ÉLEC) ---------------
-   numéro du testament centré au-dessus de la date, puis le filet pointillé qui
-   sépare la notice du texte. */
+/* --- C. En-tête de notice (header.recordMetadata) : numéro du testament centré au-dessus
+   de la date, puis filet pointillé qui sépare la notice du texte. */
 .document-area #article h2.tp-num {
   margin: 0 0 .6rem; padding: 0; font-size: 1.05rem; line-height: 1.5;
   text-align: center; font-weight: 700; color: #2d2524;
@@ -179,32 +139,24 @@
 .document-area #article h2.tp-num .tp-num-n { font-size: 1.35rem; }
 .document-area #article h2.tp-num .tp-docDate { font-weight: 400; font-size: .95rem; }
 .document-area #article article.testament > header.front {
-  /* la feuille de base encadre TOUT <header> d'un cadre pointille arrondi
-     (`header { border: 1px dashed #ccc; border-radius: 1ex; padding: 1ex }`) ;
-     l'ELEC n'en a pas : la notice y est un simple bloc souligne d'un filet. */
+  /* la feuille de base encadre tout <header> d'un cadre pointillé arrondi :
+     ici un simple bloc souligné d'un filet. */
   border: 0; border-bottom: 1px dotted #4a4a4a; border-radius: 0;
   padding: 0 0 .6rem; font-size: 92%;
 }
-/* 2026-10-12 : la CSS de hteiml (renderer d'elec.conf.json) met tout <front> sur fond gris ;
-   fond blanc, le reste de sa mise en page gardé (comme Du Bourg et Montferrand). */
+/* La CSS de hteiml met tout <front> sur fond gris : fond blanc ici, le reste de sa mise en page gardé. */
 .document-area #article article.testament .front { background-color: #fff; }
 .document-area #article article.testament .summary { font-style: italic; }
 .document-area #article .tp-referenceLabel { font-style: normal; color: #4a4a4a; }
 
-/* --- D. Mentions éditoriales attachées aux <pb> et aux <space> ------------
-   `span.editorialComment` de l'ÉLEC : en italique, en bloc dans la
-   transcription, en ligne dans l'édition. */
+/* --- D. Mentions éditoriales des <pb> et <space> (span.editorialComment) : italique,
+   en bloc dans la transcription, en ligne dans l'édition. */
 .document-area #article .editorialComment { font-style: italic; color: #6b625f; font-size: .9em; }
 .document-area #article .tp-mode-tr:checked ~ * .tp-pb-comment { display: block; margin: 0 0 1em; }
 .document-area #article .tp-space { display: block; margin: 1em 0; width: auto; }
 
-/* --- E. La notice redevient la notice de l'ÉLEC ---------------------------
-   La règle l. 9 encadrait summary / physdesc / reference de trois cartouches
-   roses à filet rouge. L'ÉLEC n'en a aucun : `header.recordMetadata` y est un
-   simple bloc en 90 %, le résumé en italique, l'ensemble souligné d'un filet
-   pointillé (relevé dans theme/testaments-poilus.css l. 107-133). On rend donc
-   les trois blocs au fil du texte, DANS LE TESTAMENT SEULEMENT — les cartouches
-   restent en place partout ailleurs. */
+/* --- E. Notice du testament : summary, physdesc et reference au fil du texte, sans cartouche ;
+   les cartouches restent en place hors des testaments. */
 .document-area #article article.testament > header.front > .summary,
 .document-area #article article.testament > header.front > .physdesc,
 .document-area #article article.testament > header.front > .reference {
@@ -213,28 +165,20 @@
 .document-area #article article.testament > header.front p { margin: .3rem 0; text-align: left; }
 .document-area #article article.testament > header.front .summary p { font-style: italic; }
 
-/* --- F. « (En marge de gauche) » ------------------------------------------
-   L'ÉLEC ouvrait le seul `<postscript rend="margin-left">` du corpus (will-126)
-   par cette mention éditoriale. hteiml pose déjà `class="postscript margin-left"` :
-   la mention se rétablit donc en CSS, sans toucher à la transformation. */
+/* --- F. « (En marge de gauche) » posé en CSS devant le postscript.margin-left de hteiml. */
 .document-area #article .postscript.margin-left > p:first-child::before {
   content: "(En marge de gauche)";
   display: block; font-style: italic; color: #6b625f; font-size: .9em;
 }
 
-/* --- G. Les noms de famille ne sont pas en petites capitales dans l'ÉLEC ---
-   `html.css` l. 267 pose `.surname { font-variant: small-caps }` pour tous les
-   corpus. L'ÉLEC écrit « Albert Alexandre Foudriat », au fil du texte comme dans
-   la notice. On ne neutralise la règle QUE dans un testament : l'index des
-   testateurs, lui, met bien la vedette en petites capitales (ÉLEC et nous). */
+/* --- G. Noms de famille sans petites capitales dans un testament ; l'index des testateurs
+   garde la vedette en petites capitales. */
 .document-area #article article.testament .surname {
-  /* deux regles s'y mettent : `.surname { font-variant: small-caps }` (html.css
-     l. 267) ET `.surname { text-transform: uppercase }` — d'ou « FOUDRIAT ». */
+  /* neutralise les deux règles de html.css : font-variant: small-caps et text-transform: uppercase */
   font-variant: normal; text-transform: none;
 }
 
-/* ---------- Thème historique (theme/testaments-poilus.css) ---------- */
-/* 2026-10-19 : police historique retirée (police de hteiml dans dots-vue) : .document-area #article { font-family: "Carta Nova Text Regular", Arial, Verdana, sans-serif; font-size: 16px; line-height: 133% } */
+/* ---------- Mise en page d'un testament (theme/testaments-poilus.css) ---------- */
 .document-area #article article.testament::after { content: ""; display: block; clear: both; }
 /* En-tête (header.recordMetadata) : 90 %, analyse en italique, filet pointillé dessous */
 .document-area #article article.testament > section.front {
@@ -247,12 +191,8 @@
 }
 /* ==== fin bloc apparat ==== */
 
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
+/* ==== BLOC BIBLIOGRAPHIE (bibliographie.xsl) : rubriques repliables « Titre (N) », une référence par ligne
+   entre deux filets, année grise à droite, auteurs en petites capitales ; tailles de hteiml. ==== */
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article details.biblio > summary {
   display: block;
@@ -322,39 +262,14 @@
 .document-views #article .biblio details.biblio { margin-left: 1.2rem; }
 /* ==== fin bloc bibliographie ==== */
 
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
+/* 4. PROPRE AU PROJET */
 
-/* Fac-similés : la vignette ouvre la pleine résolution, comme l'agrandissement
-   qu'offrait l'ÉLEC. Le lien ne doit pas souligner l'image. */
-/* Barre des lettres de l'index, précalculée dans la source. */
-/* ==========================================================================
-   2026-09-14 (agent_tp) — index : les lettres passent dans le sommaire.
-
-   La barre « A | B | C … » a été retirée de la page (XSL, template
-   tp-letter-nav plus appelé) : les 19 lettres de chaque index sont déjà des
-   unités citables, et le sommaire de gauche les liste.
-
-   MAIS, mesuré : le sommaire sert les deux index à plat, 38 entrées libellées
-   « A B C … W » puis « A B C … Z », sans rien qui les distingue — le titre
-   d'une lettre vient de citeData/@use = normalize-space(head[1]), et <head>
-   ne contient que la lettre. Sans la barre de la page, rien ne disait plus
-   dans quel index on clique. On réintroduit donc les deux intitulés de
-   groupe ici, faute de pouvoir les déclarer dans le refsDecl (écriture en
-   base). Les sélecteurs visent la PREMIÈRE lettre de chaque série par son
-   identifiant (…?refId=testateurs-A / …?refId=lieux-A) : ils restent justes
-   si un niveau « testateur » / « lieu » est ajouté sous les lettres, et, si
-   la lettre A venait à disparaître, ils n'affichent rien plutôt qu'un
-   intitulé faux. À SUPPRIMER le jour où le refsDecl déclare deux unités
-   parentes « Index des testateurs » / « Index des lieux de décès » : les
-   intitulés feraient alors doublon.
-   ========================================================================== */
+/* Index : intitulés de groupe dans le sommaire, avant la lettre A de chaque index (refId=testateurs-A / lieux-A).
+   À supprimer si le refsDecl déclare les unités parentes « Index des testateurs » / « Index des lieux de décès ». */
 .toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=testateurs-A"])::before,
 .toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=lieux-A"])::before {
-  /* DoTS-vue pose `float: left` sur les ::before des <li> du sommaire
-     (filets de l'arborescence) : sans `float: none`, l'intitulé se met sur la
-     même ligne que la lettre A. Mesuré au navigateur, pas supposé. */
+  /* DoTS-vue pose float: left sur les ::before des <li> du sommaire : float: none met l'intitulé
+     sur sa propre ligne. */
   display: block;
   float: none;
   clear: both;
@@ -377,9 +292,8 @@
   content: "Index des lieux de décès";
 }
 
-/* Index des testateurs et des lieux de décès en tableaux triables et filtrables
-   (2026-10-13) : marqueurs tf-* de tableau-filtrable.xsl, comportement dans
-   testaments-poilus.customJs.js. Mêmes règles que les tableaux des Édits, en violet #5f004d. */
+/* Index des testateurs et des lieux de décès en tableaux triables et filtrables : marqueurs tf-*
+   de tableau-filtrable.xsl, comportement dans testaments-poilus.customJs.js ; violet #5f004d. */
 #main #article .tf-cadre { margin: 1.2rem 0 2rem; }
 #main #article table.tf-tableau {
   display: table;
@@ -509,7 +423,6 @@
   #main #article table.tf-tableau { min-width: 40rem; }
   #main #article .tf-tableau thead { position: static; }
 }
-/* 2026-10-19 : police Georgia des tableaux retirée (police du texte) */
 /* Les URL citées en entier dans les références (archives en ligne) peuvent se couper :
    sinon elles élargissent la colonne et font déborder le tableau */
 #main #article .tp-tableau td { overflow-wrap: anywhere; }
@@ -522,31 +435,23 @@
 #main #article .tp-tableau td a { color: #5f004d; }
 #main #article .tp-tableau td.tp-c-morts { min-width: 14rem; }
 
-/*=============================================================
- 5. MÉCANISMES COMMUNS DOTS-VUE
- =============================================================*/
+/* 5. MÉCANISMES COMMUNS DOTS-VUE */
 
 
 [collid="testaments-poilus"] #main #article :is(a.app-ref, .app > a.noteref) sup { font-style: italic; }    /* même pas que les notes */
-/* 2026-11-05 : filet sous l'apparat retiré (Maxime : « supprimer la barre du bas »). */
-/* Notes plus près du texte (modèle : Du Bourg) : sans la section.back vide de hteiml (36 px) ni le
-   grand retrait du pied de page. */
+/* Notes plus près du texte : sans la section.back vide de hteiml (36 px) ni le grand retrait du pied de page. */
 [collid="testaments-poilus"] #main #article section.back:empty { display: none; }
 /* hteiml ferme chaque section du corps par un filet plein et 3 em de blanc (.body > .div) : la
    dernière, juste avant les notes, n'en a pas besoin (le pied de page a déjà son filet court). */
 [collid="testaments-poilus"] #main #article .body > .div:last-child { border-bottom: none; padding-bottom: 0; }
 
-/* Tableaux : police du texte (2026-10-19), et non le « sans-serif » générique du navigateur. */
+/* Tableaux : police du texte, et non le « sans-serif » générique du navigateur. */
 [collid="testaments-poilus"] #main #article :is(table, th, td, caption) { font-family: inherit; }
-/* Signature d'une page d'introduction (« par Christine Nougaret (juin 2016) ») : à droite, en italique,
-   séparée du texte, comme dans les autres corpus. */
+/* Signature d'une page d'introduction (.byline) : à droite, en italique, séparée du texte. */
 [collid="testaments-poilus"] #main #article .byline { text-align: right; font-style: italic; font-size: .9rem; color: #5a5257; margin: 0 0 1.5rem; }
 /* ==== fin appels de note ==== */
-/* ==== Titres et espacements des pages de texte (2026-10-19, modèle : Montferrand) ====
-   Tailles de hteiml en gras ; environ 17 px entre un titre et son texte : sans le retrait de hteiml
-   au-dessus du h1 ni celui des sections imbriquées (1 rem / 1,25 rem qui s'additionnent), h2-h4 en
-   interligne normal (h2 : deux fois la taille du texte). Les blancs ne sont resserrés que hors des actes
-   (pas de header.front). */
+/* ==== Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre titre et texte ;
+   blancs resserrés hors des actes seulement (pas de header.front). ==== */
 [collid="testaments-poilus"] #main #article h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
 [collid="testaments-poilus"] #main #article h2.head { font-size: 140%; }
 [collid="testaments-poilus"] #main #article h3.head { font-size: 130%; }
@@ -557,14 +462,8 @@
 /* ==== fin titres et espacements ==== */
 
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre : .cible-arrivee (posée par elec.customJs.js) en jaune 1,8 s puis fondu jusqu'à 3 s ;
+   rien sur un titre ni sommaire ouvert. Ligne de tableau : ses cellules ; details : son résumé. ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: #fbeeb8; }
   100%    { background-color: transparent; }
@@ -584,39 +483,10 @@
 /* ==== fin arrivée sur une ancre ==== */
 
 
-/* 2026-09-12 (D19) : `.dots-target` double `:target`. Raison : `:target` ne s'applique
-   visé, dans DocumentPage.vue. Les deux sélecteurs coexistent : `:target` continue de
-   servir pour un clic interne et pour l'impression. */
 
 
-/* ============================================================================
-   D42 (2026-09-14) — Sommaire : titres longs, troncature d'AFFICHAGE.
-
-   POURQUOI
-   --------
-   Certains libellés de sommaire sont longs parce que le texte de l'éditeur
-   l'est : l'analyse d'un acte, une rubrique médiévale, le résumé d'un
-   testament. Les amputer dans le registre de fragments serait mutiler la
-   donnée. On les tronque donc À L'AFFICHAGE, sur deux lignes.
-
-   Le texte complet reste dans le DOM : il est sélectionnable, trouvable par
-   la recherche du navigateur, et lu en entier par les lecteurs d'écran.
-   Rien n'est perdu, seule la hauteur de la ligne du sommaire est bornée.
-
-   PORTÉE — délibérément étroite
-   -----------------------------
-   `#toc-tree a.toc-title` : l'ancre de titre de l'arbre du sommaire émis par
-   TOC.vue, et rien d'autre. Pas de sélecteur sur `a`, `li`, `.tree` ni
-   `.container`, qui servent ailleurs dans la page.
-
-   `display:-webkit-box` est requis par `-webkit-line-clamp` ; l'ancre est un
-   enfant de `.li.container{display:flex}` et reste donc un élément de flex.
-   Les navigateurs sans line-clamp affichent le titre entier : dégradation
-   sans casse.
-
-   NE PAS élargir ce sélecteur : une règle trop large a déjà cassé un autre
-   corpus sur ce projet.
-   ============================================================================ */
+/* Sommaire : titres longs tronqués à l'affichage sur deux lignes (texte complet dans le DOM). Sélecteur limité
+   à #toc-tree a.toc-title, à ne pas élargir ; display:-webkit-box requis par -webkit-line-clamp. */
 
 #toc-tree a.toc-title {
   display: -webkit-box;
@@ -627,8 +497,7 @@
   overflow-wrap: anywhere;
 }
 
-/* 2026-10-12 : page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document
-   est ouvert sans refId) : même bloc que Montferrand, les chroniques latines et Du Bourg. */
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert sans refId). */
 .document-area #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -657,19 +526,8 @@
   margin-top: 0.5rem;
 }
 
-/* ==== Tableau filtrable : texte des cellules et petit écran (2026-10-13 ; 2026-10-14) ====
-   Bloc commun à tous les tableaux tf-* (module tableau-filtrable.xsl), identique dans la
-   CSS de chaque corpus qui en a. Deux ids en tête de sélecteur : il l'emporte sur les
-   règles propres au corpus.
-   - Paragraphes dans une cellule : ni justifiés ni en retrait (une colonne étroite
-     justifiée ouvre de grands blancs entre les mots).
-   - Petit écran, sur le modèle de la recherche des cartulaires (dev.chartes.psl.eu/elec/
-     cartulaires/search) : les en-têtes de tri forment une rangée de boutons de même
-     largeur, l'indicateur au-dessus du nom, entre deux filets ; chaque ligne devient un
-     bloc de valeurs empilées, sans cadre ni libellé, séparé du suivant par un filet.
-     Les filtres (que la recherche n'a pas) s'empilent, chacun avec son libellé.
-   - Champs de saisie à 16px sur écran tactile : en dessous, Safari iOS zoome la page
-     à la saisie et ne dézoome pas. */
+/* ==== Tableau filtrable (tf-*, tableau-filtrable.xsl) : deux ids en tête pour l'emporter sur le corpus ; cellules
+   ni justifiées ni en retrait ; petit écran : tris en boutons, lignes empilées, saisie à 16px (zoom Safari iOS). ==== */
 #main #article .tf-cadre td p {
   margin: 0;
   text-align: left;
@@ -803,14 +661,12 @@
 }
 /* ==== fin tableau filtrable ==== */
 
-/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml), commun aux corpus : même mise en page que les notes,
+   trait vertical au même endroit, lettre calée juste avant comme les numéros. ==== */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
   padding: 0;
-  background: none;   /* 2026-11-05 : sans le fond gris de html.css (hteiml), comme les notes */
+  background: none;   /* sans le fond gris de html.css (hteiml), comme les notes */
   line-height: 1.55;
 }
 .document-views #article .footnotes .apparatus * ::after { content: " "; }
@@ -826,7 +682,7 @@
 .document-views #article .footnotes .apparatus span.note > a {
   position: absolute;
   right: calc(100% + .76em);
-  font-size: 1em;   /* 2026-11-13 : même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
   color: var(--fill-color);
   font-weight: 700;
   text-decoration: none;
@@ -840,11 +696,8 @@
 .document-views #article .footnotes .apparatus .wit { font-family: inherit; }
 /* ==== fin bloc apparat ==== */
 
-/* ==== APPARAT SANS LETTRE DANS LA SOURCE : lettres automatiques a, b, c… ====
-   Certains apparats n'ont ni @n ni <rdg> (lemme + note) : la XSL n'a pas de lettre à afficher.
-   Ici la lettre est numérotée par le CSS, dans l'ordre de l'apparat, avec le même rendu que le
-   bloc apparat commun (gras, couleur du corpus, à gauche du filet). Corpus concerné seulement : edits (testaments-poilus a ses lettres dans la XSL, note-n).
-   Un apparat qui porte sa lettre dans la source garde la sienne. */
+/* ==== APPARAT SANS LETTRE DANS LA SOURCE (corpus edits) : lettres a, b, c… numérotées en CSS dans l'ordre,
+   même rendu que le bloc apparat ; une lettre présente dans la source est gardée. ==== */
 [collid="edits"] #main #article .footnotes p.apparatus { counter-reset: lettre-app; }
 [collid="edits"] #main #article .footnotes .apparatus span.note { counter-increment: lettre-app; }
 [collid="edits"] #main #article .footnotes .apparatus span.note > a:empty::before {
@@ -865,10 +718,8 @@
 /* fin bloc apparat sans lettre */
 
 
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml), commun aux corpus :
+   ne pas le modifier ici, régler l'écart dans le bloc propre au projet. ==== */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -877,19 +728,16 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (retrait .5ex de html.css passé dans la marge) ;
+   texte des notes aligné, avec ou sans signe de citation. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
   padding-left: 1.3em;
 }
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -912,65 +760,53 @@
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== Notes et apparat sur la même colonne (2026-10-27, will-001) ====
-   La note sans numéro (« Notes » : section.back > section.div > p.note) n'est ni aside.note ni
-   div.note : aucune règle de notes ne la touchait, son texte partait du bord gauche. Elle reçoit le
-   retrait des notes numérotées (1,3 em). L'apparat (span.note) était décalé de 2,5 em par le bloc
-   commun ; ramené à 0, son texte tombe sur la même colonne que les notes. */
+/* ==== Notes et apparat sur la même colonne : retrait de 1,3 em pour la note sans numéro (p.note),
+   apparat (span.note) sans décalage. ==== */
 [collid="testaments-poilus"] #main #article section.back p.note { padding-left: 1.3em; }
 [collid="testaments-poilus"] #main #article .footnotes .apparatus span.note { margin-left: 0; }
 /* ==== fin notes alignées ==== */
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES : couleur seule (h1 violet, h2 à h6 gris), commune aux corpus ;
+   !important pour passer devant les couleurs de titre des corpus. ==== */
 .document-views #article h1 { color: #5f004d !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
 /* ==== fin bloc titres ==== */
 
-/* 2026-10-27 : légendes de figure (figcaption.head de hteiml) sans le fond gris. */
+/* Légendes de figure (figcaption.head de hteiml) sans fond gris. */
 .document-views #article figcaption.head { background: none; }
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; à part : a.pb, a.noteref,
+   a.bookmark et noms liés à l'index (a.persName, a.placeName, a.rs). ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
 
-/* Relecture du 30/10 (page de comparaison avant/après) : forme rétablie par l'éditeur soulignée en pointillé (proposition A) */
+/* Forme rétablie par l'éditeur soulignée en pointillé */
 [collid="testaments-poilus"] #article .tp-ed.tp-var:not(:empty) { border-bottom: 1px dotted #999; }
 
-/* Relecture du 30/10 (page de comparaison avant/après) : région du lieu sous le département (index des lieux, proposition B) */
+/* Index des lieux : région du lieu sous le département */
 [collid="testaments-poilus"] #article .tp-region { display: block; font-size: .85em; color: #777; }
 
-/* ===== Relecture du 2/11 ===== */
 
-/* Navigation par année, mois et jour : liens en noir, comme Christofle. Le bloc « liens »
-   ci-dessus impose le bleu aux liens du texte avec !important ; la règle ci-dessous reprend
-   donc ses :not() pour passer devant (même poids, plus de classes). */
 
-/* Notice : le numéro et la date se suivent de près. Le titre était réglé à 1.5 de ligne, ce qui
-   creusait un blanc entre « 19 » et « 1914, 2 août » (le <br> les met sur deux lignes). */
+/* Notice : numéro et date rapprochés (le <br> les met sur deux lignes). */
 [collid="testaments-poilus"] #article h2.tp-num { line-height: 1.15; }
 
-/* Date et lieu sont deux <span> collés dans le XSL : « 2 aoûtParis ». Une virgule les sépare. */
+/* Date et lieu sont deux <span> collés dans la XSL : une virgule les sépare. */
 [collid="testaments-poilus"] #article .tp-docDate .placeName::before { content: ", "; }
 
-/* Page « Le projet » : la signature (« Christine Nougaret et Florence Clavaud ») va à droite. */
+/* Page « Le projet » : signature à droite. */
 [collid="testaments-poilus"] #article .signed { text-align: right; }
 
-/* Moins de blanc après le texte : la zone de texte gardait 120 px de fond de page. */
+/* Moins de blanc sous la zone de texte. */
 [collid="testaments-poilus"] .document-views .text-view { padding-bottom: 2rem; }
 
-/* Verso d'enveloppe : plusieurs signatures de suite (« suivi de quatre signatures ») sortaient collées,
-   « DriancourtDriancourtDriancourt ». Un espace les sépare. */
+/* Verso d'enveloppe : un espace entre signatures successives. */
 [collid="testaments-poilus"] #article .signature + .signature { margin-left: 1.5em; }
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte. */
 #main #article {
   line-height: 28px;
 }

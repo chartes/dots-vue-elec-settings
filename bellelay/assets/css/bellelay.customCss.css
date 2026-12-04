@@ -1,34 +1,18 @@
-/* Bellelay — feuille en blocs, refaite le 15/10/2026 sur le rendu hteiml (le rendu du site PHP
-   historique, Bellelay.css, est abandonné à la demande de Maxime).
-   1. Couleurs du corpus
-   2. Historique ÉLEC : aucun
-   3. Blocs hteiml génériques : notes de bas de page, bibliographie (identiques d'un corpus à l'autre)
-   4. Propre au projet : images (feuillets, vignettes, zones), loupes, index et interventions en
-      tableau, carte d'accueil de la collection
-   5. Mécanismes communs dots-vue : arrivée sur une ancre, page de titre, volet Mirador, tableau
-      filtrable (pas de D11 : sommaire de dots-vue tel quel) */
+/* Bellelay, rendu hteiml : 1. couleurs, 2. historique ÉLEC (vide), 3. blocs hteiml génériques, 4. propre au projet,
+   5. mécanismes communs dots-vue (ancre, page de titre, volet Mirador, tableau filtrable) */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* 1. COULEURS DU CORPUS */
 
-/* 2026-11-02 : violet ÉLEC (comme Poitou, Du Bourg et la racine elec) au lieu du rouge #8f241d. */
+/* Violet ÉLEC, commun aux corpus elec. */
 :root { --fill-color: #5f004d; --meta-area-fill-color: #e6e4e5; }
 
-/*=============================================================
- 2. HISTORIQUE ÉLEC
- =============================================================*/
+/* 2. HISTORIQUE ÉLEC — aucune règle : rendu de hteiml */
 
-/* Aucun : le rendu est celui de hteiml (15/10/2026). */
 
-/*=============================================================
- 3. BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* 3. BLOCS HTEIML GÉNÉRIQUES */
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique identique dans chaque corpus : régler un écart dans le bloc « propre au projet ». */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -37,19 +21,16 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (html.css met .5ex de retrait autour de chaque note) ;
+   texte des notes aligné, avec ou sans signe de citation. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
   padding-left: 1.3em;
 }
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -65,19 +46,15 @@
   text-align: left;
   color: #5f004d !important;
 }
-/* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
+/* Survol du numéro : seul le chiffre est souligné (html.css souligne toute la boîte). */
 .document-views #article .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
+/* ==== BLOC BIBLIOGRAPHIE (module bibliographie.xsl) : rubriques repliables, une ligne par référence
+   entre deux filets, année en gris à droite, auteurs en petites capitales ; tailles de hteiml ==== */
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article ul.biblio-liste {
   margin: 0;
@@ -118,38 +95,29 @@
 }
 /* ==== fin bloc bibliographie ==== */
 
-/*=============================================================
- 4. PROPRE AU PROJET
- =============================================================*/
+/* 4. PROPRE AU PROJET */
 
-/* Paragraphes sans alinéa, alignés sur le titre, comme les chroniques latines, les Édits et Du Bourg
-   (hteiml met 32 px de retrait en première ligne). */
+/* Paragraphes sans alinéa, alignés sur le titre (hteiml met 32 px de retrait en première ligne). */
 .document-views #article p:not(.noindent) { text-indent: 0; }
 
-/* ---------- Titres des pages à sous-pages (15/10/2026) ----------
-   dots-vue affiche une rubrique ou une partie (Introduction, I. L'organisation du manuscrit…)
-   comme un sommaire, sous .dots-ui, dont la remise à zéro (main.css : :where(.dots-ui) h1…)
-   ramène les titres au corps du texte. On leur rend les tailles de hteiml (html.css), comme
-   Du Bourg pour ses pages de partie ; les autres pages ne sont pas sous .dots-ui. */
+/* ---------- Titres des pages à sous-pages : affichées sous .dots-ui, dont la remise à zéro (main.css)
+   ramène les titres au corps du texte ; tailles de hteiml (html.css) ---------- */
 .dots-ui #main #article :is(h1, h2, h3, h4).head { font-weight: 900; }
 .dots-ui #main #article h1.head { font-size: 160%; padding-top: 1em; line-height: 115%; }
 .dots-ui #main #article p.p { margin-bottom: 1em; }  /* comme une page sans sous-pages (16px) */
 
-/* ---------- Sommaires du site PHP historique (2026-11-02) ----------
-   Chaque partie de l'Analyse (analyse-part-*) commençait par la liste de ses pièces, et la page
-   « Analyse » par la liste de ses parties : ce sont les anciens sommaires, doublons de celui que
-   dots-vue affiche dans son volet. On garde celui de dots-vue et on masque ces listes ; la phrase
-   d'introduction de la page « Analyse » (section legacy-sommaire20, paragraphes directs) reste. */
+/* ---------- Listes de pièces en tête des pages de l'Analyse (analyse-part-*), doublons du sommaire de dots-vue :
+   masquées ; la phrase d'introduction de la page « Analyse » (legacy-sommaire20) reste ---------- */
 #article section[id^="legacy-sommaire"] > ul { display: none; }
 #article section[id^="legacy-sommaire"]:not(:has(> p)) { display: none; }
 
-/* ---------- Images, loupes, liens vers les autres pages d'une pièce (15/10/2026) ---------- */
+/* ---------- Images, loupes, liens vers les autres pages d'une pièce ---------- */
 /* Image d'un feuillet : en entier dans la colonne de texte ; crédit en dessous. */
 #main #article .imagefeuillet { margin: 1em 0; }
-#main #article .imagefeuillet img { display: block; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; }  /* hteiml : 40vh, trop petit pour lire un feuillet */
+#main #article .imagefeuillet img { display: block; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; }  /* hauteur suffisante pour lire un feuillet (hteiml : 40vh) */
 #main #article .imagefeuillet .credit { margin-top: .3em; text-align: center; font-size: .85rem; color: #6b6b6b; }
 /* Illustrations des pages (tableau des modes, exemples) : à leur taille, jamais étirées ni écrasées
-   (une règle de largeur pleine et le max-height: 40vh de hteiml déformaient modalite.jpg, 350 × 478). */
+   (annule la largeur pleine et le max-height: 40vh de hteiml). */
 #main #article figure img { width: auto; max-width: 100%; height: auto; max-height: none; }
 #main #article > section.div > figure { padding: 0; border: 0; background: transparent; }
 #main #article figure .bl-zones img { max-width: none; }  /* zones : coordonnées en pixels de l image */
@@ -168,19 +136,12 @@
 #main #article .list-group li { display: inline-block; margin: 5px 12px; }
 #main #article .list-group img { max-height: 95px; width: auto; }
 
-/* ---------- Tableaux triables et filtrables (index, interventions, annexes) ----------
-   Repris tels quels de la feuille précédente (bellelay.customCss.css avant le 13/10),
-   .bellelay-edition devenu #article. */
-/* ==== Index du manuscrit en tableau (2026-10-06) ====
-   Comme Montferrand : tri par colonne, un filtre par colonne dans l'en-tête (listes
-   Genre, Mode et Fête ; champ avec suggestions pour l'incipit), compteur, « Effacer »,
-   export CSV (module de comptes.xsl, préfixé bl- dans bellelay.xsl). Remplace l'encadré
-   « Recherche par critères » et ses ~770 règles générées (D9, retirées).
-   Les règles génériques des tableaux de Bellelay (bordure noire, texte centré) sont
-   reprises ici par une sélection plus précise (#legacy-indexmanuscrit). */
+/* ---------- Tableaux triables et filtrables (index, interventions, annexes) ---------- */
+/* ==== Index du manuscrit en tableau (module de comptes.xsl, préfixé bl-) : tri et filtre par colonne, compteur,
+   « Effacer », export CSV ; #legacy-indexmanuscrit, plus précis que les règles génériques des tableaux ==== */
 #article :is(#legacy-indexmanuscrit, .bl-interventions) {
   --bl-accent: var(--fill-color, #5f004d);
-  --bl-entete-collant: 80px;   /* hauteur de la barre de navigation collante (comme Montferrand) */
+  --bl-entete-collant: 80px;   /* hauteur de la barre de navigation collante */
 }
 #article :is(#legacy-indexmanuscrit, .bl-interventions) table.bl-tableau {
   display: table;
@@ -290,9 +251,9 @@
 #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c3 { font-weight: 600; }
 #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c4,
 #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c7 { color: #555; font-size: .9em; }
-#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c6 { font-variant-numeric: tabular-nums; }  /* 15/10 : retour à la ligne permis, sinon le tableau déborde sommaire ouvert */
+#article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau td.bl-c6 { font-variant-numeric: tabular-nums; }  /* retour à la ligne permis : le tableau tient dans la colonne quand le sommaire est ouvert */
 
-/* Écran étroit : le tableau défile de côté dans son cadre (l'en-tête ne colle plus). */
+/* Écran étroit : le tableau défile de côté dans son cadre, en-tête non collant. */
 @media (max-width: 760px) {
   #article :is(#legacy-indexmanuscrit, .bl-interventions) .bl-tableau-cadre { overflow-x: auto; }
   #article :is(#legacy-indexmanuscrit, .bl-interventions) table.bl-tableau { min-width: 48rem; }
@@ -344,8 +305,8 @@
   outline: 2px solid var(--bl-accent);
   outline-offset: -1px;
 }
-/* 2026-10-07 : les six listes d'interventions (div.bl-interventions) prennent le même
-   tableau ; colonne des feuillets étroite, remarques en texte courant. */
+/* Les six listes d'interventions (div.bl-interventions) prennent le même tableau ;
+   colonne des feuillets étroite, remarques en texte courant. */
 #article .bl-interventions { margin: 1.2rem 0 2rem; }
 #article .bl-interventions .bl-tableau .bl-i1 { width: 6.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #article .bl-interventions .bl-tableau .bl-i2 { width: 9rem; }
@@ -357,17 +318,11 @@
 #article .bl-comparatif .bl-tableau td.bl-k1 { font-weight: 600; }
 /* ==== fin index du manuscrit en tableau ==== */
 
-/* Tableaux : police du texte (2026-10-19), et non le « sans-serif » générique du navigateur. */
+/* Tableaux : police du texte, au lieu du « sans-serif » générique du navigateur. */
 [collid="bellelay"] #main #article :is(table, th, td, caption) { font-family: inherit; }
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre (bloc commun) : élément visé en jaune 1,8 s puis fondu jusqu'à 3 s ; classe cible-arrivee posée
+   par elec.customJs.js (hors titres et sommaire) ; ligne de tableau : ses cellules ; details : son résumé ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: #fbeeb8; }
   100%    { background-color: transparent; }
@@ -387,8 +342,7 @@
 /* ==== fin arrivée sur une ancre ==== */
 
 
-/* 2026-10-15 : page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document
-   est ouvert sans refId) : même bloc que les Édits, Montferrand, les chroniques latines et Du Bourg. */
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover sans refId) : bloc commun aux corpus. */
 #main #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -419,14 +373,8 @@
 }
 
 
-/* --------------------------------------------------------------------------
-   Volet Mirador en mode texte (2026-09-11, D7 — même correctif que
-   saintgermaindespres.customCss.css, section 8) : dans DocumentPage.vue,
-   `#mirador-view { position: relative }` l'emporte sur
-   `.text-mode .mirador-view { position: absolute; visibility: hidden }` ;
-   le volet invisible restait dans le flux (page de 2469 px pour 1280) et son
-   marginTop « sticky » faisait défiler la page de travers.
-   -------------------------------------------------------------------------- */
+/* Volet Mirador en mode texte : `#mirador-view { position: relative }` de DocumentPage.vue l'emporte sur
+   `.text-mode .mirador-view` ; le volet invisible est mis hors du flux, en position absolue. */
 
 .text-mode #mirador-view {
   position: absolute;
@@ -437,26 +385,16 @@
 }
 
 
-/* 2026-10-04 — Élément visé par une ancre (bloc d'images d'une pièce, entrée de liste),
-   aux couleurs du corpus (violet depuis le 2026-11-02). `.dots-target` double `:target` : dots-vue pose cette classe sur
-   l'élément visé quand une URL à ancre est ouverte à froid. */
+/* Élément visé par une ancre (bloc d'images, entrée de liste), aux couleurs du corpus ; `.dots-target` double
+   `:target` : dots-vue pose cette classe quand une URL à ancre est ouverte à froid. */
 .document-area #article li:target,
 .document-area #article li.dots-target {
   background: #f3edf2;
   box-shadow: inset 3px 0 0 var(--fill-color, #5f004d);
 }
 
-/* ==== Tableau filtrable : texte des cellules et petit écran (2026-10-13 ; 2026-10-14) ====
-   Bloc commun à tous les tableaux tf-* (module tableau-filtrable.xsl), identique dans la
-   CSS de chaque corpus qui en a. Deux ids en tête de sélecteur : il l'emporte sur les
-   règles propres au corpus.
-   - Petit écran, sur le modèle de la recherche des cartulaires (dev.chartes.psl.eu/elec/
-     cartulaires/search) : les en-têtes de tri forment une rangée de boutons de même
-     largeur, l'indicateur au-dessus du nom, entre deux filets ; chaque ligne devient un
-     bloc de valeurs empilées, sans cadre ni libellé, séparé du suivant par un filet.
-     Les filtres (que la recherche n'a pas) s'empilent, chacun avec son libellé.
-   - Champs de saisie à 16px sur écran tactile : en dessous, Safari iOS zoome la page
-     à la saisie et ne dézoome pas. */
+/* ==== Tableau filtrable (tableau-filtrable.xsl, bloc commun aux tf-*, deux ids pour l'emporter) : petit écran en boutons
+   et blocs empilés ; saisie à 16px sur écran tactile, sous laquelle Safari iOS zoome ==== */
 @media (max-width: 760px), (pointer: coarse) {
   #main #article .tf-cadre tr.tf-filtres input,
   #main #article .tf-cadre tr.tf-filtres select { font-size: 16px; }
@@ -583,40 +521,35 @@
 }
 /* ==== fin tableau filtrable ==== */
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES (commun aux corpus) : h1 en violet, h2 à h6 en gris ; couleur seule.
+   !important : la norme passe devant les couleurs de titre des corpus. ==== */
 .document-views #article h1 { color: #5f004d !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: #585858 !important; }
 /* ==== fin bloc titres ==== */
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
+/* ==== BLOC LIENS (commun aux corpus) : liens en bleu (#315ba7), numéros de note en violet ; à part : a.pb, a.noteref,
+   a.bookmark et noms liés à l'index (a.persName, a.placeName, a.rs), en couleur du corpus ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
 
-/* 2026-10-28 (Maxime, legacy-document1069 : ouvrages d'un même auteur, « _____ » dans la source) : entrée en retrait
-   sous celle de l'auteur, ouverte par un tiret long ; pas de filet entre les ouvrages d'un même auteur. */
+/* Ouvrages d'un même auteur (« _____ » dans la source) : entrée en retrait sous celle de l'auteur,
+   ouverte par un tiret long, sans filet entre les ouvrages. */
 [collid="bellelay"] #main #article ul.biblio-liste > li.bibl:has(+ li.bl-meme-auteur) { border-bottom-color: transparent; padding-bottom: .15em; }
 [collid="bellelay"] #main #article ul.biblio-liste > li.bibl.bl-meme-auteur { padding-top: .15em; }
 [collid="bellelay"] #main #article ul.biblio-liste > li.bl-meme-auteur > .bibl-texte { padding-left: 3.2em; }
 [collid="bellelay"] #main #article li.bl-meme-auteur .bl-idem { color: #8a837c; margin-right: .2em; }
 
-/* Relecture du 30/10 (page de comparaison avant/après) : remarque sur une pièce : italique entre parenthèses (proposition B) */
+/* Remarque sur une pièce : italique entre parenthèses. */
 [collid="bellelay"] #article .remarques { font-style: italic; }
 [collid="bellelay"] #article .remarques::before { content: "("; }
 [collid="bellelay"] #article .remarques::after { content: ")"; }
 
-/* ==== Pièce de l'Analyse modernisée (2026-11-26, Maxime : « reprendre l'analyse, un truc modernisé ») ====
-   Remplace les onglets ÉLEC du 02/11. Page d'une pièce : les vues des feuillets à droite (vignettes légendées, chacune
-   mène à son feuillet), la fiche à gauche, une ligne par rubrique (libellé en petites capitales, valeurs regroupées).
-   Pages de feuillet et de description : une ligne de liens vers les autres pages de la pièce (p.bl-retour). */
-/* 2026-11-26 : la mosaïque (vignettes qui ne sont pas déjà en grand dans la page) vient sous la fiche, en ligne. */
+/* ==== Pièce de l'Analyse : vues des feuillets à droite (vignettes légendées), fiche à gauche, une ligne par rubrique ;
+   pages de feuillet et de description : liens vers les autres pages de la pièce (p.bl-retour) ==== */
+/* Mosaïque (vignettes absentes en grand de la page) : sous la fiche, en ligne. */
 #main #article .bl-mosaique { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.5rem; }
 #main #article .bl-mosaique .bl-vue { flex: 1 1 10rem; max-width: 14rem; margin: 0; padding: 0; border: 0; background: none; }
 #main #article .bl-mosaique .bl-vue img {
@@ -642,11 +575,11 @@
 #main #article p.bl-retour { margin: 0 0 1.2rem; padding: .4rem 0; border-bottom: 1px solid #ebe6e0; font-size: .9rem; }
 #main #article p.bl-retour a::before { content: "← "; color: #b3aaa1; }
 #main #article section.page::after { content: ""; display: block; clear: both; }
-/* Feuillets et commentaires de la pièce, sur la même page (annexes, 26/11) : une section chacun, sous un filet. */
+/* Feuillets et commentaires de la pièce, sur la même page : une section chacun, sous un filet. */
 #main #article section.bl-annexe { clear: both; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #ebe6e0; }
 #main #article section.bl-annexe > h2.head { margin-top: 0; }
-/* Feuillets d'une pièce côte à côte (26/11, Maxime) : grille de colonnes d'au moins 20 rem ; image bornée à 65 % de
-   la hauteur de l'écran, centrée dans sa colonne (les zones cliquables sont recalées par le bloc 7 du JS commun). */
+/* Feuillets d'une pièce côte à côte : colonnes d'au moins 20 rem, image bornée à 65 % de la hauteur de l'écran
+   (zones cliquables recalées par le bloc 7 du JS commun). */
 #main #article .bl-feuillets {
   clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 0 2.5rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #ebe6e0; align-items: start;
@@ -660,13 +593,13 @@
 /* blanc sous un bloc seulement s'il a un contenu : un bloc vide (pas d'annotations, pas de liste) ne laisse aucun trou */
 #main #article .bl-feuillets > section.bl-annexe > * { margin-top: 0; margin-bottom: .8rem; }
 #main #article .bl-feuillets > section.bl-annexe > :is(:empty, :last-child) { margin-bottom: 0; }
-/* bloc vide : hauteur nulle (hteiml lui laissait 12 à 24 px de marges internes) ; gardé dans la grille pour l'alignement */
+/* bloc vide : hauteur nulle (sans les marges internes de hteiml) ; gardé dans la grille pour l'alignement */
 #main #article .bl-feuillets > section.bl-annexe > :empty { height: 0; min-height: 0; padding: 0; border: 0; }
 /* rangées sans intervalle (les 4 blocs de chaque feuillet en portent un s'ils ont du contenu) ; feuillets empilés sur écran
    étroit : un blanc entre deux feuillets */
 @media (max-width: 900px) { #main #article .bl-feuillets { row-gap: 1.5rem; } }
 #main #article .bl-feuillets .bl-pieces-feuillet > section { margin: 0; padding: 0; }
-/* image calée à gauche, sous son titre (centrée, elle laissait un blanc de chaque côté) */
+/* image calée à gauche, sous son titre */
 #main #article .bl-feuillets .imagefeuillet { margin: 0; text-align: left; }
 #main #article .bl-feuillets .imagefeuillet img,
 #main #article .bl-feuillets .bl-zones img {
@@ -678,8 +611,8 @@
 #main #article .bl-feuillets .bl-annotations ol { margin: 0; padding-left: 1.4em; }
 #main #article .bl-feuillets .bl-annotations li { margin: 0 0 .4rem; line-height: 1.45; text-align: left; }
 
-/* ==== Lecture plus fluide d'une pièce (26/11, Maxime : « beaucoup d'espacement ») ==== */
-/* Un seul feuillet : l'image à gauche, titre, annotations et pièces du feuillet à droite (au lieu d'une colonne vide). */
+/* ==== Lecture d'une pièce : espacements resserrés ==== */
+/* Un seul feuillet : l'image à gauche, titre, annotations et pièces du feuillet à droite. */
 @media (min-width: 761px) {
   #main #article .bl-feuillets:has(> section.bl-annexe:only-child) { display: block; }
   #main #article .bl-feuillets > section.bl-annexe:only-child {
@@ -706,14 +639,12 @@
 }
 #main #article section.bl-annexe-commentaires figure img { display: block; padding: 0; max-height: 9rem; }
 #main #article section.bl-annexe-commentaires figure figcaption { margin-top: .3rem; padding: 0; font-size: .8rem; color: #6b6b6b; text-align: left; }
-/* Fin de page (26/11, Maxime : « trop d'espacement entre le dernier mot et le footer », 176 px) : la zone de texte de
-   dots-vue garde 120 px de fond (2 rem, comme les Testaments de poilus) ; sections et dernier paragraphe sans marge finale. */
+/* Fin de page : 2 rem de fond sous la zone de texte de dots-vue ; sections et dernier paragraphe sans marge finale. */
 [collid="bellelay"] .document-views .text-view { padding-bottom: 2rem; }
 #main #article section.page:has(> section.bl-annexe),
 #main #article section.page > section.bl-annexe:last-child { padding-bottom: 0; }
 #main #article section.page > section.bl-annexe:last-child > :last-child { margin-bottom: 0; }
-/* Haut de page (26/11, Maxime : « une marge en haut avant le titre ») : hteiml met 1 rem en haut de la section de la
-   page et 1,6 em au-dessus du h1 ; retirés, comme Delescluze et les cartulaires. */
+/* Haut de page : sans le 1 rem en haut de la section ni le 1,6 em au-dessus du h1 que met hteiml. */
 #main #article > section.div.page { padding-top: 0; }
 #main #article > section.div.page > h1.head { padding-top: 0; margin-top: 0; }
 /* ==== fin lecture fluide ==== */
@@ -726,12 +657,12 @@
 }
 /* ==== fin pièce de l'Analyse ==== */
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte, pour la lecture. */
 #main #article {
   line-height: 28px;
 }
 
-/* ==== Feuillets du manuscrit : vue e-codices et bouton « Annotations » (2026-11-27) ====
+/* ==== Feuillets du manuscrit : vue e-codices et bouton « Annotations » ====
    Vignette dots-vue (a.pb.bl-ec-vue → visionneuse) ; annotations des images en texte, derrière un petit bouton. */
 #main #article .imagefeuillet.bl-ec { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .4rem 0 1rem; text-align: left; }
 #main #article .imagefeuillet.bl-ec .credit { margin: 0; font-size: .8rem; color: #6b6b6b; text-align: left; flex: 1 1 16rem; }
@@ -742,7 +673,7 @@
 #main #article details.bl-annotations-feuillet > summary:hover, #main #article details.bl-annotations-feuillet[open] > summary { background: #f3edf2; border-color: #5f004d; }
 #main #article details.bl-annotations-feuillet ol { margin: .6rem 0 0 1.2rem; padding: 0; }
 #main #article details.bl-annotations-feuillet li { margin: .3rem 0; }
-/* note d'une zone annotée, au survol du cadre rouge dans la visionneuse (bulle de l'ancien site) */
+/* note d'une zone annotée, en bulle au survol du cadre rouge dans la visionneuse */
 .bl-bulle { position: fixed; z-index: 2000; max-width: 22rem; padding: .35rem .6rem; background: #fff; color: #222;
   border: 1px solid #e00000; border-radius: 3px; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); font: 14px/1.4 Roboto, Arial, sans-serif; pointer-events: none; }
 /* ==== fin feuillets e-codices ==== */

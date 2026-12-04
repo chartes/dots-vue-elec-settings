@@ -1,8 +1,5 @@
-/* Christofle : images de l'introduction (« Son registre », 6 images) servies avec l'application.
- 2026-11-24 : elles ne sont pas sur Nakala (seuls les 191 folios du registre y sont déposés) et public/images/ de dots-vue
- n'existe pas sur le dev. La feuille XSL les appelle en ../../images/christofle/image-N.jpg ; cette feuille (customFonts,
- importée en ?url : Vite construit ses url()) remplace chaque image par sa copie dans assets/images. Même recette que les
- cartes des cartulaires (13/11). */
+/* Images de l'introduction appelées par la XSL en ../../images/christofle/image-N.jpg : chacune est remplacée
+   par sa copie dans assets/images (feuille importée en ?url, Vite construit ses url()). */
 img[src$="/images/christofle/image-1.jpg"] { content: url("../images/image-1.jpg"); }
 img[src$="/images/christofle/image-2.jpg"] { content: url("../images/image-2.jpg"); }
 img[src$="/images/christofle/image-3.jpg"] { content: url("../images/image-3.jpg"); }

@@ -1,9 +1,4 @@
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — color schema of the collection elec and its children (CSS variables) */
 
 /* Using css variables */
 :root {
@@ -11,12 +6,7 @@
   --meta-area-fill-color: #e6e4e5;
 }
 
-/*=============================================================
- PART 2
- Updating the css of specific elements (HTML) for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 2 — CSS of specific HTML elements of the collection elec and its children */
 .about > h1 {
   font-style: italic !important;
 }
@@ -26,12 +16,7 @@ button {
   }
 }
 
-/*=============================================================
- PART 3
- Updating the css of the DTS API tei response for:
-  - the collection elec
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 3 — CSS of the DTS API TEI response of the collection elec and its children */
 .document-views > * {
   .row:not(.remove-bottom-padding):not(.bottom-toc) {
     & tei > div {

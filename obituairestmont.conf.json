@@ -19,6 +19,8 @@
       "openState": true
     }
   },
+  "aboutPageSettings": [
+  ],
   "footerSettings": {
     "footerTitle": "L'Obituaire du Saint-Mont (1406)",
     "footerSubtitles": [
@@ -40,15 +42,13 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-  ],
-  "collectionCustomCss": "obituairestmont",
-  "collectionCustomJs": "elec",
   "documentPageSettings": {
     "topBreadcrumbButtonLabel": [
       "extensions.dots:shortTitle"
     ]
   },
+  "collectionCustomCss": "obituairestmont",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "dct:creator:author",

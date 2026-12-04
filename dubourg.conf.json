@@ -18,12 +18,18 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "logo": "logo_dubourg.png",
       "browseButtonText": "Lire la correspondance",
-      "singleResourceButtonText": "Accéder au document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Présentation",
+      "compName": "about1"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Correspondance du chancelier Antoine Du Bourg (1535-1538)",
     "footerSubtitles": [
@@ -48,19 +54,13 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Présentation",
-      "compName": "about1"
-    }
-  ],
-  "collectionCustomCss": "dubourg",
-  "collectionCustomJs": "elec",
   "documentPageSettings": {
     "topBreadcrumbButtonLabel": [
       "extensions.dots:shortTitle"
     ]
   },
+  "collectionCustomCss": "dubourg",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

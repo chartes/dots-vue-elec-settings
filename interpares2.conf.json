@@ -15,11 +15,12 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Parcourir les pages",
-      "singleResourceButtonText": "Accéder au document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "InterPARES 2",
     "footerSubtitles": [
@@ -40,7 +41,6 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "interpares2",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

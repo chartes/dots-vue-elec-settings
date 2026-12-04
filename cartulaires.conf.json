@@ -5,9 +5,9 @@
       "collectionShortTitle": "Cartulaires"
     },
     "pageHeader": {
+      "collectionBannerImg": "banner_cartulaires.png",
       "collectionAltTitle": "Cartulaires numérisés d'Île-de-France",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "banner_cartulaires.png"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -46,6 +46,16 @@
       ]
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Un corpus géographiquement homogène",
+      "compName": "about2"
+    },
+    {
+      "tabName": "Une lecture critique et croisée",
+      "compName": "about3"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Cartulaires numérisés d’Île-de-France",
     "footerSubtitles": [
@@ -71,24 +81,14 @@
     ],
     "countByCiteType": []
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Un corpus géographiquement homogène",
-      "compName": "about2"
-    },
-    {
-      "tabName": "Une lecture critique et croisée",
-      "compName": "about3"
-    }
-  ],
-  "collectionCustomCss": "cartulaires",
-  "collectionCustomJs": "cartulaires",
-  "collectionCustomFonts": "cartulaires",
   "documentPageSettings": {
     "topBreadcrumbButtonLabel": [
       "extensions.dots:shortTitle"
     ]
   },
+  "collectionCustomCss": "cartulaires",
+  "collectionCustomFonts": "cartulaires",
+  "collectionCustomJs": "cartulaires",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -137,24 +137,6 @@
   "searchConfig": {
     "target": "fragment",
     "include": { "citeTypes": ["partie", "acte"] },
-    "countLabel": { "singular": "passage", "plural": "passages" },
-    "columns": [
-      {
-        "key": "resource",
-        "label": "Document",
-        "width": "3fr"
-      },
-      {
-        "key": "dublinCore.title",
-        "label": "Titre",
-        "width": "1fr"
-      },
-      {
-        "key": "dublinCore.date",
-        "label": "Date",
-        "type": "date"
-      }
-    ],
     "facets": [
       {
         "key": "dublinCore.creator",
@@ -229,6 +211,24 @@
       {
         "key": "extensions.temporalCoverage",
         "enabled": false
+      }
+    ],
+    "countLabel": { "singular": "passage", "plural": "passages" },
+    "columns": [
+      {
+        "key": "resource",
+        "label": "Document",
+        "width": "3fr"
+      },
+      {
+        "key": "dublinCore.title",
+        "label": "Titre",
+        "width": "1fr"
+      },
+      {
+        "key": "dublinCore.date",
+        "label": "Date",
+        "type": "date"
       }
     ]
   }

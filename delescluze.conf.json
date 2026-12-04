@@ -16,11 +16,21 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
       "browseButtonText": "Parcourir l'édition",
-      "singleResourceButtonText": "Ouvrir le document"
+      "singleResourceButtonText": "Ouvrir le document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Crédits",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Mentions légales",
+      "compName": "about2"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Édition critique des carnets de prison et de la correspondance privée d’Henri Delescluze à Belle-Île (1851-1853)",
     "footerSubtitles": [
@@ -44,16 +54,6 @@
     "displayTopToc": true,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Crédits",
-      "compName": "about1"
-    },
-    {
-      "tabName": "Mentions légales",
-      "compName": "about2"
-    }
-  ],
   "collectionCustomCss": "delescluze",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

@@ -6,9 +6,9 @@
       "collectionShortTitle": "Théâtre"
     },
     "pageHeader": {
+      "collectionBannerImg": "banner_theater.png",
       "collectionAltTitle": "",
-      "aboutButtonText": "À propos",
-      "collectionBannerImg": "banner_theater.png"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",

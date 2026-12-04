@@ -16,11 +16,12 @@
     "listSection": {
       "displayMode": "toc",
       "logo": "stgermain3.jpg",
-      "openState": true,
       "browseButtonText": "Parcourir les dossiers",
-      "singleResourceButtonText": "Accéder au document"
+      "singleResourceButtonText": "Accéder au document",
+      "openState": true
     }
   },
+  "aboutPageSettings": [],
   "footerSettings": {
     "footerTitle": "Travaux de restauration de l'église Saint-Germain-des-Prés",
     "footerSubtitles": [
@@ -41,7 +42,6 @@
     "displayTopToc": false,
     "displayLeftToc": true
   },
-  "aboutPageSettings": [],
   "collectionCustomCss": "saintgermaindespres",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [

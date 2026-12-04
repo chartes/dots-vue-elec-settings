@@ -1,6 +1,38 @@
 {
   "collectionId": "bellelay",
   "mediaTypeEndpoint": "html",
+  "renderer": {
+    "css": [
+      "https://dots.chartes.psl.eu/assets/html.css"
+    ],
+    "documentContainer": "#center",
+    "pageSelectors": [
+      "html",
+      "body",
+      ":root"
+    ],
+    "facsimiles": [
+      {
+        "selector": "a.pb.bl-ec-vue",
+        "image": {
+          "attribute": "href"
+        }
+      },
+      {
+        "selector": "a.pb[href*='iiif']",
+        "image": {
+          "attribute": "href"
+        }
+      },
+      {
+        "selector": ".lg figure",
+        "image": {
+          "selector": "a img",
+          "attribute": "src"
+        }
+      }
+    ]
+  },
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Bellelay"
@@ -19,12 +51,18 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
+      "logo": "img-19.jpg",
       "browseButtonText": "Découvrir l'édition",
       "singleResourceButtonText": "Ouvrir le document",
-      "logo": "img-19.jpg"
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Présentation",
+      "compName": "about1"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Le Graduel de Bellelay",
     "footerSubtitles": [
@@ -67,13 +105,6 @@
   "collectionCustomCss": "bellelay",
   "collectionCustomFonts": "bellelay",
   "collectionCustomJs": "bellelay",
-  "customRoutes": [
-    {
-      "name": "Search",
-      "path": "search",
-      "compName": "SearchPage"
-    }
-  ],
   "metadataDisplayOrder": [
     "dct:title",
     "schema:author",
@@ -126,42 +157,11 @@
     "onlyDeclared": true,
     "fields": []
   },
-  "aboutPageSettings": [
+  "customRoutes": [
     {
-      "tabName": "Présentation",
-      "compName": "about1"
+      "name": "Search",
+      "path": "search",
+      "compName": "SearchPage"
     }
-  ],
-  "renderer": {
-    "css": [
-      "https://dots.chartes.psl.eu/assets/html.css"
-    ],
-    "documentContainer": "#center",
-    "pageSelectors": [
-      "html",
-      "body",
-      ":root"
-    ],
-    "facsimiles": [
-      {
-        "selector": "a.pb.bl-ec-vue",
-        "image": {
-          "attribute": "href"
-        }
-      },
-      {
-        "selector": "a.pb[href*='iiif']",
-        "image": {
-          "attribute": "href"
-        }
-      },
-      {
-        "selector": ".lg figure",
-        "image": {
-          "selector": "a img",
-          "attribute": "src"
-        }
-      }
-    ]
-  }
+  ]
 }

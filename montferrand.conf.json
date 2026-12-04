@@ -6,10 +6,10 @@
       "collectionShortTitle": "Montferrand"
     },
     "pageHeader": {
+      "collectionBannerImg": "couv_montferrand2.jpg",
       "collectionAltTitle": "Les comptes des consuls de Montferrand",
       "aboutButtonText": "À propos",
-      "aboutOpenState": true,
-      "collectionBannerImg": "couv_montferrand2.jpg"
+      "aboutOpenState": true
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -19,10 +19,16 @@
     },
     "listSection": {
       "displayMode": "toc",
-      "openState": true,
-      "logo": "couv_montferrand.jpg"
+      "logo": "couv_montferrand.jpg",
+      "openState": true
     }
   },
+  "aboutPageSettings": [
+    {
+      "tabName": "Les archives de Montferrand",
+      "compName": "about1"
+    }
+  ],
   "footerSettings": {
     "footerTitle": "Les comptes des consuls de Montferrand (1273–1319)",
     "footerSubtitles": [
@@ -34,28 +40,22 @@
     }
   },
   "tableOfContentsSettings": {
-    "displayTopToc": false,
     "tableOfContentDepth": 5,
     "editByLevel": 1,
     "editByCiteType": [
       "partie",
       "compte",
       "index"
-    ]
+    ],
+    "displayTopToc": false
   },
-  "aboutPageSettings": [
-    {
-      "tabName": "Les archives de Montferrand",
-      "compName": "about1"
-    }
-  ],
-  "collectionCustomCss": "montferrand",
-  "collectionCustomJs": "elec",
   "documentPageSettings": {
     "topBreadcrumbButtonLabel": [
       "extensions.dots:shortTitle"
     ]
   },
+  "collectionCustomCss": "montferrand",
+  "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

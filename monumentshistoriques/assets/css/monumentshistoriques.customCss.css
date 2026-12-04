@@ -396,8 +396,11 @@
    screen.css L. 1139 : .notes { font-size: 105% } — et L. 1150 pour
    .notes_preview. Les notes de l'éditeur étaient DÉLIBÉRÉMENT plus grandes
    que le corps du texte. La feuille déployée les met à .9em : c'est un
-   renversement, pas un décalage. On rétablit la valeur mesurée. */
-.mh-edition .mh-notes { font-size: 1.05em; }
+   renversement, pas un décalage. Le nouveau HTML des notes de personnes utilise
+   .footnotes au lieu de .mh-notes : on conserve les deux sélecteurs pour
+   rétablir la valeur mesurée dans les deux rendus. */
+.mh-edition :is(.mh-notes, .footnotes) { font-size: 1.05em; }
+.mh-edition :is(.mh-notes, .footnotes) :is(aside, div).note { font-size: 1em; }
 
 
 /* ============================================================================
@@ -409,17 +412,16 @@
      <span class="mh-pers mh-tip">Labrouste
        <span class="mh-bulle" role="tooltip">
          <span class="mh-bulle-texte">Labrouste (Henri), 1801-1875…</span>
-         <span class="mh-bulle-donnee">Autor : AW00462</span>
+         <span class="mh-bulle-donnee">Réf. historique Autor : AW00462</span>
          <span class="mh-bulle-liens">
-           <a class="mh-bulle-lien mh-lien-enc" href="…">→ voir ENC</a>
-           <span class="mh-bulle-mention mh-lien-map">→ voir MAP</span>
+           <a class="mh-bulle-lien mh-lien-enc" href="…">→ Voir la base des architectes</a>
          </span>
        </span>
      </span>
 
    Rendu sur les 102 années : 84 248 bulles, 20 585 liens ENC cliquables,
-   17 077 mentions « → voir MAP » (base Autor hors service : mention, pas
-   lien), 0 attribut data-tip restant, 0 élément vide.
+   liens vers la base des architectes et identifiants historiques Autor affichés ;
+   aucun lien vers l'ancienne base Autor ; 0 attribut data-tip restant, 0 élément vide.
 
    Apparence : celle déjà déployée (fond clair #fffbe8, filet #8d2632,
    Georgia .86rem). Le contrat décrit une bulle sombre #330000 / blanc /
@@ -603,7 +605,6 @@
   text-underline-offset: 3px;
   cursor: help;
 }
-.mh-edition .mh-pb.mh-tip,
 .mh-edition .mh-monument-nr.mh-tip { cursor: help; }
 
 /* Accès clavier : la source n'avait aucun style de focus (0 :focus dans les
@@ -1063,6 +1064,8 @@
   outline: 2px solid var(--mh-accent);
   outline-offset: 2px;
 }
+.mh-edition .mh-index-idno > .mh-bulle { top: auto; bottom: 1.45em; }
+.mh-edition .mh-index-idno > .mh-bulle::before { top: auto; bottom: -1.5em; }
 
 /* Notice biographique (2 450). La source la montrait EN CLAIR, en aubergine
    #330033 (span.infoNominum, L. 734) : jeton --mh-notice du contrat. */
@@ -1924,6 +1927,7 @@
 .layout-main[collid="monumentshistoriques"] { min-height: 0; }
 .layout-main[collid="monumentshistoriques"] .document-views { min-height: 0; }
 .layout-main.text-mode-only[collid="monumentshistoriques"] .mirador-view { display: none; }
+.layout-main[collid="monumentshistoriques"] .document-views .text-view { padding-bottom: 32px; }
 
 
 /* ============================================================================
@@ -1983,17 +1987,6 @@
   align-items: center;
   gap: 1.25rem;
 }
-.layout-grid-container:has(> .layout-main[collid="monumentshistoriques"]) .layout-footer .logo-institutions::before {
-  content: "";
-  flex: 0 0 auto;
-  order: -1;
-  width: 132px;
-  height: 75px;
-  border-radius: 2px;
-  background: #fff url("/images/monumentshistoriques/logo-map.png") center / contain no-repeat;
-  box-shadow: 0 0 0 6px #fff;
-  margin-right: .5rem;
-}
 
 /* Autorités (personnes et lieux) : liste par lettre, même gabarit que les index des cartulaires. */
 .mh-autorites-entree {
@@ -2022,7 +2015,7 @@
    Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
    latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
    « propre au projet ». */
-.document-views #article .footnotes::before {
+:is(.document-views #article, .mh-edition) .footnotes::before {
   content: "";
   display: block;
   width: 33.333%;
@@ -2033,7 +2026,7 @@
 /* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
    de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
    aligné, avec ou sans signe de citation avant lui. */
-.document-views #article .footnotes :is(aside, div).note {
+:is(.document-views #article, .mh-edition) .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
@@ -2043,8 +2036,8 @@
    calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
    liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
    partout, alignés avec le 1 des notes, les notes en violet »). */
-.document-views #article .footnotes :is(aside, div).note { position: relative; }
-.document-views #article .footnotes :is(aside, div).note a.noteback {
+:is(.document-views #article, .mh-edition) .footnotes :is(aside, div).note { position: relative; }
+:is(.document-views #article, .mh-edition) .footnotes :is(aside, div).note a.noteback {
   position: absolute;
   right: calc(100% + .76em);
   margin: 0;
@@ -2053,13 +2046,13 @@
   font-weight: 700;
   line-height: 1.25;
 }
-.document-views #article .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
+:is(.document-views #article, .mh-edition) .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
   width: 1.6em;
   text-align: left;
   color: #5f004d !important;
 }
 /* Survol du numéro : souligner le chiffre seul (html.css soulignait toute la boîte). */
-.document-views #article .footnotes :is(aside, div).note a.noteback:hover {
+:is(.document-views #article, .mh-edition) .footnotes :is(aside, div).note a.noteback:hover {
   border-bottom: none;
   text-decoration: underline;
 }
@@ -2088,7 +2081,8 @@
    appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
    (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
-.document-views #article .footnotes a.noteback { color: #5f004d !important; }
+.document-views #article .footnotes a.noteback,
+.mh-edition .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
@@ -2125,9 +2119,9 @@
 .mh-edition .mh-pers.mh-tip:hover, .mh-edition .mh-pers.mh-tip:focus-visible { text-decoration: underline dotted #9a8e80; }
 @media (min-width: 769px) {
   article.mh-edition { position: relative; }
-  .mh-edition .mh-pb.mh-tip { position: absolute; right: calc(100% + .8rem); white-space: nowrap; font-size: .8rem; color: #8a8a8a; text-indent: 0; }
+  .mh-edition .mh-pb { position: absolute; right: calc(100% + .8rem); white-space: nowrap; font-size: .8rem; color: #8a8a8a; text-indent: 0; }
 }
-/* Autorités : vedette et notice sur une ligne, « → voir ENC » en fin, identifiant Autor discret à droite */
+/* Autorités : vedette et notice sur une ligne, lien vers la base des architectes et identifiant Autor discret à droite */
 .mh-edition p.mh-autorites-ligne { margin: 0; padding: 0; text-indent: 0 !important; text-align: left !important; }
 .mh-edition .mh-autorites-suite { display: inline; margin: 0; padding: 0; font-size: inherit; color: inherit; }
 .mh-edition .mh-autorites-vedette { font-weight: 400; font-variant: small-caps; letter-spacing: .03em; color: inherit; }  /* 02/11 (Maxime) : petites capitales plutôt que violet gras */
@@ -2168,8 +2162,7 @@
 @media (prefers-reduced-motion: reduce) { .mh-edition .cible-arrivee { animation: none; outline: 2px solid #fbeeb8; } }
 .mh-edition :is(h1, h2, h3, h4, h5, h6).cible-arrivee,
 .toc-aside-is-opened .mh-edition .cible-arrivee { animation: none; outline: none; }
-/* Index des noms : vedette en petites capitales (comme les autres index), entrée d'une traite :
-   « Babelon (Ernest), 1854-1924, … → voir ENC   ▸ 30 occurrences ». */
+/* Index des noms : vedette cliquable en petites capitales, notice et occurrences dans la même ligne. */
 .mh-edition .mh-index .mh-index-vedette.mh-index-personne {
   display: inline;
   color: #2b2b2b;
@@ -2228,7 +2221,294 @@ article.mh-edition:has(> .mh-groupe) { padding-bottom: 0; }
    et porteur de la protection. Elle disparaît ; le nom reste un lien. */
 .mh-edition .mh-index-entree a.mh-monument > .mh-bulle { display: none !important; }
 
+/* 2026-12-02 — PANNEAU LATÉRAL (monumentshistoriques.customJs.js). Quand le script a préparé la page
+   (article.mh-panneau-actif), les bulles ne s'ouvrent plus au survol : leur contenu passe dans le panneau.
+   Texte propre par défaut : un nom ne se signale qu'au survol ; les puces « Personnes » et « Lieux et monuments »
+   de la barre de tête les colorent dans tout le texte (choix mémorisé). */
+.mh-edition.mh-panneau-actif .mh-bulle { display: none !important; }
+.mh-edition.mh-panneau-actif :is(.mh-pers, .mh-monument-nr) { cursor: pointer; text-decoration: none; border-radius: 2px; }
+.mh-edition.mh-panneau-actif :is(.mh-pers, .mh-monument-nr):hover,
+.mh-edition.mh-panneau-actif :is(.mh-pers, .mh-monument-nr):focus-visible {
+  text-decoration: underline dotted #9c5a8c; text-underline-offset: 3px; outline: none;
+}
+.mh-edition.mh-panneau-actif a.mh-monument { text-decoration: none; }
+.mh-edition.mh-panneau-actif a.mh-monument:hover { text-decoration: underline; }
+.mh-edition.mh-voir-pers .mh-pers { background: #f3e3ef; box-shadow: 0 0 0 1px #f3e3ef; }
+.mh-edition.mh-voir-lieux :is(a.mh-monument, .mh-monument-nr) { background: #e2ebf7; box-shadow: 0 0 0 1px #e2ebf7; }
+.mh-edition .mh-mention-active { background: #fbeeb8 !important; box-shadow: 0 0 0 2px #f1d76a !important; }
+/* Barre d'outils : sous le cadre de la séance, pas dans le flux justifié */
+.mh-edition > .mh-outils { text-indent: 0; text-align: left; }
+
 /* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
 #main #article {
   line-height: 28px;
+}
+
+/* Procès-verbaux : lecture au fer à gauche pour éviter les grands blancs de
+   la justification. La date et les présents forment un cartouche compact,
+   dans l'esprit des actes des cartulaires ; les affaires restent aérées mais
+   rapprochent leur titre du premier paragraphe. */
+.mh-edition .mh-seance > .mh-h-seance:first-child {
+  margin: 0;
+  padding: .55rem .8rem .25rem;
+  border: 1.5px dotted rgba(95, 0, 77, .35);
+  border-bottom: 0;
+  background: #fff;
+  color: #2b2b2b;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.mh-edition .mh-seance > .mh-h-seance:first-child + .mh-presences {
+  margin: 0 0 .9rem;
+  padding: .2rem .8rem .55rem;
+  border: 1.5px dotted rgba(95, 0, 77, .35);
+  border-top: 0;
+  background: #fff;
+  color: #51454f;
+  font-size: .92em;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  text-indent: 0;
+}
+.mh-edition .mh-presences-label { color: #5f004d; }
+.mh-edition .mh-liminaire:not(.mh-presences) {
+  margin: .25rem 0 .65rem;
+  padding: .2rem .7rem;
+  border-left: 2px solid rgba(95, 0, 77, .25);
+  color: #51454f;
+  font-weight: 400;
+  text-align: left;
+  text-indent: 0;
+}
+.mh-edition .mh-seance,
+.mh-edition .mh-affaire,
+.mh-edition .mh-sous-affaire { padding-block: .35rem .55rem; }
+.mh-edition .mh-h-affaire,
+.mh-edition .mh-h-sous-affaire {
+  margin: .45rem 0 .75rem;
+  line-height: 1.25;
+}
+.mh-edition .mh-seance p,
+.mh-edition .mh-annee p {
+  text-align: left;
+  text-indent: 0;
+  hyphens: auto;
+  line-height: 1.55;
+}
+.mh-edition .mh-affaire > p,
+.mh-edition .mh-sous-affaire > p { margin-bottom: .55rem; }
+/* Les premiers paragraphes portent la transition du titre au texte : on
+   rétablit l'alinéa des autres éditions, tout en gardant la justification. */
+.mh-edition .mh-affaire > p:first-of-type,
+.mh-edition .mh-sous-affaire > p:first-of-type {
+  text-align: justify;
+  text-indent: 1.5em;
+  hyphens: auto;
+}
+/* Le nom lié reste repérable dans le titre par sa couleur et son curseur,
+   sans soulignement animé. */
+.mh-edition :is(.mh-h-seance, .mh-h-affaire, .mh-h-sous-affaire) a.mh-monument {
+  color: #315ba7;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .mh-edition .mh-seance > .mh-h-seance:first-child { font-size: 1.2rem; }
+  .mh-edition .mh-seance > .mh-h-seance:first-child,
+  .mh-edition .mh-seance > .mh-h-seance:first-child + .mh-presences { padding-inline: .6rem; }
+}
+
+/* 02/12 (Maxime : « bcp de blanc entre la fin du texte et le footer », index des stations) : sous le dernier bloc
+   s'empilaient le padding de l'article (20 px), le padding et la marge de la dernière section d'index (20 + 32 px),
+   avant les 32 px de dots-vue. On ne garde que ces derniers, comme dans les autres corpus. */
+article.mh-edition { padding-bottom: 0; }
+article.mh-edition > :last-child,
+article.mh-edition .mh-index > :last-child { margin-bottom: 0; padding-bottom: 0; }
+
+/* 2026-12-02 — protection en clair dans les index Mérimée et Palissy (plus de bulle sur le numéro) */
+.mh-edition .mh-index-idno { cursor: default !important; text-decoration: none !important; border: 0 !important; }
+.mh-edition .mh-index-protection { margin-left: .5rem; color: #8a7f86; font-size: .8em; }
+.mh-edition .mh-index-protection::before { content: "· "; }
+/* Cote dans la marge : simple repère, plus de bulle */
+.mh-edition .mh-pb { color: #8a8a8a; font-size: .8rem; cursor: default; }
+
+/* 2026-12-02 — cadre de la séance : la date est encadrée en entier quand les présents ne la suivent pas
+   (1re séance de 1848 : un titre d'affaire s'intercale et le cadre restait ouvert en bas). */
+.mh-edition .mh-seance > .mh-h-seance:first-child:not(:has(+ .mh-presences)) {
+  border-bottom: 1.5px dotted rgba(95, 0, 77, .35); padding-bottom: .45rem; margin-bottom: .9rem;
+}
+/* Mobile : plus de justification (grands blancs entre les mots sur une colonne étroite) */
+@media (max-width: 640px) {
+  .mh-edition :is(.mh-affaire, .mh-sous-affaire) > p:first-of-type,
+  .mh-edition .mh-seance p, .mh-edition .mh-annee p { text-align: left !important; }
+}
+
+/* 2026-12-02 (Maxime : « la date on peut la centrer ? le cadre en pointillé pareil que pour les cartulaires ») :
+   cartouche commun (cartulaires, Obituaires, SGP, InterPARES…) : 1.75px dotted rgba(95,0,77,.3), fond blanc,
+   padding .5em .75em ; date centrée. Les présents qui suivent restent dans le même cadre. */
+.mh-edition .mh-seance > .mh-h-seance:first-child {
+  border: 1.75px dotted rgba(95, 0, 77, .3) !important;
+  padding: .5em .75em !important;
+  margin: 0 0 1.5em !important;
+  background: #fff;
+  text-align: center;
+}
+.mh-edition .mh-seance > .mh-h-seance:first-child:has(+ .mh-presences) {
+  border-bottom: 0 !important; margin-bottom: 0 !important; padding-bottom: .2em !important;
+}
+.mh-edition .mh-seance > .mh-h-seance:first-child + .mh-presences {
+  border: 1.75px dotted rgba(95, 0, 77, .3) !important; border-top: 0 !important;
+  padding: .2em .75em .5em !important; margin: 0 0 1.5em !important;
+}
+/* 2026-12-02 : titre d'ouverture de l'édition (1re séance, 10 novembre 1848), h1 centré sous la date */
+.mh-edition h1.mh-h-ouverture {
+  margin: 0 0 1.2rem; padding: 0; border: 0;
+  color: #5f004d; font-size: 1.75rem; font-weight: 700; line-height: 1.25; text-align: center;
+}
+
+/* ==========================================================================
+   2026-12-02 (Maxime : cartes « passer d'une carte de la France à l'autre dans le temps », « supprimer le cadre »,
+   « le texte est mal présenté » ; présentation « dotsifier le html », « texte moins espacé », titres sans tirets).
+   ========================================================================== */
+
+/* --- Cartes : frise des années ------------------------------------------- */
+.mh-edition .mh-frise {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem;
+  margin: 0 0 1.5rem; padding: 0 0 .9rem; border-bottom: 1px solid #e3dbe1;
+}
+.mh-edition .mh-frise-annees {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; counter-reset: none;
+}
+.mh-edition .mh-frise-annees li { margin: 0; padding: 0; list-style: none; }
+.mh-edition .mh-frise-annees li::before, .mh-edition .mh-frise-annees li::marker { content: none; }
+.mh-edition a.mh-frise-an {
+  display: inline-block; padding: .25rem .7rem; border: 1px solid rgba(95, 0, 77, .35); border-radius: 999px;
+  color: #5f004d !important; font-size: .92rem; font-variant-numeric: tabular-nums; text-decoration: none; line-height: 1.4;
+}
+.mh-edition a.mh-frise-an:hover { background: rgba(95, 0, 77, .07); }
+.mh-edition a.mh-frise-an.mh-frise-courant { background: #5f004d; border-color: #5f004d; color: #fff !important; font-weight: 600; }
+.mh-edition .mh-frise-autres { display: flex; gap: 1rem; font-size: .9rem; }
+.mh-edition .mh-frise-autres a { color: #5f004d !important; }
+.mh-edition .mh-frise-autres a.mh-frise-courant { font-weight: 600; text-decoration: none; }
+
+/* --- Cartes : notice en deux colonnes (carte | modifications) ------------ */
+.mh-edition .mh-carte-notice > .mh-h-carte { margin: 0 0 1rem; font-size: 1.5rem; color: #5f004d; text-align: left; }
+.mh-edition .mh-carte-corps { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+@media (max-width: 900px) { .mh-edition .mh-carte-corps { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
+.mh-edition .mh-carte-figure {
+  margin: 0 !important; padding: 0 !important; border: 0 !important; height: auto !important; width: auto !important;
+  text-align: left !important; background: none !important; box-shadow: none !important;
+}
+.mh-edition .mh-carte-figure img.mh-carte {
+  display: block; width: 100% !important; max-width: 520px !important; height: auto !important; max-height: none !important;
+  border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+.mh-edition .mh-carte-texte { min-width: 0; }
+.mh-edition .mh-carte-texte .mh-h-carte-5,
+.mh-edition .mh-carte-texte .mh-h-carte-4 {
+  margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 700; color: #5f004d; text-align: left;
+}
+.mh-edition .mh-carte-texte .mh-h-carte-5 ~ .mh-h-carte-5, .mh-edition .mh-carte-texte .mh-h-carte-4 ~ .mh-h-carte-5 { margin-top: 1.25rem; }
+.mh-edition .mh-carte-texte p { text-align: left !important; text-indent: 0 !important; margin: 0 0 .6rem !important; }
+/* autres figures d'une notice (départements modifiés) : sans cadre non plus */
+.mh-edition .mh-carte-texte figure { margin: .5rem 0 1rem !important; padding: 0 !important; border: 0 !important; height: auto !important; text-align: left !important; }
+.mh-edition .mh-carte-texte figure img { max-width: 100% !important; max-height: none !important; height: auto !important; }
+
+/* --- Listes « - … » devenues des listes à puces (cartes et présentation) -- */
+.mh-edition ul.mh-liste { margin: .2rem 0 1rem; padding-left: 1.3rem; list-style: disc; }
+.mh-edition ul.mh-liste > li { margin: 0 0 .45rem; padding: 0; text-align: left; line-height: 1.55; text-indent: 0; }
+.mh-edition ul.mh-liste > li::marker { color: #5f004d; }
+.mh-edition .mh-liste-date {
+  display: inline-block; margin-left: .25rem; padding: 0 .45rem; border-radius: 999px; background: #f2ecf0;
+  color: #5f004d; font-size: .82em; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: .05em;
+}
+
+/* --- Comparateur (JS) : la carte précédente glisse sur la carte courante --- */
+.mh-edition .mh-compare { position: relative; display: inline-block; width: 100%; max-width: 520px; line-height: 0; }
+.mh-edition .mh-compare img { display: block; width: 100% !important; height: auto !important; max-width: none !important; max-height: none !important; object-fit: fill !important; }
+.mh-edition .mh-carte-figure img.mh-carte[hidden] { display: none !important; }
+.mh-edition .mh-compare .mh-compare-avant {
+  position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--mh-pos, 50%)) 0 0); pointer-events: none;
+}
+.mh-edition .mh-compare .mh-compare-trait {
+  position: absolute; top: 0; bottom: 0; left: var(--mh-pos, 50%); width: 2px; margin-left: -1px; background: #5f004d; pointer-events: none;
+}
+.mh-edition .mh-compare .mh-compare-etiq {
+  position: absolute; top: .4rem; padding: .1rem .45rem; border-radius: 3px; background: rgba(95, 0, 77, .85); color: #fff;
+  font-size: .8rem; line-height: 1.4; pointer-events: none;
+}
+.mh-edition .mh-compare .mh-compare-etiq.avant { left: .4rem; }
+.mh-edition .mh-compare .mh-compare-etiq.apres { right: .4rem; }
+.mh-edition .mh-compare-outils { display: flex; align-items: center; gap: .75rem; margin: .6rem 0 0; line-height: 1.4; font-size: .9rem; }
+.mh-edition .mh-compare-outils button {
+  padding: .3rem .8rem; border: 1px solid #5f004d; border-radius: 999px; background: #fff; color: #5f004d; cursor: pointer; font: inherit;
+}
+.mh-edition .mh-compare-outils button[aria-pressed="true"] { background: #5f004d; color: #fff; }
+.mh-edition .mh-compare-outils input[type="range"] { flex: 1; max-width: 340px; accent-color: #5f004d; }
+.mh-edition .mh-compare-outils input[type="range"][hidden] { display: none; }
+
+/* --- Liste des départements : filtre (JS) -------------------------------- */
+.mh-edition .mh-dep-filtre { display: flex; align-items: center; gap: .75rem; margin: 0 0 .8rem; font-size: .9rem; }
+.mh-edition .mh-dep-filtre input {
+  flex: 0 1 320px; padding: .35rem .6rem; border: 1px solid #c9bcc5; border-radius: 4px; font: inherit;
+}
+.mh-edition .mh-carte-index tr.mh-cache { display: none; }
+
+/* --- Présentation (mh-presentation) : texte resserré, titres en casse normale --- */
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) .p, .mh-edition :is(section.preface, section.conventions, section.commission, section.credits) p {
+  text-align: left !important; text-indent: 0 !important; margin: 0 0 .75em !important; line-height: 1.6 !important; hyphens: auto;
+}
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) .mh-pres-titre { text-transform: none !important; letter-spacing: normal !important; text-align: left !important; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) h1.mh-pres-titre { margin: 0 0 1rem !important; font-size: 1.75rem !important; color: #5f004d; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) h2.mh-pres-titre { margin: 1.75rem 0 .6rem !important; font-size: 1.3rem !important; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) h3.mh-pres-titre { margin: 1.25rem 0 .4rem !important; font-size: 1.1rem !important; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) section.level2, .mh-edition :is(section.preface, section.conventions, section.commission, section.credits) section.level3 { margin: 0 !important; padding: 0 !important; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) ul.mh-liste { margin: .1rem 0 .9rem !important; padding-left: 1.3rem !important; list-style: disc !important; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) ul.mh-liste > li { margin: 0 0 .35rem !important; line-height: 1.6; }
+.mh-edition :is(section.preface, section.conventions, section.commission, section.credits) .mh-credits-renvoi { margin-top: .25rem !important; }
+
+/* ==== 2026-12-03 — VERSION SIMPLE : les notices de personnes sont de vraies notes en pied de séance.
+   Les appels sont des liens .noteref, repris par le mécanisme de notes de Dots Vue. Les bulles restent masquées.
+   Frise des cartes retirée (la notice de carte reste en 2 colonnes). */
+.mh-edition .mh-pers > .mh-bulle { display: none !important; }
+.mh-edition .mh-pers.mh-tip { position: static; }
+.mh-edition a.mh-monument.mh-tip { cursor: pointer; text-decoration: none; }
+.mh-edition a.mh-monument.mh-tip:hover { text-decoration: underline; }
+.mh-edition span.mh-tip { cursor: auto; text-decoration: none; }
+.mh-edition .mh-frise { display: none; }
+/* ==== fin version simple ==== */
+
+/* Consultation des cartes et du tableau des départements. */
+.mh-edition .mh-carte-index .mh-carte-intro { text-indent: 1.3em; margin: .75rem 0 1.25rem; }
+.mh-edition .mh-plans { gap: 1.5rem; align-items: start; justify-content: start; text-align: left; }
+.mh-edition .mh-plan { width: min(100%, 508px); flex: 0 1 508px; max-width: 100%; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; }
+.mh-edition .mh-plan .mh-plan-img { width: 100%; max-width: 508px; height: auto; max-height: none; margin: 0; }
+.mh-edition .mh-plan figcaption { padding: .5rem 0 0; margin: 0; font: inherit; text-align: left; text-indent: 0; }
+.mh-edition .mh-apercu-departement { flex: 1 1 240px; min-width: 0; max-width: 28rem; }
+.mh-edition .mh-apercu-nom { font-weight: 600; margin: 0 0 .65rem; text-indent: 0; }
+.mh-edition .mh-apercu-carte img { display: block; max-width: 100%; max-height: 22rem; object-fit: contain; }
+.mh-edition .mh-apercu-index:not([hidden]) { display: inline-block; margin-top: .65rem; }
+.mh-edition .mh-apercu-departement [hidden] { display: none; }
+.mh-edition .mh-departements-liste, .mh-edition .mh-departements-regions { margin-top: 1.5rem; }
+.mh-edition :is(.mh-departements-liste, .mh-departements-regions) > summary { cursor: pointer; margin-bottom: .75rem; }
+.mh-edition .mh-departements-table { max-width: 100%; overflow-x: auto; }
+.mh-edition .mh-departements-table table { width: 100%; border-collapse: collapse; }
+.mh-edition .mh-departements-table :is(th, td) { padding: .55rem .7rem; border-bottom: 1px solid #e6dce3; text-align: left; white-space: normal; }
+.mh-edition .mh-departements-table th { background: #f4eff2; }
+.mh-edition .mh-departements-table a.mh-gaz-lien { color: #315ba7; border-bottom: 0; text-decoration: underline; text-underline-offset: .15em; }
+.mh-edition .mh-carte-modifications > section { margin: 2rem 0; }
+.mh-edition .mh-carte-modifications :is(h3, h4) { margin: 1.35rem 0 .5rem; text-align: left; }
+.mh-edition .mh-carte-modifications .mh-carte-figure { margin: 1rem 0; }
+.mh-edition .mh-carte-modifications .mh-carte-figure figcaption { max-width: 34rem; margin: .5rem 0 0; text-align: left; }
+.mh-edition .mh-carte-modifications .mh-carte-intertitre { font-weight: 600; text-indent: 0; }
+.mh-edition .mh-carte-modifications .mh-liste-date { background: transparent; border: 0; padding: 0; font: inherit; color: inherit; }
+.mh-edition .mh-titre-numero { font-variant-numeric: tabular-nums; margin-inline-end: .25em; }
+.mh-edition .note .mh-lien-enc { margin-inline-start: .25em; }
+.layout-grid-container:has(> .layout-main[collid="monumentshistoriques"]) .map-logo {
+  background: #fff; padding: .3rem; border-radius: .2rem;
+}
+@media (max-width: 650px) {
+  .mh-edition .mh-plan figcaption { font-size: .9rem; }
+  .mh-edition .mh-dep-filtre { flex-wrap: wrap; }
+  .mh-edition .mh-dep-filtre input { max-width: 100%; }
 }

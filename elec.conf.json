@@ -66,9 +66,10 @@
   },
 
   "aboutPageSettings": [
-    null,
-    null,
-    null
+    {
+      "tabName": "Présentation",
+      "compName": "apropos-elec"
+    }
   ],
 
   "collectionCustomCss": "elec",

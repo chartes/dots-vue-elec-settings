@@ -246,6 +246,7 @@ function stylesInventaire () {
     '#isd-resultats li a:hover{background:#f3edf2} #isd-resultats li a.courante{background:#5f004d;color:#fff}',
     '#isd-resultats li a .isd-res-n{font-weight:700} #isd-resultats li a .isd-res-date{color:#777}',
     '#isd-resultats li a.courante .isd-res-date{color:#eee}',
+    '@media(max-width:640px){#isd-resultats{top:auto;right:0;bottom:0;left:0;width:auto;max-height:65dvh;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -4px 18px rgba(0,0,0,.18)}#isd-resultats header{padding:.75rem 1rem}#isd-resultats header button{min-width:2.5rem;min-height:2.5rem}#isd-resultats .isd-res-corps{padding:.4rem .8rem max(.8rem,env(safe-area-inset-bottom))}}',
     '.isd-exports-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}',
     '.isd-exports-notice[hidden]{display:none}',
     '.isd-exports-notice span{margin-right:.2rem}',

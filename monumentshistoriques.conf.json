@@ -7,7 +7,7 @@
     },
     "pageHeader": {
       "collectionAltTitle": "Procès-verbaux de la Commission des monuments historiques (1848-1950)",
-      "aboutButtonText": "Présentation"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "Édition électronique des procès-verbaux de la Commission des monuments historiques, conservés à la Médiathèque de l'architecture et du patrimoine (série 0080/15). 102 années réparties en 11 décennies, 1 094 séances, 19 376 affaires, et une partie « Index » de 9 ressources."
@@ -33,14 +33,27 @@
     }
   },
   "footerSettings": {
-    "footerTitle": "Procès-verbaux de la Commission des monuments historiques",
+    "footerTitle": "Procès-verbaux de la Commission des monuments historiques (1848–1950)",
     "footerSubtitles": [
-      "Édition coproduite par",
-      "Médiathèque de l'architecture et du patrimoine — ministère de la Culture",
-      "École nationale des chartes",
-      "Édition scientifique : Jean-Daniel Pariset, conservateur général du patrimoine — contact : pvmh@orange.fr"
+      "Édition scientifique de Jean-Daniel Pariset",
+      "Médiathèque du patrimoine et de la photographie · École nationale des chartes"
     ],
-    "footerDescription": "Droits : ministère de la Culture et de la Communication / Médiathèque de l'architecture et du patrimoine, qui conserve les originaux (série 0080/15) ; École nationale des chartes. La source ne précise aucune licence."
+    "footerDescription": null,
+    "footerLogos": {
+      "map": {
+        "imgName": "logo-map.png",
+        "alt": "Médiathèque du patrimoine et de la photographie",
+        "href": "https://mediatheque-patrimoine.culture.gouv.fr/",
+        "maxWidth": "7rem",
+        "order": 0
+      }
+    },
+    "footerAboutLinks": [
+      {
+        "label": "Citer l’édition",
+        "tab": "citation"
+      }
+    ]
   },
   "tableOfContentsSettings": {
     "tableOfContentDepth": 4,
@@ -59,9 +72,20 @@
     "displayLeftToc": true,
     "leftTocFragmentIsDocument": false
   },
-  "aboutPageSettings": [],
+  "aboutPageSettings": [
+    {
+      "tabName": "Crédits",
+      "compName": "about1"
+    },
+    {
+      "tabName": "Citer l'édition",
+      "compName": "about2",
+      "id": "citation"
+    }
+  ],
   "collectionCustomCss": "monumentshistoriques",
-  "collectionCustomJs": "elec",
+  "collectionCustomFonts": "monumentshistoriques",
+  "collectionCustomJs": "monumentshistoriques",
   "customRoutes": [
     {
       "name": "Search",
@@ -218,5 +242,10 @@
   "excludeMetadata": {
     "onlyDeclared": true,
     "fields": []
+  },
+  "documentAboutSections": {
+    "mh-presentation": {
+      "credits": "about1"
+    }
   }
 }

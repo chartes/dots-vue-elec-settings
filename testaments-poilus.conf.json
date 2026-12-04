@@ -8,7 +8,7 @@
     "pageHeader": {
       "collectionBannerImg": "banner_testaments-poilus.jpg",
       "collectionAltTitle": "Testaments de guerre de Poilus parisiens (1914-1918)",
-      "aboutButtonText": "Le projet"
+      "aboutButtonText": "À propos"
     },
     "descriptionSection": {
       "collectionDescription": "",
@@ -44,14 +44,30 @@
       "lieu",
       "partie",
       "sous-partie",
-      "section",
-      "Accueil",
-      "Crédits"
+      "section"
     ],
     "displayTopToc": true,
     "displayLeftToc": true
   },
   "aboutPageSettings": [
+    {
+      "tabName": "Accueil",
+      "id": "accueil",
+      "compName": "Paratexte",
+      "contentRef": "homePageAbstract"
+    },
+    {
+      "tabName": "Choix éditoriaux",
+      "id": "choix-editoriaux",
+      "compName": "Paratexte",
+      "contentRef": "projet-partie-1"
+    },
+    {
+      "tabName": "Choix techniques",
+      "id": "choix-techniques",
+      "compName": "Paratexte",
+      "contentRef": "projet-partie-2"
+    },
     {
       "tabName": "Crédits",
       "compName": "about1"
@@ -115,5 +131,16 @@
   "excludeMetadata": {
     "onlyDeclared": true,
     "fields": []
+  },
+  "documentAboutSections": {
+    "testaments-poilus-edition": {
+      "homePageAbstract": "accueil",
+      "projet": "choix-editoriaux",
+      "projet-partie-1": "choix-editoriaux",
+      "projet-partie-2": "choix-techniques"
+    }
+  },
+  "documentStartSections": {
+    "testaments-poilus-edition": "introduction"
   }
 }

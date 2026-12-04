@@ -7,7 +7,7 @@
     "pageHeader": {
       "collectionAltTitle": "L'Obituaire du Saint-Mont (1406)",
       "aboutButtonText": "À propos",
-      "aboutButtonState": true
+      "aboutOpenState": true
     },
     "descriptionSection": {
       "collectionDescription": "",

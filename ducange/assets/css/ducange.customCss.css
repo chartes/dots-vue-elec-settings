@@ -20,20 +20,20 @@ a:hover {
 	text-decoration:none;
 	color:#000 !important;
 }
-/* article */
+/* article, sans cadre : les icônes d'image (pb) se placent dans sa marge gauche, contre le texte */
 .entry {
+	position:relative;
 	margin-top:1em;
 	margin-bottom:2em;
+	padding:0 0 0 32px;
 	font-size:13px;
 	color:#333333;
-	padding: 0.5ex 0.5ex 0.7ex 0.5ex;
-	border:solid 1px #DDDDDD;
 }
-
-
-/* faire respirer le texte de l'article dans son cadre */
+:where(.entry) > * {
+	margin-left:0;
+}
 .entry .text {
-	padding:2em;
+	padding:0;
 }
 div.dictScrap {
 	margin:1em 0 1em 0;
@@ -64,7 +64,7 @@ blockquote .note {
 	font-style:italic;
 }
 
-.entry_bibl, div.rights, .dictScrap_bibl {
+div.rights, .dictScrap_bibl {
 	font-size:11px;
 	font-family:Arial, sans-serif;
 	line-height:110%;
@@ -91,19 +91,37 @@ a.next {
 	background-repeat:no-repeat;
 	padding:1px 20px 1px 5px;
 }
-/* ligne bibliographique en tête d'article, largeur max */
+/* référence de l'article (« pour citer »), en tête : un encart discret */
 .entry_bibl {
-	background:#E2DED0;
-	padding: 2px 2px 2px 3em;
-	min-height:31px;
+	margin:0 0 2em;
+	padding:0.9em 1.1em;
+	border-left:3px solid var(--fill-color);
+	border-radius:0 6px 6px 0;
+	background:#f6f3f5;
+	font-family:var(--font-secondary), Arial, sans-serif;
+	font-size:14px;
+	line-height:1.5;
+	color:#5b5b5b;
 }
-/* écrans étroits : sans le retrait de html.css (.entry > * : 2em) ni celui de la ligne bibliographique */
-@media screen and (max-width: 1023px) {
-	:where(.entry) > * {
-		margin-left:0;
+.entry_bibl::before {
+	content:"Pour citer cet article";
+	display:block;
+	margin-bottom:0.3em;
+	font-size:11px;
+	font-weight:600;
+	letter-spacing:0.08em;
+	text-transform:uppercase;
+	color:var(--fill-color);
+}
+/* écrans étroits : l'icône d'image plus petite, le texte au plus près */
+@media screen and (max-width: 768px) {
+	.entry {
+		padding-left:22px;
 	}
-	.entry_bibl {
-		padding-left:2px;
+	/* la zone de texte sans ses marges latérales : celles de #article suffisent */
+	.document-views .text-view {
+		padding-left:0 !important;
+		padding-right:0 !important;
 	}
 }
 /* largeur des liens précédent/suivant */
@@ -111,17 +129,25 @@ td.prev, td.next {
 	width:20ex;
 }
 .entry_bibl a {
+	display:block;
+	margin-top:0.4em;
+	color:var(--fill-color);
 	text-decoration:none;
-	color:#808080;
+	word-break:break-all;
 	border:none;
 }
-
+.entry_bibl a:hover {
+	text-decoration:underline;
+}
 .entry_bibl i {
-	color:#808080;
+	color:inherit;
+}
+.entry_bibl .title {
+	font-size:inherit;
 }
 .entry_bibl b {
-	font-size:13px;
-	letter-spacing:1px;
+	font-weight:600;
+	color:#333333;
 }
 
 /* indication biliographique en cours d'article, aligné à droite */
@@ -129,7 +155,6 @@ div.dictScrap_bibl {
 	padding:0;
 	margin:0;
 	line-height:100%;
-	margin-right:-4.3ex;
 	text-align:right;
 
 }

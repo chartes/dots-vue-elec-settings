@@ -403,3 +403,29 @@ if (!window.isdExports) {
     }
   }, true)
 }
+
+// Ouvrir directement le contenu des ressources éditoriales de Saint-Denis.
+const entreesSaintDenis = new Map([
+  ['saint-denis-site', 'sd-les-textes--accueil'],
+  ['actes-haut-moyen-age', 'sd-actes-haut-moyen-age'],
+  ['cartulaire-blanc-actes', 'sd-les-textes--cartulaire-blanc--parcourir--table-des-actes'],
+  ['cartulaire-blanc-images', 'sd-les-images--images-cb'],
+  ['inventaire-introduction', 'sd-les-textes--inventaire--introduction'],
+])
+const routeurSaintDenis = document.querySelector('#app')?.__vue_app__?.config?.globalProperties?.$router
+if (routeurSaintDenis) {
+  function entreeSaintDenis (route) {
+    if (route.name !== 'Document' || route.params.collId !== 'cartulaires') return
+    const id = route.params.id
+    if (id === 'saint-denis-site' && route.query.refId === 'sd-actes-haut-moyen-age') {
+      return { name: route.name, params: { ...route.params, id: 'actes-haut-moyen-age' }, query: route.query, hash: route.hash, replace: true }
+    }
+    const refId = entreesSaintDenis.get(id)
+    if (refId && !route.query.refId) {
+      return { name: route.name, params: route.params, query: { ...route.query, refId }, hash: route.hash, replace: true }
+    }
+  }
+  routeurSaintDenis.beforeEach(entreeSaintDenis)
+  const entree = entreeSaintDenis(routeurSaintDenis.currentRoute.value)
+  if (entree) routeurSaintDenis.replace(entree)
+}

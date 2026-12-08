@@ -84,7 +84,9 @@
 }
 .document-area #article .tp-page-facs-lien:hover .tp-page-img { transform: scale(1.06); }
 
-/* --- B2. Transcription = feuille (colonne centrée, fond papier, date et signature à droite, filet de page) ;
+/* --- B2. Transcription comme sur l'ancien site ÉLEC (2026-12-08, Maxime : « abandonner le style lettre ») : texte simple,
+   justifié, dans la police du site ; repères de page « [Première page] » en italique, crochets en romain ; date, signature et
+   post-scriptum décalés de 3 em (centrés sur l'original) ou 6 em (à droite) ; énumérations une par ligne.
    Édition = rendu hteiml, repère en ligne. Vignettes masquées ; espace des sauts de ligne (tp-lb-sp). --- */
 .document-area #article article.testament .tp-page-facs-lien { display: none; }
 .document-area #article .tp-lb-sp::before { content: " "; }
@@ -94,36 +96,27 @@
 .document-area #article .surplus::after { content: "›"; }
 .document-area #article article.testament .tp-pb.tp-pb-facs { display: block; margin: 1em 0; }
 .document-area #article article.testament .tp-mode-ed:checked ~ * .tp-pb.tp-pb-facs { display: inline; margin: 0 .25em; }
-/* [collid] #main : passe devant « .body > .div:last-child { padding-bottom: 0; border-bottom: none } » */
-[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div {
-  max-width: 38rem; margin: 1.5rem auto 2rem; padding: 2.2rem 2.8rem 2.4rem;
-  background: #fffdf8; border: 1px solid #e7e0d5; box-shadow: 0 .3rem 1.2rem rgba(45, 37, 36, .08);
-  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.04rem; line-height: 1.75; color: #2a2421;
-}
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div.envelope { max-width: 30rem; }
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div p { margin: .35rem 0; }
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div .dateline { text-align: right; margin: 0 0 1.2rem; }
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div .signed { text-align: right; margin: 1.4rem 0 0; }
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div ul { margin: .4rem 0; }
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .metamark,
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .editorialComment {
-  font-family: var(--font-primary, "Roboto"), Arial, sans-serif; font-size: .8rem; font-style: italic; color: #8a817a;
-}
-.document-area #article article.testament > .tp-mode-tr:checked ~ section.body .editorialComment { display: block; text-align: center; margin: .3rem 0 .8rem; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div { margin: 0 0 1.8rem; padding: 0; background: none; border: 0; box-shadow: none; line-height: 1.5; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div p { text-align: justify; text-indent: 0; margin: .4rem 0; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div h1.head.will { font-size: 110%; font-weight: normal; line-height: 1.4; margin: .8rem 0 .6rem; text-align: left; color: inherit !important; }  /* passe devant « .document-views #article h1 » (violet !important) */
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body > section.div h1.head.will.centered { margin-left: 3em; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body :is(.dateline, .signed, .signature, .postscript) { display: block; text-align: left; margin: .4rem 0; font-size: inherit; font-style: normal; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body :is(.dateline, .signed, .signature, .postscript):is(.centered, .centred) { margin-left: 3em; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body :is(.dateline, .signed, .signature, .postscript).right { margin-left: 6em; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body .signed .signature { margin: 0; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body .addrLine { display: block; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body ul.none { list-style: none; margin: .4rem 0; padding: 0; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body ul.none > li { display: block; margin: 0; padding: 0; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body :is(.metamark, .editorialComment) { font-family: inherit; font-size: inherit; font-style: italic; color: inherit; }
+[collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body .editorialComment { display: block; margin: .3rem 0; }
 .document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb {
-  display: flex; align-items: center; gap: .8rem; margin: 1.6rem 0 1rem;
-  font: 400 .7rem/1 var(--font-primary, "Roboto"), Arial, sans-serif; font-style: normal;
-  letter-spacing: .1em; text-transform: uppercase; color: #a39a92;
+  display: block; margin: 1em 0; font: inherit; font-style: italic; letter-spacing: 0; text-transform: none; color: inherit;
 }
-.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb::before,
-.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb::after {
-  content: ""; flex: 1; border-top: 1px dashed #d9d1c6;
-}
-.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::before,
-.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::after { content: none; }
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::before { content: "["; font-style: normal; }
+.document-area #article article.testament .tp-mode-tr:checked ~ * .tp-pb .tp-pb-lib::after { content: "]"; font-style: normal; }
 .document-area #article article.testament .tp-mode-tr:checked ~ * section.div > .tp-pb:first-child { margin-top: 0; }
 @media (max-width: 760px) {
-  .document-area #article article.testament > .tp-mode-tr:checked ~ section.body > section.div { padding: 1.4rem 1.1rem; }
+  [collid="testaments-poilus"] .document-area #main #article article.testament > .tp-mode-tr:checked ~ section.body :is(.dateline, .signed, .signature, .postscript):is(.centered, .centred, .right) { margin-left: 1.5em; }
 }
 
 /* --- C. En-tête de notice (header.recordMetadata) : numéro du testament centré au-dessus
@@ -777,6 +770,15 @@
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
+/* 2026-12-08 (Maxime) : un mot souligné par l'auteur du testament ne doit pas ressembler à un lien. Liens : pointillé de
+   couleur ; soulignement de l'auteur (hi rend="underlined") : trait continu sombre. */
+[collid="testaments-poilus"] #article a[href]:not(.pb):not(.noteref):not(.noteback):not(.bookmark) {
+  text-decoration: underline dotted; text-underline-offset: .2em;
+}
+[collid="testaments-poilus"] #article :is(.underlined, .supUnderlined) {
+  text-decoration: underline solid #222; text-decoration-thickness: 1px; text-underline-offset: .15em;
+}
+[collid="testaments-poilus"] #article .doubleUnderlined { text-decoration: underline double #222; }
 /* ==== fin bloc liens ==== */
 
 /* Forme rétablie par l'éditeur soulignée en pointillé */

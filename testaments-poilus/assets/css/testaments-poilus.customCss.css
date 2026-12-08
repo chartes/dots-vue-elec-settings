@@ -57,18 +57,10 @@
 .document-area #article .tp-pb::after { content: "]"; font-style: normal; }
 .document-area #article .tp-mode-tr:checked ~ * .tp-pb { display: block; margin: 1em 0; }
 
-/* --- 3. Apparat en bulle au survol ---------- */
-.document-area #article .tp-app-anchor { position: relative; cursor: help; }
-.document-area #article .tp-app-call { color: #97add1; font-weight: normal; text-decoration: none; }
-.document-area #article .tp-app-note {
-  display: none; position: absolute; left: 0; top: 1.5em; z-index: 30;
-  box-sizing: border-box; width: 24rem; max-width: 72vw; padding: 3px 6px;
-  border: 1px solid #4a4a4a; background: #e8e8e8; color: #000;
-  font-size: .78rem; font-style: normal; line-height: normal; text-align: left;
-}
-.document-area #article .tp-app-anchor:hover > .tp-app-note,
-.document-area #article .tp-app-anchor:focus > .tp-app-note,
-.document-area #article .tp-app-anchor:focus-within > .tp-app-note { display: block; }
+/* --- 3. Apparat et notes : 2026-12-08, comme dans les autres éditions (appel lettré ou numéroté,
+   liste en bas de page : blocs communs plus bas) ; apparat en Transcription, notes en Édition. ---------- */
+/* mention marginale écrite sur le testament (<add><note>) : texte de la source, en italique */
+.document-area #article .tp-marge { font-style: italic; font-size: .92em; color: #4a4a4a; }
 
 
 

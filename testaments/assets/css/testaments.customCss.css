@@ -1,19 +1,7 @@
-/* Testaments enregistrés au Parlement de Paris sous le règne de Charles VI — feuille en blocs (2026-11-03),
-   sur le gabarit des autres corpus (modèles : Arbrissel, Du Bourg, chroniques latines).
-   PART 1  Schéma de couleurs de la collection (variables)
-   PART 2  Historique ÉLEC : thème Diple / ENC du site d'origine, limité à la zone de texte
-   PART 3  Blocs hteiml génériques : notes de bas de page, apparat critique, bibliographie
-   PART 4  Propre au projet : titres, cartouche des testaments, registre (tableau filtrable)
-   PART 5  Mécanismes communs dots-vue : tableau filtrable, arrivée sur une ancre, page de titre, titres, liens
-   Les parties 3 et 5 sont des blocs communs à tous les corpus : ne pas en changer les règles ici. Les
-   règles propres au corpus (partie 4) sont imbriquées sous un seul préfixe (2026-11-04). */
+/* Testaments du Parlement de Paris — 1. couleurs ; 2. thème ÉLEC ; 3. blocs hteiml communs (notes, apparat, bibliographie) ;
+   4. propre au projet (titres, cartouche, registre) ; 5. mécanismes communs dots-vue. Ne pas modifier les blocs 3 et 5 ici. */
 
-/*=============================================================
- PART 1
- Updating the css color schema for:
-  - the collection testaments
-  - its children (unless otherwise specified)
- =============================================================*/
+/* PART 1 — Couleurs de la collection (variables) */
 
 /* Using css variables */
 :root {
@@ -28,15 +16,11 @@
   --link-color: #315ba7;         /* liens du texte ; boutons et contours de saisie du registre */
   --highlight-color: #fbeeb8;    /* surlignage de la cible d'un lien interne (ligne du registre, arrivée sur une ancre) */
 
-  /* Les gris neutres (texte du cover, filets, crochet de lemme, repères de page, zébrage du registre)
-     restent en dur dans les règles : ils ne font pas partie du schéma de couleurs de la collection.
-     La puce violette de la partie 2 est une image SVG : elle ne peut pas lire une variable. */
+  /* Les gris neutres (cover, filets, lemme, repères de page, zébrage du registre) restent en dur ;
+   la puce violette (image SVG) ne peut pas lire une variable. */
 }
 
-/*=============================================================
- PART 2
- HISTORIQUE ÉLEC (diple_html.css, enc.css)
- =============================================================*/
+/* PART 2 — Thème ÉLEC (diple_html.css, enc.css), limité à la zone de texte */
 
 #main #article {
   /* Thème Diple de l'ÉLEC : paragraphes espacés, sans alinéa (hteiml les colle et les met en retrait) ;
@@ -47,20 +31,15 @@
   ul {
     list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='6'%3E%3Crect width='7' height='6' fill='%235f004d'/%3E%3C/svg%3E");
   }
-  /* Ancres de section (« § ») : discrètes, comme sur ÉLEC. */
+  /* Ancres de section (« § ») discrètes. */
   a.bookmark { color: #ccc; border-bottom: none; }
   a.bookmark:hover { color: var(--fill-color); }
 }
 
-/*=============================================================
- PART 3
- BLOCS HTEIML GÉNÉRIQUES
- =============================================================*/
+/* PART 3 — Blocs hteiml génériques */
 
-/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+/* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml), commun aux corpus :
+   régler un écart dans le bloc propre au projet. ==== */
 .document-views #article .footnotes::before {
   content: "";
   display: block;
@@ -69,19 +48,16 @@
   margin-bottom: 1em;
   background: #e4e4e4;
 }
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (retrait .5ex de html.css passé dans la marge) ;
+   texte des notes aligné, avec ou sans signe de citation. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;
   padding-bottom: 0;
   padding-left: 1.3em;
 }
-/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em, à .76 em du filet,
-   calée à gauche (« a » commence là où commence « 1. »), même police, en violet partout (le bloc
-   liens passait les lettres en bleu). 2026-11-05, repris des Testaments (Maxime : « a b c en violet
-   partout, alignés avec le 1 des notes, les notes en violet »). */
+/* Numéros des notes et lettres de l'apparat dans une même colonne de 1,6 em à .76 em du filet,
+   calée à gauche, même police, en violet. */
 .document-views #article .footnotes :is(aside, div).note { position: relative; }
 .document-views #article .footnotes :is(aside, div).note a.noteback {
   position: absolute;
@@ -104,14 +80,12 @@
 }
 /* ==== fin bloc notes ==== */
 
-/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a un apparat (modèle : chroniques
-   latines, 2026-10-14). Même mise en page que les notes : trait vertical au même endroit,
-   lettre calée à droite juste avant, comme les numéros 1, 2, 3. */
+/* ==== BLOC APPARAT CRITIQUE (p.apparatus de hteiml), commun aux corpus : même mise en page que les notes,
+   trait vertical au même endroit, lettre calée juste avant comme les numéros. ==== */
 .document-views #article .footnotes p.apparatus {
   margin-bottom: 1.25rem;
   padding: 0;
-  background: none;   /* 2026-11-05 : sans le fond gris de html.css (hteiml), comme les notes */
+  background: none;   /* sans le fond gris de html.css (hteiml) */
   line-height: 1.55;
 }
 .document-views #article .footnotes .apparatus * ::after { content: " "; }
@@ -127,7 +101,7 @@
 .document-views #article .footnotes .apparatus span.note > a {
   position: absolute;
   right: calc(100% + .76em);
-  font-size: 1em;   /* 2026-11-13 : même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
+  font-size: 1em;   /* même corps que les numéros des notes (hteiml : a.noteback 85 %), sinon la colonne glisse */
   color: var(--fill-color);
   font-weight: 700;
   text-decoration: none;
@@ -141,12 +115,8 @@
 .document-views #article .footnotes .apparatus .wit { font-family: inherit; }
 /* ==== fin bloc apparat ==== */
 
-/* ==== BLOC BIBLIOGRAPHIE (2026-10-15, module bibliographie.xsl) ====
-   Allure de la page « Références » des chroniques latines (rubrique repliable « Titre (N) »,
-   une ligne par référence entre deux filets, l'année en gris à droite, auteurs en petites
-   capitales), avec les espacements et les tailles de hteiml : le titre de rubrique est un
-   vrai intertitre (h2, h3 dans une sous-rubrique) que hteiml met en forme comme ailleurs ;
-   la référence a la taille et l'interligne d'un paragraphe. */
+/* ==== BLOC BIBLIOGRAPHIE (bibliographie.xsl) : rubriques repliables « Titre (N) », une référence par ligne entre deux filets,
+   année grise à droite, auteurs en petites capitales ; tailles et interlignes de hteiml. ==== */
 .document-views #article .biblio { margin: 0 0 1.2rem; }
 .document-views #article details.biblio > summary {
   display: block;
@@ -195,7 +165,7 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-/* Auteur : comme les auteurs de la page « Références » (petites capitales, sans gras) */
+/* Auteur : petites capitales, sans gras */
 .document-views #article li.bibl .author {
   font-variant: small-caps;
   font-weight: normal;
@@ -212,18 +182,12 @@
 }
 /* ==== fin bloc bibliographie ==== */
 
-/*=============================================================
- PART 4
- PROPRE AU PROJET
- =============================================================*/
+/* PART 4 — Propre au projet */
 
 [collid="testaments"] #main #article {
 
-  /* ---- Titres et espacements des pages de texte (2026-10-19, modèle : Montferrand) ----
-     Tailles de hteiml en gras ; environ 17 px entre un titre et son texte : sans le retrait de hteiml
-     au-dessus du h1 ni celui des sections imbriquées (1 rem / 1,25 rem qui s'additionnent), h2-h4 en
-     interligne normal (h2 : deux fois la taille du texte). Les blancs ne sont resserrés que hors des
-     testaments (pas de header.front). */
+  /* ---- Titres et espacements des pages de texte : tailles de hteiml en gras, environ 17 px entre titre et texte ;
+   blancs resserrés hors des testaments seulement (pas de header.front). ---- */
   h1.head { font-size: 160%; font-weight: 900; line-height: 115%; margin: 0 0 .75em; padding-top: 0; }
   h2.head { font-size: 140%; }
   h3.head { font-size: 130%; }
@@ -233,9 +197,8 @@
     section.div { padding: 0; }
   }
 
-  /* ---- En-tête d'un testament (header.front, testaments.xsl) sur le modèle de l'en-tête d'acte des
-     cartulaires (2026-11-03) : cadre pointillé prune, numéro puis titre et date centrés, témoins en petit
-     avec le sigle en gras ; même blanc entre les blocs. ---- */
+  /* ---- En-tête d'un testament (header.front, testaments.xsl) : cadre pointillé prune, numéro puis titre et date centrés,
+   témoins en petit avec le sigle en gras. ---- */
   header.front {
     --acte-blanc: 1.5rem;
     position: relative;
@@ -261,8 +224,7 @@
       font-size: 1.35em;
       line-height: 1.3;
       text-align: center;
-      /* le « § » de hteiml (caché jusqu'au survol, 33 px) comptait dans le centrage : nom décalé de
-         21 px à gauche. Hors du flux, il reste juste après le nom. */
+      /* le « § » de hteiml (caché jusqu'au survol) hors du flux, juste après le nom, sans compter dans le centrage */
       a.bookmark { position: absolute; }
     }
     /* date : centrée juste en dessous, puis un blanc */
@@ -288,39 +250,31 @@
     font-weight: 600;
   }
 
-  /* ---- Repères de page de l'édition Tuetey (« {p. 27} ») dans la marge de GAUCHE, comme Poitou
-     (html.css de hteiml les met à droite : float: right; margin-right: -4.5em). ---- */
+  /* ---- Repères de page de l'édition Tuetey (« {p. 27} ») dans la marge de gauche (hteiml les met à droite). ---- */
   :is(a, span).pb { float: left; margin-right: 0; margin-left: -4.5em; }
-  /* dans une liste (legs énumérés), le retrait de la liste les ramenait dans la colonne de texte :
-     placés par rapport au testament, à la même marge que les autres */
+  /* dans une liste (legs énumérés) : placés par rapport au testament, à la même marge que les autres */
   article.text { position: relative; }
   li a.pb { position: absolute; left: -4.5em; margin: 0; float: none; }
-  /* dans l'en-tête, hors du cadre et hors du flux, comme les cartulaires (en ligne, il décalait le
-     numéro et le titre centrés) */
+  /* dans l'en-tête, hors du cadre et hors du flux, pour ne pas décaler le numéro et le titre centrés */
   header.front a.pb { position: absolute; left: auto; right: calc(100% + 1.3rem); margin: 0; float: none; white-space: nowrap; }
 
-  /* hteiml ferme chaque section du corps par un filet plein et 3 em de blanc (.body > .div) : la
-     dernière, juste avant l'apparat, n'en a pas besoin (le pied de page a déjà son filet court). */
+  /* Pas de filet ni de blanc de fin de section (.body > .div de hteiml) sur la dernière section avant l'apparat. */
   .body > .div:last-child { border-bottom: none; padding-bottom: 0; }
-  /* Titre d'un acte (« [A. Testament, 9 août 1394.] ») : intertitre gris, comme sur l'ÉLEC. */
+  /* Titre d'un acte (« [A. Testament, 9 août 1394.] ») : intertitre gris. */
   section:is(.testament, .codicille) > h3.head { font-weight: 600; }
 
-  /* ---- Retouches de relecture (2026-11-04) ---- */
-  /* Notice du testateur (div.argument) : alignée sur le cadre comme l'analyse des cartulaires
-     (hteiml lui donnait 100 px de retrait à gauche). */
+  /* Notice du testateur (div.argument) : alignée sur le cadre, sans le retrait de 100 px de hteiml. */
   header.front > .argument { margin-left: 0; }
-  /* Blancs entre la fin du texte, l'apparat, les notes et le pied de page, sur les cartulaires :
-     82 px du texte au filet (le bas du corps en ajoutait 20) ; 20 px de l'apparat aux notes (le
-     « p { margin: 1em 0 } » du bloc 2 l'emportait sur le bloc apparat) ; rien sous la dernière note. */
+  /* Blancs entre la fin du texte, l'apparat, les notes et le pied de page : 82 px du texte au filet,
+   20 px de l'apparat aux notes, rien sous la dernière note. */
   .body { padding-bottom: 0; }
   .body .div:last-child > .signed:last-child { margin-bottom: 1em; }   /* signature finale : 32 px chez hteiml */
   .footnotes p.apparatus:not(:last-child) { margin-bottom: 1.25rem; }
   .footnotes, .footnotes > :last-child { margin-bottom: 0; }
-  /* Apparat : lettres en violet, comme les numéros de note (le bloc liens les passait en bleu). */
+  /* Apparat : lettres en violet, comme les numéros de note. */
   .footnotes .apparatus span.note > a { color: var(--fill-color) !important; }
-  /* Numéros de note alignés sur les lettres de l'apparat : même police, même taille, même calage
-     à droite du filet (ils étaient en sans-serif 11,7 px et finissaient 5,5 px plus à droite). */
-  /* Même rythme que l'apparat : interligne 1,25 et .3em entre deux notes (12 px auparavant). */
+  /* Numéros de note alignés sur les lettres de l'apparat : même police, même taille, même calage à droite du filet. */
+  /* Même rythme que l'apparat : interligne 1,25 et .3em entre deux notes. */
   .footnotes :is(aside, div).note { position: relative; margin-bottom: .3em; line-height: 1.25; }
   .footnotes :is(aside, div).note a.noteback {
     position: absolute;
@@ -330,8 +284,7 @@
     font-size: 1em;
     line-height: inherit;
   }
-  /* Lettres et numéros dans une même colonne de 1,6 em calée à gauche : « a » commence là où
-     commence « 1. » (calés à droite, la lettre étroite partait 5 px plus loin que le numéro). */
+  /* Lettres et numéros dans une même colonne de 1,6 em calée à gauche : « a » commence là où commence « 1. ». */
   .footnotes :is(.apparatus span.note > a, :is(aside, div).note a.noteback) {
     width: 1.6em;
     text-align: left;
@@ -348,8 +301,8 @@
   }
 }
 
-/* Titre court du corpus dans la barre du haut : tel qu'écrit (« Testaments du Parlement ») — dots-vue
-   met une capitale à chaque mot ; sur téléphone, plus petit pour ne pas passer sous le bouton du menu. */
+/* Titre court du corpus dans la barre du haut, tel qu'écrit (sans capitale à chaque mot) ;
+   plus petit sur téléphone pour ne pas passer sous le bouton du menu. */
 .layout-navbar .level-left > span > a.level-item-external { text-transform: none; }
 @media (max-width: 760px) {
   .layout-navbar nav .level-left > span > a.level-item-external:nth-child(n) {   /* passe devant :nth-child(2) de dots-vue */
@@ -360,12 +313,8 @@
   }
 }
 
-/* ==========================================================================
-   Registre : tableau triable et filtrable (2026-11-03)
-   Le HTML vient de testaments.xsl (module commun tableau-filtrable.xsl : classes tf-*,
-   table.ts-tableau). Reprise des règles de Du Bourg (.dub-tableau). Le comportement
-   (tri, filtres, CSV, renvois) est dans le script générique elec.customJs.js.
-   ========================================================================== */
+/* ==== Registre : tableau triable et filtrable (testaments.xsl, module tableau-filtrable.xsl : tf-*, table.ts-tableau) ;
+   tri, filtres, CSV et renvois dans elec.customJs.js. ==== */
 
 #main #article {
   /* dots-vue met les tableaux en display:block + overflow-x:scroll : on rend à la table
@@ -498,8 +447,7 @@
       width: 4.6rem;
       min-width: 0;
     }
-    /* Années (2026-11-04) : dans une colonne de 107 px, chaque champ ne faisait que 41 px dont les
-       flèches du champ numérique, et « 1394 » était coupé. Sans les flèches, quatre chiffres tiennent. */
+    /* Années : sans les flèches du champ numérique, pour que quatre chiffres tiennent dans la colonne. */
     .tf-intervalle input[type="number"] {
       flex: 0 0 auto;
       width: calc(4ch + 1rem);
@@ -541,24 +489,10 @@
   .tf-effacer[hidden] { display: none; }
 }
 
-/*=============================================================
- PART 5
- MÉCANISMES COMMUNS DOTS-VUE
- =============================================================*/
+/* PART 5 — Mécanismes communs dots-vue */
 
-/* ==== Tableau filtrable : texte des cellules et petit écran (2026-10-13 ; 2026-10-14) ====
-   Bloc commun à tous les tableaux tf-* (module tableau-filtrable.xsl), identique dans la
-   CSS de chaque corpus qui en a. Deux ids en tête de sélecteur : il l'emporte sur les
-   règles propres au corpus.
-   - Paragraphes dans une cellule : ni justifiés ni en retrait (une colonne étroite
-     justifiée ouvre de grands blancs entre les mots).
-   - Petit écran, sur le modèle de la recherche des cartulaires (dev.chartes.psl.eu/elec/
-     cartulaires/search) : les en-têtes de tri forment une rangée de boutons de même
-     largeur, l'indicateur au-dessus du nom, entre deux filets ; chaque ligne devient un
-     bloc de valeurs empilées, sans cadre ni libellé, séparé du suivant par un filet.
-     Les filtres (que la recherche n'a pas) s'empilent, chacun avec son libellé.
-   - Champs de saisie à 16px sur écran tactile : en dessous, Safari iOS zoome la page
-     à la saisie et ne dézoome pas. */
+/* ==== Tableau filtrable (tf-*, tableau-filtrable.xsl), commun aux corpus : deux ids en tête pour l'emporter ; cellules ni justifiées
+   ni en retrait ; petit écran : tris en boutons, lignes en blocs empilés, filtres empilés, champs à 16px (zoom iOS). ==== */
 #main #article .tf-cadre td p {
   margin: 0;
   text-align: left;
@@ -692,14 +626,8 @@
 }
 /* ==== fin tableau filtrable ==== */
 
-/* ==== Arrivée sur une ancre (bloc commun 2026-10-15, revu le 2026-10-29, identique dans tous les corpus) ====
-   Élément visé par l'URL quand on vient d'un lien du texte (note, renvoi, ligne de tableau,
-   entrée d'index…) : jaune 1,8 s puis fondu jusqu'à 3 s. La classe cible-arrivee est posée par
-   le bloc « Arrivée sur une ancre » du JS générique (elec.customJs.js), qui place aussi la cible
-   sous ce qui reste collé en haut ; il ne la pose pas sur un titre, ni quand on vient du sommaire
-   ou que le sommaire est ouvert (les deux dernières règles en sont le garde-fou). Une ligne de
-   tableau : on anime aussi ses cellules (leur fond, zébré, masquerait celui de la ligne) ; un
-   details : son résumé. */
+/* ==== Arrivée sur une ancre : .cible-arrivee (posée par elec.customJs.js) en jaune 1,8 s puis fondu jusqu'à 3 s ;
+   rien sur un titre ni sommaire ouvert. Ligne de tableau : ses cellules ; details : son résumé. ==== */
 @keyframes elec-cible {
   0%, 60% { background-color: var(--highlight-color); }
   100%    { background-color: transparent; }
@@ -718,8 +646,7 @@
 .toc-aside-is-opened #main #article details.cible-arrivee > summary { animation: none; outline: none; }
 /* ==== fin arrivée sur une ancre ==== */
 
-/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert
-   sans refId) : même bloc que Montferrand, les chroniques latines, Du Bourg et Arbrissel. */
+/* Page de titre (transform/teiHeader2html.xsl, servie par /cover quand le document est ouvert sans refId). */
 #main #article .titlestmt {
   max-width: 42rem;
   margin: 0 auto;
@@ -749,24 +676,21 @@
   margin-top: 0.5rem;
 }
 
-/* ==== BLOC TITRES (2026-10-27) : couleur des titres, identique dans chaque corpus (modèle : Du Bourg).
-   h1 en violet, h2 à h6 en gris. Seule la couleur est fixée (pas les tailles ni les marges, propres
-   à chaque corpus). !important : la norme passe devant les couleurs de titre des corpus. ==== */
+/* ==== BLOC TITRES : couleur seule (h1 violet, h2 à h6 gris), commune aux corpus ;
+   !important pour passer devant les couleurs de titre des corpus. ==== */
 .document-views #article h1 { color: var(--fill-color) !important; }
 .document-views #article :is(h2, h3, h4, h5, h6) { color: var(--heading-color) !important; }
 /* ==== fin bloc titres ==== */
 
-/* ==== BLOC LIENS (2026-10-27) : couleur des liens et des numéros de note, identique dans chaque corpus
-   Liens en bleu (#315ba7), numéros de note en violet (modèle : Du Bourg) ; restent à part : repères de page (a.pb),
-   appels de note (pastille de dots-vue, a.noteref), marque-pages (a.bookmark) et noms liés à l'index
-   (a.persName, a.placeName, a.rs), qui gardent la couleur que leur donne le corpus. ==== */
+/* ==== BLOC LIENS : liens en bleu (#315ba7), numéros de note en violet ; à part : a.pb, a.noteref, a.bookmark
+   et noms liés à l'index (a.persName, a.placeName, a.rs). ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: var(--link-color) !important; }
 .document-views #article .footnotes a.noteback { color: var(--fill-color) !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
 /* ==== fin bloc liens ==== */
 
-/* 2026-11-17 (Maxime : « ça aide à la lecture ») : interligne du texte, comme Actes royaux du Poitou. */
+/* Interligne du texte. */
 #main #article {
   line-height: 28px;
 }

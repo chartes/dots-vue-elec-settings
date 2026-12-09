@@ -64,7 +64,7 @@ img.sd-graphic[src$="/LL1157_pagedouze_extrait.jpg"] { content: url("../images/L
   margin: 0 !important;
 }
 
-/* 2026-12-09 : logo Biblissima à côté de la cote d'un manuscrit témoin (cartulaires.xsl, a.cartu-biblissima). */
+/* Logo Biblissima après la cote d'un manuscrit témoin (a.cartu-biblissima de cartulaires.xsl). */
 #article a.cartu-biblissima { display: inline-block; width: .55em; height: 1.1em; margin-left: .4em; vertical-align: -.15em;
   background: url("../images/biblissima-temoin.png") center / contain no-repeat; text-decoration: none; border: 0; }
 #article a.cartu-biblissima:hover, #article a.cartu-biblissima:focus { opacity: .7; }

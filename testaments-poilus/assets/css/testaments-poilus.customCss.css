@@ -57,8 +57,8 @@
 .document-area #article .tp-pb::after { content: "]"; font-style: normal; }
 .document-area #article .tp-mode-tr:checked ~ * .tp-pb { display: block; margin: 1em 0; }
 
-/* --- 3. Apparat et notes : 2026-12-08, comme dans les autres éditions (appel lettré ou numéroté,
-   liste en bas de page : blocs communs plus bas) ; apparat en Transcription, notes en Édition. ---------- */
+/* --- 3. Apparat et notes : appel lettré ou numéroté, liste en bas de page ;
+   apparat en Transcription, notes en Édition. --- */
 /* mention marginale écrite sur le testament (<add><note>) : texte de la source, en italique */
 .document-area #article .tp-marge { font-style: italic; font-size: .92em; color: #4a4a4a; }
 
@@ -84,10 +84,8 @@
 }
 .document-area #article .tp-page-facs-lien:hover .tp-page-img { transform: scale(1.06); }
 
-/* --- B2. Transcription comme sur l'ancien site ÉLEC (2026-12-08, Maxime : « abandonner le style lettre ») : texte simple,
-   justifié, dans la police du site ; repères de page « [Première page] » en italique, crochets en romain ; date, signature et
-   post-scriptum décalés de 3 em (centrés sur l'original) ou 6 em (à droite) ; énumérations une par ligne.
-   Édition = rendu hteiml, repère en ligne. Vignettes masquées ; espace des sauts de ligne (tp-lb-sp). --- */
+/* --- B2. Transcription : texte simple justifié ; repères de page en italique ; date, signature et post-scriptum
+   décalés de 3 em ou 6 em ; énumérations une par ligne. Vignettes masquées. --- */
 .document-area #article article.testament .tp-page-facs-lien { display: none; }
 .document-area #article .tp-lb-sp::before { content: " "; }
 .document-area #article .tp-sp::before { content: " "; }
@@ -253,8 +251,7 @@
 
 /* 4. PROPRE AU PROJET */
 
-/* Index : intitulés de groupe dans le sommaire, avant la lettre A de chaque index (refId=testateurs-A / lieux-A).
-   À supprimer si le refsDecl déclare les unités parentes « Index des testateurs » / « Index des lieux de décès ». */
+/* Index : intitulés de groupe dans le sommaire, avant la lettre A de chaque index (refId=testateurs-A / lieux-A). */
 .toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=testateurs-A"])::before,
 .toc-area-aside #toc-tree > li:has(> .container > a.toc-title[data-href$="refId=lieux-A"])::before {
   /* DoTS-vue pose float: left sur les ::before des <li> du sommaire : float: none met l'intitulé
@@ -770,8 +767,7 @@
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* repères de page de l'imprimé (a.pb : « {p. 01} ») : gris discret, dans chaque corpus */
 .document-views #article a.pb { color: #8a8a8a !important; }
-/* 2026-12-08 (Maxime) : un mot souligné par l'auteur du testament ne doit pas ressembler à un lien. Liens : pointillé de
-   couleur ; soulignement de l'auteur (hi rend="underlined") : trait continu sombre. */
+/* Liens : pointillé de couleur ; mot souligné par l'auteur (hi rend="underlined") : trait continu sombre. */
 [collid="testaments-poilus"] #article a[href]:not(.pb):not(.noteref):not(.noteback):not(.bookmark) {
   text-decoration: underline dotted; text-underline-offset: .2em;
 }

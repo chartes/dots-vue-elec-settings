@@ -145,9 +145,11 @@ function lireEad (src) {
 }
 async function exporterEad (b) {
   const id = b.getAttribute('data-ead-id')
-  const libelle = b.textContent
+  const estIcone = Boolean(b.querySelector('svg'))
+  const libelle = estIcone ? '' : b.textContent
   b.disabled = true
-  b.textContent = 'EAD…'
+  if (estIcone) b.style.opacity = '0.5'
+  else b.textContent = 'Téléchargement EAD…'
   try {
     const doc = await lireEad(b.getAttribute('data-ead-src'))
     const c = Array.from(doc.getElementsByTagNameNS(EAD_NS, 'c')).find(x => x.getAttribute('id') === id)
@@ -174,13 +176,14 @@ async function exporterEad (b) {
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(a.href), 10000)
-    b.textContent = libelle
+    if (!estIcone) b.textContent = libelle
   } catch (e) {
-    b.textContent = libelle
+    if (!estIcone) b.textContent = libelle
     b.title = 'Export EAD impossible : ' + e.message
     console.warn('[cartulaires] export EAD', id, e)
   } finally {
     b.disabled = false
+    if (estIcone) b.style.opacity = ''
   }
 }
 
@@ -213,12 +216,15 @@ function stylesInventaire () {
     '#isd-resultats li a .isd-res-n{font-weight:700} #isd-resultats li a .isd-res-date{color:#777}',
     '#isd-resultats li a.courante .isd-res-date{color:#eee}',
     '@media(max-width:640px){#isd-resultats{top:auto;right:0;bottom:0;left:0;width:auto;max-height:65dvh;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -4px 18px rgba(0,0,0,.18)}#isd-resultats header{padding:.75rem 1rem}#isd-resultats header button{min-width:2.5rem;min-height:2.5rem}#isd-resultats .isd-res-corps{padding:.4rem .8rem max(.8rem,env(safe-area-inset-bottom))}}',
-    '.isd-exports-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}',
-    '.isd-exports-notice[hidden]{display:none}',
-    '.isd-exports-notice span{margin-right:.2rem}',
-    '.isd-exports-notice :is(button,a){padding:.1rem .5rem;font-size:.8rem;line-height:1.4;color:#5f004d;background:#fff;',
-    'border:1px solid #c9bfc6;border-radius:3px;cursor:pointer;text-decoration:none}',
-    '.isd-exports-notice :is(button,a):hover{background:#f3edf2;border-color:#5f004d}'
+    'tr.isd-exports-ligne[hidden]{display:none}',
+    'tr.isd-exports-ligne td{vertical-align:middle}',
+    'tr.isd-exports-ligne .title{font-family:var(--font-primary),sans-serif;font-size:var(--font-toc-metadata-size);font-weight:normal;font-style:normal;color:#4a4a4a;text-indent:0;margin-bottom:0}',
+    'tr.isd-exports-ligne .isd-exports-lien{font:inherit;color:#4a4a4a;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:none;word-break:break-word}',
+    'tr.isd-exports-ligne .isd-exports-lien:hover{color:#000;border-bottom:1px dotted #000}',
+    'tr.isd-exports-ligne figure{margin:0;padding:0;border:0;background:transparent}',
+    'tr.isd-exports-ligne .isd-exports-icone{display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;background:none;cursor:pointer;vertical-align:middle;text-decoration:none}',
+    'tr.isd-exports-ligne .isd-exports-icone svg{display:block;height:32px;width:auto}',
+    '@media screen and (max-width:640px){tr.isd-exports-ligne .isd-exports-icone svg{height:24px}}'
   ].join('')
   document.head.append(s)
 }
@@ -347,42 +353,107 @@ if (!window.isdTermes) {
   aLAffichage('article.isd-notice', a => surlignerTerme(a, true))
 }
 
-// 4. Ligne « Exports » du panneau « Notice » de dots-vue : EAD et PDF de la notice affichée (blocs 1 et 2),
-//    puis EAD du tome entier ; la notice visée est lue dans l'adresse au moment du clic.
+// 4. Ligne « Exports » du panneau « Notice » de dots-vue : EAD du tome entier, puis EAD et PDF de la notice affichée
+//    (blocs 1 et 2), mis en forme comme les rangées TEI et HTML (lien/action à gauche, icône 32 px à droite).
 const RE_ISD = /^ISD-vol\d$/
+const SVG_EAD = '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+  '<path fill="#E9E9E0" d="M36.985,0H7.963C7.155,0,6.5,0.655,6.5,1.926V55c0,0.345,0.655,1,1.463,1h40.074c0.808,0,1.463-0.655,1.463-1V12.978c0-0.696-0.093-0.92-0.257-1.085L37.607,0.257C37.442,0.093,37.218,0,36.985,0z"/>' +
+  '<polygon fill="#D9D7CA" points="37.5,0.151 37.5,12 49.349,12"/>' +
+  '<path fill="#5F004D" d="M48.037,56H7.963C7.155,56,6.5,55.345,6.5,54.537V39h43v15.537C49.5,55.345,48.845,56,48.037,56z"/>' +
+  '<path fill="#5F004D" d="M23.207,16.293c-0.391-0.391-1.023-0.391-1.414,0l-6,6c-0.391,0.391-0.391,1.023,0,1.414l6,6c0.195,0.195,0.451,0.293,0.707,0.293s0.512-0.098,0.707-0.293c0.391-0.391,0.391-1.023,0-1.414L17.914,23l5.293-5.293C23.598,17.316,23.598,16.684,23.207,16.293z"/>' +
+  '<path fill="#5F004D" d="M41.207,22.293l-6-6c-0.391-0.391-1.023-0.391-1.414,0s-0.391,1.023,0,1.414L39.086,23l-5.293,5.293c-0.391,0.391-0.391,1.023,0,1.414C33.988,29.902,34.244,30,34.5,30s0.512-0.098,0.707-0.293l6-6C41.598,23.316,41.598,22.684,41.207,22.293z"/>' +
+  '<text x="28" y="52.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.5">EAD</text>' +
+  '</svg>'
+const SVG_PDF = '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+  '<path fill="#E9E9E0" d="M36.985,0H7.963C7.155,0,6.5,0.655,6.5,1.926V55c0,0.345,0.655,1,1.463,1h40.074c0.808,0,1.463-0.655,1.463-1V12.978c0-0.696-0.093-0.92-0.257-1.085L37.607,0.257C37.442,0.093,37.218,0,36.985,0z"/>' +
+  '<polygon fill="#D9D7CA" points="37.5,0.151 37.5,12 49.349,12"/>' +
+  '<path fill="#CC4B4C" d="M19.514,33.324c-0.348,0-0.682-0.113-0.967-0.326c-1.041-0.781-1.181-1.65-1.115-2.242c0.182-1.628,2.195-3.332,5.985-5.068c1.504-3.296,2.935-7.357,3.788-10.75c-0.998-2.172-1.968-4.99-1.261-6.643c0.248-0.579,0.557-1.023,1.134-1.215c0.228-0.076,0.804-0.172,1.016-0.172c0.504,0,0.947,0.649,1.261,1.049c0.295,0.376,0.964,1.173-0.373,6.802c1.348,2.784,3.258,5.62,5.088,7.562c1.311-0.237,2.439-0.358,3.358-0.358c1.566,0,2.515,0.365,2.902,1.117c0.32,0.622,0.189,1.349-0.39,2.16c-0.557,0.779-1.325,1.191-2.22,1.191c-1.216,0-2.632-0.768-4.211-2.285c-2.837,0.593-6.15,1.651-8.828,2.822c-0.836,1.774-1.637,3.203-2.383,4.251C21.273,32.654,20.389,33.324,19.514,33.324z M22.176,28.198c-2.137,1.201-3.008,2.188-3.071,2.744c-0.01,0.092-0.037,0.334,0.431,0.692C19.685,31.587,20.555,31.19,22.176,28.198z M35.813,23.756c0.815,0.627,1.014,0.944,1.547,0.944c0.234,0,0.901-0.01,1.21-0.441c0.149-0.209,0.207-0.343,0.23-0.415c-0.123-0.065-0.286-0.197-1.175-0.197C37.12,23.648,36.485,23.67,35.813,23.756z M28.343,17.174c-0.715,2.474-1.659,5.145-2.674,7.564c2.09-0.811,4.362-1.519,6.496-2.02C30.815,21.15,29.466,19.192,28.343,17.174z M27.736,8.712c-0.098,0.033-1.33,1.757,0.096,3.216C28.781,9.813,27.779,8.698,27.736,8.712z"/>' +
+  '<path fill="#CC4B4C" d="M48.037,56H7.963C7.155,56,6.5,55.345,6.5,54.537V39h43v15.537C49.5,55.345,48.845,56,48.037,56z"/>' +
+  '<path fill="#FFFFFF" d="M17.385,53h-1.641V42.924h2.898c0.428,0,0.852,0.068,1.271,0.205c0.419,0.137,0.795,0.342,1.128,0.615c0.333,0.273,0.602,0.604,0.807,0.991s0.308,0.822,0.308,1.306c0,0.511-0.087,0.973-0.26,1.388c-0.173,0.415-0.415,0.764-0.725,1.046c-0.31,0.282-0.684,0.501-1.121,0.656s-0.921,0.232-1.449,0.232h-1.217V53z M17.385,44.168v3.992h1.504c0.2,0,0.398-0.034,0.595-0.103c0.196-0.068,0.376-0.18,0.54-0.335c0.164-0.155,0.296-0.371,0.396-0.649c0.1-0.278,0.15-0.622,0.15-1.032c0-0.164-0.023-0.354-0.068-0.567c-0.046-0.214-0.139-0.419-0.28-0.615c-0.142-0.196-0.34-0.36-0.595-0.492c-0.255-0.132-0.593-0.198-1.012-0.198H17.385z"/>' +
+  '<path fill="#FFFFFF" d="M32.219,47.682c0,0.829-0.089,1.538-0.267,2.126s-0.403,1.08-0.677,1.477s-0.581,0.709-0.923,0.937s-0.672,0.398-0.991,0.513c-0.319,0.114-0.611,0.187-0.875,0.219C28.222,52.984,28.026,53,27.898,53h-3.814V42.924h3.035c0.848,0,1.593,0.135,2.235,0.403s1.176,0.627,1.6,1.073s0.74,0.955,0.95,1.524C32.114,46.494,32.219,47.08,32.219,47.682z M27.352,51.797c1.112,0,1.914-0.355,2.406-1.066s0.738-1.741,0.738-3.09c0-0.419-0.05-0.834-0.15-1.244c-0.101-0.41-0.294-0.781-0.581-1.114s-0.677-0.602-1.169-0.807s-1.13-0.308-1.914-0.308h-0.957v7.629H27.352z"/>' +
+  '<path fill="#FFFFFF" d="M36.266,44.168v3.172h4.211v1.121h-4.211V53h-1.668V42.924H40.9v1.244H36.266z"/>' +
+  '</svg>'
 function poserExports (tr) {
   const cle = tr.querySelector('.metadata-key')
   const ressource = ressourceCourante()
   if (!cle || espaces(cle.textContent) !== 'Exports' || !RE_ISD.test(ressource || '')) return
-  // ajoute deux rangées après les N rangées du <td rowspan="N"> du libellé et allonge le rowspan d'autant
+  // ajoute nos rangées après les N rangées du <td rowspan="N"> du libellé et allonge le rowspan d'autant
   const cellule = cle.closest('td')
   const n = parseInt(cellule.getAttribute('rowspan') || '1', 10)
   let derniere = tr
   for (let i = 1; i < n && derniere.nextElementSibling; i++) derniere = derniere.nextElementSibling
   if (derniere.nextElementSibling?.classList.contains('isd-exports-ligne')) return
   stylesInventaire()
-  const rangee = contenu => {
+  const rangee = (contenu, icone, extraClasse) => {
     const r = document.createElement('tr')
-    r.className = tr.className + ' isd-exports-ligne'
+    r.className = tr.className + ' isd-exports-ligne' + (extraClasse ? ' ' + extraClasse : '')
     const v = document.createElement('td')
-    v.append(contenu)
-    r.append(v, document.createElement('td'))
+    const s = document.createElement('span')
+    s.className = 'title'
+    s.append(contenu)
+    v.append(s)
+    const c = document.createElement('td')
+    const box = document.createElement('div')
+    box.className = 'is-flex is-align-items-center is-justify-content-flex-end'
+    box.style.gap = '4px'
+    const fig = document.createElement('figure')
+    fig.className = 'image level-left'
+    fig.append(icone)
+    box.append(fig)
+    c.append(box)
+    r.append(v, c)
     return r
   }
   const src = 'https://raw.githubusercontent.com/chartes/saint-denis/migration/ead/' + ressource + '.xml'
-  const notice = document.createElement('div')
-  notice.className = 'isd-exports-notice isd-exports-unite'
-  notice.innerHTML = '<span>Notice affichée :</span>' +
-    '<button type="button" class="elec-ead" title="Télécharger cette notice en EAD (reconstitution de l’EAD de l’ancien site)">EAD</button>' +
-    '<button type="button" class="elec-pdf" title="Obtenir cette notice en PDF">PDF</button>'
-  notice.querySelector('.elec-ead').dataset.eadSrc = src
-  notice.hidden = !refIdCourant()
-  const tome = document.createElement('div')
-  tome.className = 'isd-exports-notice isd-exports-tome'
-  tome.innerHTML = '<span>Tome entier :</span><a target="_blank" rel="noopener" title="EAD du tome (reconstitution de l’EAD de l’ancien site)">EAD</a>'
-  tome.querySelector('a').href = src
-  const lignes = [rangee(notice), rangee(tome)]
-  if (notice.hidden) lignes[0].hidden = true
+  // 1. Tome entier (EAD) : URL directe + icône EAD à droite, comme TEI et HTML
+  const titreTome = 'EAD du tome entier (reconstitution de l’EAD de l’ancien site)'
+  const lienTome = document.createElement('a')
+  lienTome.className = 'isd-exports-lien'
+  lienTome.href = src
+  lienTome.target = '_blank'
+  lienTome.rel = 'noopener'
+  lienTome.title = titreTome
+  lienTome.textContent = src
+  const iconeTome = document.createElement('a')
+  iconeTome.className = 'isd-exports-icone'
+  iconeTome.href = src
+  iconeTome.target = '_blank'
+  iconeTome.rel = 'noopener'
+  iconeTome.title = titreTome
+  iconeTome.setAttribute('aria-label', titreTome)
+  iconeTome.innerHTML = SVG_EAD
+  const rTome = rangee(lienTome, iconeTome, 'isd-exports-tome')
+  // 2. Notice affichée (EAD et PDF) : boutons discrets + icônes à droite
+  const sansNotice = !refIdCourant()
+  const boutonAction = (cls, texte, titre, estIcone, svg) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = cls + ' ' + (estIcone ? 'isd-exports-icone' : 'isd-exports-lien')
+    b.title = titre
+    if (cls === 'elec-ead') b.dataset.eadSrc = src
+    if (estIcone) {
+      b.setAttribute('aria-label', titre)
+      b.innerHTML = svg
+    } else {
+      b.textContent = texte
+    }
+    return b
+  }
+  const titreEad = 'Télécharger cette notice en EAD (reconstitution de l’EAD de l’ancien site)'
+  const rEad = rangee(
+    boutonAction('elec-ead', 'Notice affichée (EAD)', titreEad, false),
+    boutonAction('elec-ead', '', titreEad, true, SVG_EAD),
+    'isd-exports-unite'
+  )
+  const titrePdf = 'Obtenir cette notice en PDF'
+  const rPdf = rangee(
+    boutonAction('elec-pdf', 'Notice affichée (PDF)', titrePdf, false),
+    boutonAction('elec-pdf', '', titrePdf, true, SVG_PDF),
+    'isd-exports-unite'
+  )
+  rEad.hidden = sansNotice
+  rPdf.hidden = sansNotice
+  const lignes = [rTome, rEad, rPdf]
   derniere.after(...lignes)
   cellule.setAttribute('rowspan', String(n + lignes.filter(l => !l.hidden).length))
 }
@@ -428,4 +499,24 @@ if (routeurSaintDenis) {
   routeurSaintDenis.beforeEach(entreeSaintDenis)
   const entree = entreeSaintDenis(routeurSaintDenis.currentRoute.value)
   if (entree) routeurSaintDenis.replace(entree)
+}
+
+// 5. Pictogramme d'un témoin (aside.pb-component dans li.witness ou span.witness : image de la page de la copie ou de
+//    l'édition) : au bout de la ligne du témoin, dans le flux, et non dans la marge où dots-vue range les sauts de page
+//    (deux témoins d'une même ligne s'y superposaient). La règle de la CSS de collection ne l'atteint pas : elle est
+//    confinée sous @scope … to (.dots-ui), et le pictogramme est un .dots-ui. Injecté une fois, sans @scope.
+if (!document.getElementById('cartu-temoins-hors-scope')) {
+  const t = '[collid="cartulaires"] #main #article :is(li, span).witness > aside.pb-component'
+  const s = document.createElement('style')
+  s.id = 'cartu-temoins-hors-scope'
+  s.textContent = [
+    `${t}{display:inline-block;float:none;position:static;left:auto;margin:0 0 0 .4em;vertical-align:middle;line-height:0;text-indent:0}`,
+    `${t} .pb{position:static;display:inline-block;width:auto;padding:0;margin:0}`,
+    `${t} .pb-label,${t} .pb-label-text{display:none}`,
+    `${t} .pb-thumbnail-parent{position:relative;display:inline-block;width:16px;height:20px;margin:0;background-position:center;background-size:contain;filter:brightness(.45)}`,
+    `${t} .pb-thumbnail-parent img,${t} .pb-thumbnail{position:absolute;inset:0;width:100%;height:100%;max-width:none;cursor:pointer}`,
+    `${t} .pb-thumbnail-parent img{opacity:0}`,
+    `${t}:hover .pb-thumbnail-parent{filter:none}`
+  ].join('')
+  document.head.append(s)
 }

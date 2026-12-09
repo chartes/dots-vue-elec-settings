@@ -1266,6 +1266,13 @@ span.note-inline {
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice { margin: 1.1rem 0; padding: .8rem 1rem; border-left: 3px solid #d8d2c8; background: #fcfbfa; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: .15rem .9rem; margin: .4rem 0; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs dt { color: #555; font-size: .9rem; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > .sd-pb.sd-pb-iiif {
+  display: flex; align-items: center; justify-content: flex-start; gap: .35rem; width: 100%; margin: .2rem 0 .4rem;
+}
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > .sd-pb.sd-pb-iiif .sd-folio-libelle { text-decoration: none; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-cb-reference { display: flex; align-items: center; justify-content: flex-start; gap: .35rem; width: 100%; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-cb-reference-label { color: inherit; text-decoration: none; }
+:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-cb-reference-vignettes { display: inline-flex; align-items: center; gap: .35rem; flex: 0 0 auto; }
 @media (max-width: 600px) {
   :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-champs {
     grid-template-columns: minmax(0, 1fr);
@@ -1279,8 +1286,8 @@ span.note-inline {
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice .large { font-style: italic; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice dfn.term { font-style: normal; }
 /* En tête de notice, liens « Image de l'acte » et « Édition de l'acte » (p.isd-acte-liens), en haut à droite ;
-   masqués à l'impression. */
-:is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice { position: relative; }
+   masqués à l'impression. Note : .isd-notice reste en position: static afin que la vignette (.pb-component)
+   se cale sur la marge gauche de .text-view comme dans les autres documents. */
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens { float: right; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .3rem .8rem; text-indent: 0; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a {
   padding: .1rem .5rem; font-size: .8rem; line-height: 1.4; color: #5f004d; background: #fff;

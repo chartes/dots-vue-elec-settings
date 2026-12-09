@@ -2475,7 +2475,7 @@ article.mh-edition .mh-index > :last-child { margin-bottom: 0; padding-bottom: 0
 .mh-edition a.mh-monument.mh-tip { cursor: pointer; text-decoration: none; }
 .mh-edition a.mh-monument.mh-tip:hover { text-decoration: underline; }
 .mh-edition span.mh-tip { cursor: auto; text-decoration: none; }
-.mh-edition .mh-frise { display: none; }
+/* 2026-12-07 : frise des cartes rétablie (page « departements » comme sur :5176). */
 /* ==== fin version simple ==== */
 
 /* Consultation des cartes et du tableau des départements. */

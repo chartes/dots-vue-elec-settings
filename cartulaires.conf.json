@@ -139,6 +139,24 @@
   "searchConfig": {
     "target": "fragment",
     "include": { "citeTypes": ["partie", "acte"] },
+    "countLabel": { "singular": "passage", "plural": "passages" },
+    "columns": [
+      {
+        "key": "resource",
+        "label": "Document",
+        "width": "3fr"
+      },
+      {
+        "key": "dublinCore.title",
+        "label": "Titre",
+        "width": "1fr"
+      },
+      {
+        "key": "dublinCore.date",
+        "label": "Date",
+        "type": "date"
+      }
+    ],
     "facets": [
       {
         "key": "dublinCore.creator",
@@ -213,24 +231,6 @@
       {
         "key": "extensions.temporalCoverage",
         "enabled": false
-      }
-    ],
-    "countLabel": { "singular": "passage", "plural": "passages" },
-    "columns": [
-      {
-        "key": "resource",
-        "label": "Document",
-        "width": "3fr"
-      },
-      {
-        "key": "dublinCore.title",
-        "label": "Titre",
-        "width": "1fr"
-      },
-      {
-        "key": "dublinCore.date",
-        "label": "Date",
-        "type": "date"
       }
     ]
   }

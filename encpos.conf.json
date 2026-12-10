@@ -109,6 +109,7 @@
   "searchConfig": {
     "target": "resource",
     "defaultSort": "corpus_order",
+    "columns": "listSection",
     "facets": [
       {
         "key": "collections",
@@ -187,7 +188,6 @@
         "key": "extensions.temporalCoverage",
         "enabled": false
       }
-    ],
-    "columns": "listSection"
+    ]
   }
 }

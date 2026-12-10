@@ -9,21 +9,6 @@
       "html",
       "body",
       ":root"
-    ],
-    "facsimiles": [
-      {
-        "selector": "a.pb[href*='iiif']",
-        "image": {
-          "attribute": "href"
-        }
-      },
-      {
-        "selector": ".lg figure",
-        "image": {
-          "selector": "a img",
-          "attribute": "src"
-        }
-      }
     ]
   },
   "excludeCollectionIds": ["corpus", "bfm", "theater", "ENCPOS"],

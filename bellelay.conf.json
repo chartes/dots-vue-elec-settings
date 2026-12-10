@@ -10,29 +10,10 @@
       "html",
       "body",
       ":root"
-    ],
-    "facsimiles": [
-      {
-        "selector": "a.pb.bl-ec-vue",
-        "image": {
-          "attribute": "href"
-        }
-      },
-      {
-        "selector": "a.pb[href*='iiif']",
-        "image": {
-          "attribute": "href"
-        }
-      },
-      {
-        "selector": ".lg figure",
-        "image": {
-          "selector": "a img",
-          "attribute": "src"
-        }
-      }
     ]
   },
+  "facsimileCanvases": "text",
+  "facsimileAnnotations": true,
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Bellelay"

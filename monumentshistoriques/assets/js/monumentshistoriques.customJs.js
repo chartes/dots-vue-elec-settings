@@ -112,6 +112,7 @@ import './carte-departements.js'
   }
 
   const passe = () => {
+    if (!document.querySelector('.mh-edition')) return
     document.querySelectorAll('.mh-edition .mh-carte-notice img:not(.mh-compare img)').forEach(vraieSource)
     document.querySelectorAll('.mh-edition figure.mh-carte-figure[data-mh-precedente]:not([data-mh-pret])').forEach(comparateur)
     document.querySelectorAll('.mh-edition section.mh-carte-index:not([data-mh-pret])').forEach(filtreDepartements)

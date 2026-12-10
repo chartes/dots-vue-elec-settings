@@ -111,3 +111,10 @@ img[src$="/images/monumentshistoriques/france_1919.png"] { content: url("../imag
 img[src$="/images/monumentshistoriques/france_1947.png"] { content: url("../images/france_1947.png"); }
 img[src$="/images/monumentshistoriques/france_2000.png"] { content: url("../images/france_2000.png"); }
 img[src$="/images/monumentshistoriques/tarn_et_garonne_1790.png"] { content: url("../images/tarn_et_garonne_1790.png"); }
+
+/* Pied de page : logo MAP sur pastille blanche (hors de @scope de customCss, comme bellelay.customFonts.css). */
+.footer img.footer-logo.map-logo {
+  background: #fff;
+  padding: .3rem;
+  border-radius: .2rem;
+}

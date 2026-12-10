@@ -69,6 +69,7 @@ function preparerCartes () {
     dimensions.disconnect()
     cartes.delete(plan)
   }
+  if (!document.querySelector('.mh-edition')) return
   document.querySelectorAll('.mh-carte-index .mh-plan').forEach(plan => {
     if (!cartes.has(plan)) cartes.set(plan, activerCarte(plan))
   })

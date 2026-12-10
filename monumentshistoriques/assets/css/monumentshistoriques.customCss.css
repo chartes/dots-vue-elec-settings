@@ -503,6 +503,85 @@
 
 /* ---- 6. Cartes historiques et départements (mh-cartes) ------------------- */
 
+/* Frise chronologique des cartes */
+.mh-edition .mh-frise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0 0 .9rem;
+  border-bottom: 1px solid #e3dbe1;
+}
+.mh-edition .mh-frise-annees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mh-edition .mh-frise-annees li { margin: 0; padding: 0; list-style: none; }
+.mh-edition a.mh-frise-an {
+  display: inline-block;
+  padding: .2rem .68rem;
+  border: 1px solid rgba(95, 0, 77, .35);
+  border-radius: 999px;
+  color: #5f004d !important;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.mh-edition a.mh-frise-an:hover { background: rgba(95, 0, 77, .07); }
+.mh-edition a.mh-frise-an.mh-frise-courant {
+  background: #5f004d;
+  border-color: #5f004d;
+  color: #fff !important;
+  font-weight: 600;
+}
+.mh-edition .mh-frise-autres { display: flex; gap: 1rem; font-size: .9rem; }
+.mh-edition .mh-frise-autres a { color: #5f004d !important; }
+.mh-edition .mh-frise-autres a.mh-frise-courant { font-weight: 600; text-decoration: none; }
+
+/* Bascule carte Départements (96) / Régions (22) */
+.mh-edition .mh-plans-bascule {
+  display: inline-flex;
+  gap: .35rem;
+  margin: 0 0 1rem;
+  padding: .22rem;
+  border: 1px solid #d8ccd4;
+  border-radius: 999px;
+  background: #f8f5f7;
+}
+.mh-edition .mh-plans-onglet {
+  padding: .28rem .85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5f004d;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mh-edition .mh-plans-onglet:hover { background: rgba(95, 0, 77, .08); }
+.mh-edition .mh-plans-onglet--actif {
+  background: #5f004d;
+  color: #fff;
+  font-weight: 600;
+}
+.mh-edition .mh-plans-onglet--actif:hover { background: #5f004d; }
+.mh-edition .mh-plan[hidden] { display: none !important; }
+.mh-edition .mh-apercu-details {
+  margin: 0 0 .65rem;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #4a4348;
+  text-indent: 0;
+}
+
 .mh-edition .mh-carte-notice > .mh-h-carte {
   margin: 0 0 1rem;
   font-size: 1.5rem;
@@ -894,6 +973,110 @@
   text-align: right;
   font-style: italic;
   color: #4a4348;
+}
+
+/* Lien d'index actuellement prévisualisé dans le panneau latéral */
+.mh-edition .mh-index a.mh-index-lien--actif {
+  background: #f3e3ef;
+  color: #5f004d !important;
+  border-radius: 2px;
+  padding: 0 .2rem;
+}
+
+/* Panneau d'aperçu latéral des séances dans les index */
+aside.mh-apercu-seance {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  width: min(46vw, 44rem);
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #d8ccd4;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, .14);
+}
+aside.mh-apercu-seance[hidden] { display: none; }
+aside.mh-apercu-seance .mh-apercu-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  background: #f8f5f7;
+  border-bottom: 1px solid #e3dbe1;
+  flex-shrink: 0;
+}
+aside.mh-apercu-seance .mh-apercu-tete-info { min-width: 0; }
+aside.mh-apercu-seance .mh-apercu-etiquette {
+  display: block;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #7a6b75;
+  line-height: 1.2;
+}
+aside.mh-apercu-seance .mh-apercu-titre {
+  display: block;
+  font-size: .95rem;
+  color: #2b2b2b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+aside.mh-apercu-seance .mh-apercu-actions {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-shrink: 0;
+}
+aside.mh-apercu-seance .mh-apercu-ouvrir {
+  padding: .28rem .7rem;
+  border: 1px solid rgba(95, 0, 77, .4);
+  border-radius: 4px;
+  color: #5f004d !important;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+aside.mh-apercu-seance .mh-apercu-ouvrir:hover { background: rgba(95, 0, 77, .08); }
+aside.mh-apercu-seance .mh-apercu-fermer {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4a4348;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+aside.mh-apercu-seance .mh-apercu-fermer:hover { background: rgba(0, 0, 0, .06); }
+aside.mh-apercu-seance .mh-apercu-corps {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.2rem 1.6rem 2rem 2.2rem;
+  line-height: 1.6;
+}
+aside.mh-apercu-seance .mh-apercu-corps .mh-pb {
+  position: static;
+  margin-right: .35rem;
+}
+aside.mh-apercu-seance .mh-apercu-etat {
+  color: #63585f;
+  font-style: italic;
+}
+aside.mh-apercu-seance .mh-apercu-cible {
+  background: #fbeeb8;
+  border-radius: 3px;
+  padding: .15rem .35rem;
+  box-shadow: -3px 0 0 #5f004d;
+}
+@media (max-width: 900px) {
+  aside.mh-apercu-seance { width: 100vw; }
 }
 
 /* ---- 8. Responsive et impression ----------------------------------------- */

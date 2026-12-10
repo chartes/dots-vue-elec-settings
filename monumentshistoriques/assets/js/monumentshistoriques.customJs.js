@@ -121,3 +121,134 @@ import './carte-departements.js'
   new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
 })()
 
+// 2026-12-10 — PANNEAU D'APERÇU LATÉRAL DANS LES INDEX (successeur moderne du #prev historique).
+// Un clic sur un renvoi de séance (a.mh-index-lien vers mh-pv?refId=...) ouvre la séance dans un panneau
+// latéral à droite sans quitter l'index, défile jusqu'à l'affaire citée et la surligne. Un bouton permet
+// d'ouvrir la séance en pleine page ; Ctrl/Cmd/clic milieu conservent la navigation native.
+;(() => {
+  if (window.mhApercuSeance) return
+  window.mhApercuSeance = true
+
+  const dtsBase = () => (import.meta.env.VITE_APP_DTS_ENDPOINT_URL || '/api/dts').replace(/\/+$/, '')
+  const cache = new Map()
+  let panneau = null
+  let lienActif = null
+  let reqId = 0
+
+  function fermer () {
+    if (panneau) {
+      panneau.hidden = true
+      document.documentElement.classList.remove('mh-apercu-ouvert')
+    }
+    if (lienActif) {
+      lienActif.classList.remove('mh-index-lien--actif')
+      lienActif = null
+    }
+  }
+
+  function creerPanneau () {
+    if (panneau && panneau.isConnected) return panneau
+    panneau = document.createElement('aside')
+    panneau.className = 'mh-apercu-seance'
+    panneau.setAttribute('aria-label', 'Aperçu de la séance')
+    panneau.hidden = true
+    panneau.innerHTML =
+      '<div class="mh-apercu-tete">' +
+        '<div class="mh-apercu-tete-info">' +
+          '<span class="mh-apercu-etiquette">Aperçu de la séance</span>' +
+          '<strong class="mh-apercu-titre"></strong>' +
+        '</div>' +
+        '<div class="mh-apercu-actions">' +
+          '<a class="mh-apercu-ouvrir" href="#">Ouvrir la séance ↗</a>' +
+          '<button type="button" class="mh-apercu-fermer" aria-label="Fermer l’aperçu">×</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mh-apercu-corps mh-edition"></div>'
+    panneau.querySelector('.mh-apercu-fermer').addEventListener('click', fermer)
+    document.body.append(panneau)
+    return panneau
+  }
+
+  function cibleDans (corps, ancre) {
+    if (!ancre) return null
+    const id = decodeURIComponent(ancre)
+    let el = corps.querySelector(`[id="${CSS.escape(id)}"]`)
+    if (!el) return null
+    // Ancre vide (<span class="mh-anchor">) en tête de paragraphe ou d'affaire : remonter au bloc porteur
+    const vide = !el.textContent.replace(/[\s\u200b-\u200d\u00a0]/g, '')
+    if (vide && el.parentElement) el = el.parentElement
+    return el
+  }
+
+  async function chargerSeance (ref) {
+    if (cache.has(ref)) return cache.get(ref)
+    const url = `${dtsBase()}/document?resource=mh-pv&ref=${encodeURIComponent(ref)}&mediaType=html`
+    const resp = await fetch(url)
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+    const html = await resp.text()
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const contenu = doc.querySelector('.mh-edition') || doc.body
+    const fragment = contenu.innerHTML
+    cache.set(ref, fragment)
+    return fragment
+  }
+
+  async function ouvrirPourLien (lien) {
+    const href = lien.getAttribute('href') || ''
+    const m = /(?:^|\/)mh-pv\?refId=([^#]+)(?:#(.+))?$/.exec(href)
+    if (!m) return false
+    const [, refId, ancre] = m
+    const ui = creerPanneau()
+    const titreEl = ui.querySelector('.mh-apercu-titre')
+    const ouvrirEl = ui.querySelector('.mh-apercu-ouvrir')
+    const corpsEl = ui.querySelector('.mh-apercu-corps')
+
+    if (lienActif) lienActif.classList.remove('mh-index-lien--actif')
+    lienActif = lien
+    lienActif.classList.add('mh-index-lien--actif')
+
+    const affaire = lien.parentElement && lien.parentElement.querySelector('.mh-index-affaire')
+    titreEl.textContent = lien.textContent.trim() + (affaire ? ` — ${affaire.textContent.trim()}` : '')
+    ouvrirEl.setAttribute('href', href)
+    ui.hidden = false
+    document.documentElement.classList.add('mh-apercu-ouvert')
+
+    const courant = ++reqId
+    corpsEl.innerHTML = '<p class="mh-apercu-etat">Chargement de la séance…</p>'
+    try {
+      const html = await chargerSeance(refId)
+      if (courant !== reqId) return true
+      corpsEl.innerHTML = html
+      const cible = cibleDans(corpsEl, ancre)
+      if (cible) {
+        cible.classList.add('mh-apercu-cible')
+        requestAnimationFrame(() => cible.scrollIntoView({ block: 'center', behavior: 'smooth' }))
+      } else {
+        corpsEl.scrollTop = 0
+      }
+    } catch (err) {
+      if (courant !== reqId) return true
+      corpsEl.innerHTML = `<p class="mh-apercu-etat">Impossible de charger l’aperçu (${err.message}). <a href="${href}">Ouvrir la séance</a>.</p>`
+    }
+    return true
+  }
+
+  document.addEventListener('click', ev => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return
+    const lien = ev.target && ev.target.closest && ev.target.closest('.mh-edition .mh-index a.mh-index-lien[href*="mh-pv?refId="]')
+    if (!lien) return
+    ev.preventDefault()
+    ev.stopPropagation()
+    ouvrirPourLien(lien)
+  }, true)
+
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && panneau && !panneau.hidden) fermer()
+  })
+
+  // Ferme le panneau automatiquement quand on quitte la page d'index
+  new MutationObserver(() => {
+    if (panneau && !panneau.hidden && !document.querySelector('.mh-edition .mh-index')) fermer()
+  }).observe(document.documentElement, { childList: true, subtree: true })
+})()
+

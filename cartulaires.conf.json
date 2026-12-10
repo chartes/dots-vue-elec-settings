@@ -1,5 +1,6 @@
 {
   "collectionId": "cartulaires",
+  "facsimileCanvases": "text",
   "homePageSettings": {
     "appNavBar": {
       "collectionShortTitle": "Cartulaires"

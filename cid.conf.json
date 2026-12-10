@@ -154,16 +154,6 @@
         "article"
       ]
     },
-    "facets": [
-      {
-        "key": "resources",
-        "label": "Actes de colloque"
-      },
-      {
-        "key": "dublinCore.creator",
-        "label": "Auteur"
-      }
-    ],
     "countLabel": {
       "singular": "article",
       "plural": "articles"
@@ -178,6 +168,16 @@
         "key": "dublinCore.creator",
         "label": "Auteur",
         "width": "1fr"
+      }
+    ],
+    "facets": [
+      {
+        "key": "resources",
+        "label": "Actes de colloque"
+      },
+      {
+        "key": "dublinCore.creator",
+        "label": "Auteur"
       }
     ]
   }

@@ -1138,11 +1138,8 @@ span.note-inline {
 /* ==== fin corpus sigillorum ==== */
 
 /* ==== BLOC LIENS : liens en bleu, numéros de note en violet ; repères de page, appels de note, marque-pages
-   et noms liés à l'index gardent leur couleur. ==== */
+   et noms (rs) gardent leur couleur. ==== */
 .document-views #article:not(.bottom-toc) a:not(.pb):not(.noteref):not(.noteback):not(.notebottom):not(.apparatus span.note > a):not(.bookmark):not(.persName):not(.placeName):not(.rs) { color: #315ba7 !important; }
-.document-views #article a.rs.linkToIndex { color: inherit; text-decoration: underline dotted rgba(95, 0, 77, 0.55); text-underline-offset: 2px; }
-.document-views #article a.rs.linkToIndex:hover,
-.document-views #article a.rs.linkToIndex:focus-visible { color: #5f004d; background: rgba(95, 0, 77, 0.08); text-decoration-style: solid; border-radius: 2px; }
 .document-views #article .footnotes a.noteback { color: #5f004d !important; }
 /* Repères de page de l'imprimé (a.pb) : gris discret */
 .document-views #article a.pb { color: #8a8a8a !important; }

@@ -12,6 +12,7 @@
       ":root"
     ]
   },
+  "facsimileCanvases": "text",
   "facsimileAnnotations": true,
   "homePageSettings": {
     "appNavBar": {

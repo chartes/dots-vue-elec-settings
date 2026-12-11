@@ -1,19 +1,10 @@
-/* Actes royaux du Poitou — feuille en blocs (2026-10-14), reconstruite le 13/10/2026.
-   Le site historique était servi par Diple (thème neutre, diple_html.css, et thème ENC,
-   enc.css), dont hteiml descend : la CSS de hteiml que charge dots-vue en fait l'essentiel.
-   1. Couleurs du corpus
-   2. Historique ÉLEC : ce qui distinguait le thème du site d'origine (#main #article)
-   3. Blocs hteiml génériques : notes de bas de page (identiques d'un corpus à l'autre)
-   4. Propre au projet
-   5. Mécanismes communs dots-vue : cibles d'ancre, page de titre (sommaire de dots-vue tel quel : D11 retiré le
-      2026-11-02, D42 et volet Mirador le 2026-11-05) */
+/* Actes royaux du Poitou, feuille en blocs : 1. couleurs ; 2. historique ÉLEC (diple_html.css, enc.css) ;
+   3. blocs hteiml génériques (notes) ; 4. propre au projet ; 5. mécanismes communs dots-vue (cibles d'ancre, page de titre). */
 
-/*=============================================================
- 1. COULEURS DU CORPUS
- =============================================================*/
+/* ==== 1. COULEURS DU CORPUS ==== */
 
 /* Couleurs du corpus dans l'application (cartes, sommaire, accents). */
-/* 2026-11-02 : violet ÉLEC (comme la racine elec et Du Bourg) au lieu du brun #74472f / #f6f0eb. */
+/* Violet ÉLEC, comme la racine elec et Du Bourg. */
 :root {
   --fill-color:#5f004d;
 }
@@ -21,13 +12,9 @@
 #main #article {
   line-height: 28px;
 }
-/*=============================================================
- 2. HISTORIQUE ÉLEC (diple_html.css, enc.css)
- =============================================================*/
+/* ==== 2. HISTORIQUE ÉLEC (diple_html.css, enc.css) ==== */
 
-/* Design du cover
-   Page de titre de l'édition (.titlestmt) : titre, éditeurs, date. Contenu centré dans
-   une colonne de 42rem ; la taille du titre est fluide (clamp) entre 1.4rem et 2.1rem. */
+/* Page de titre (.titlestmt) : contenu centré dans une colonne de 42rem ; titre fluide (clamp) entre 1.4rem et 2.1rem. */
 
 /* Conteneur : colonne centrée */
 #main #article .titlestmt {
@@ -98,10 +85,8 @@ h1.head {
 }
 /* fin couleur titres */
 
-/* design front d'un édit
-   Cartouche de l'acte sur le modèle des cartulaires : cadre pointillé prune à angles droits ; n° de l'acte (h1.head)
-   gris foncé puis date centrés ; analyse sans retrait (hteiml : 100 px à gauche) ; témoins en plus petit, sigle droit
-   et gras ; même blanc (1,5 rem) entre les blocs. */
+/* Cartouche de l'acte sur le modèle des cartulaires : cadre pointillé prune ; n° et date centrés ; analyse sans retrait ;
+   témoins en plus petit, sigle droit et gras ; 1,5 rem entre les blocs. */
 #main #article .front {
   --acte-blanc: 1.5rem;
   position: relative;
@@ -155,9 +140,7 @@ h1.head {
 }
 
 /* ==== BLOC NOTES DE BAS DE PAGE (aside.note et div.note de hteiml) ====
-   Bloc générique, identique dans chaque corpus qui a des notes (modèle : chroniques
-   latines, 2026-10-14). Ne pas le modifier dans un corpus : régler l'écart dans le bloc
-   « propre au projet ». */
+   Bloc générique, identique dans chaque corpus : un écart se règle dans le bloc « propre au projet ». */
 /* hteiml ferme chaque section du corps par un filet plein et 3 em de blanc (.body > .div) : la
    dernière, juste avant les notes, n'en a pas besoin (le pied de page a déjà son filet court). */
 #main #article .body > .div:last-child { border-bottom: none; padding-bottom: 0; }
@@ -179,9 +162,7 @@ h1.head {
   color: var(--fill-color);
 }
 
-/* Trait vertical à la hauteur du texte : html.css met .5ex de retrait en haut et en bas
-   de chaque note, que le trait recouvre ; l'écart passe dans la marge. Texte des notes
-   aligné, avec ou sans signe de citation avant lui. */
+/* Trait vertical à la hauteur du texte (retrait de .5ex de html.css recouvert) ; texte des notes aligné. */
 .document-views #article .footnotes :is(aside, div).note {
   margin-bottom: .75rem;
   padding-top: 0;

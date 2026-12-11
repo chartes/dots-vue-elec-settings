@@ -459,7 +459,7 @@
     .tf-tiret { color: #77706a; }
   }
 
-  /* Écran étroit : le tableau défile de côté dans son cadre (l'en-tête ne colle plus). */
+  /* Écran étroit : le tableau défile de côté dans son cadre ; l'en-tête n'est pas collant. */
   @media (max-width: 760px) {
     .ts-tableau-cadre { overflow-x: auto; }
     table.ts-tableau { min-width: 40rem; }

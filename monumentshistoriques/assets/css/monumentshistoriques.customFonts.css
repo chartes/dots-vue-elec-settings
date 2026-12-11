@@ -1,7 +1,5 @@
-/* Feuille construite par Vite (collectionCustomFonts), contrairement à monumentshistoriques.customCss.css chargée brute :
-   ses url() relatives sont résolues et les fichiers embarqués dans le build. Sert aux images que le TEI (cartes de mh-cartes,
-   /images/monumentshistoriques/…) et la XSL (plans et vignettes de départements, /elec/images/monumentshistoriques/…)
-   appellent dans le public/ de dots-vue, absent du déploiement : chaque <img> est remplacée par sa copie dans les settings. */
+/* Feuille construite par Vite (url() résolues, fichiers embarqués) : chaque <img> vers /images/monumentshistoriques/
+   (cartes du TEI, plans et vignettes de la XSL) est remplacée par sa copie dans les settings. */
 img[src$="/images/monumentshistoriques/Ain.jpg"] { content: url("../images/Ain.jpg"); }
 img[src$="/images/monumentshistoriques/Aisne.jpg"] { content: url("../images/Aisne.jpg"); }
 img[src$="/images/monumentshistoriques/Allier.jpg"] { content: url("../images/Allier.jpg"); }

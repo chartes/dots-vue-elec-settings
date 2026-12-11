@@ -501,10 +501,8 @@ if (routeurSaintDenis) {
   if (entree) routeurSaintDenis.replace(entree)
 }
 
-// 5. Pictogramme d'un témoin (aside.pb-component dans li.witness ou span.witness : image de la page de la copie ou de
-//    l'édition) : au bout de la ligne du témoin, dans le flux, et non dans la marge où dots-vue range les sauts de page
-//    (deux témoins d'une même ligne s'y superposaient). La règle de la CSS de collection ne l'atteint pas : elle est
-//    confinée sous @scope … to (.dots-ui), et le pictogramme est un .dots-ui. Injecté une fois, sans @scope.
+/* 5. Pictogramme d'un témoin (aside.pb-component dans li.witness ou span.witness) : au bout de la ligne, dans le flux.
+   Règle injectée une fois, sans @scope : la CSS de collection, confinée hors de .dots-ui, ne l'atteint pas. */
 if (!document.getElementById('cartu-temoins-hors-scope')) {
   const t = '[collid="cartulaires"] #main #article :is(li, span).witness > aside.pb-component'
   const s = document.createElement('style')

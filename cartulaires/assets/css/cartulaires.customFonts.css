@@ -50,9 +50,8 @@ img.sd-graphic[src$="/LL1157_page475_extrait.jpg"] { content: url("../images/LL1
 img.sd-graphic[src$="/LL1157_page510_extrait.jpg"] { content: url("../images/LL1157_page510_extrait.jpg"); }
 img.sd-graphic[src$="/LL1157_pagedouze_extrait.jpg"] { content: url("../images/LL1157_pagedouze_extrait.jpg"); }
 
-/* Inventaire général : PageBreak.vue place normalement les vignettes dans la marge gauche.
-   Ces deux références sont des liens-image dans le texte : les remettre dans le flux, à droite du libellé.
-   Cette feuille reste hors de la portée CSS qui exclut volontairement les composants .dots-ui. */
+/* Inventaire général : ces deux liens-image restent dans le flux, à droite du libellé, et non dans la marge.
+   Feuille hors de la portée CSS qui exclut les composants .dots-ui. */
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > .sd-pb.sd-pb-iiif > aside.pb-component,
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-cb-reference-vignettes > aside.pb-component {
   position: static !important;

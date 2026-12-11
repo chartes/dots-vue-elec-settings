@@ -1285,9 +1285,8 @@ span.note-inline {
 /* Mots latins en gros caractères (.large) : en italique ; termes d'index (dfn.term) droits. */
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice .large { font-style: italic; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice dfn.term { font-style: normal; }
-/* En tête de notice, liens « Image de l'acte » et « Édition de l'acte » (p.isd-acte-liens), en haut à droite ;
-   masqués à l'impression. Note : .isd-notice reste en position: static afin que la vignette (.pb-component)
-   se cale sur la marge gauche de .text-view comme dans les autres documents. */
+/* Liens de tête de notice (p.isd-acte-liens), en haut à droite, masqués à l'impression ;
+   .isd-notice reste en position: static pour que la vignette (.pb-component) se cale sur la marge gauche. */
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens { float: right; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .3rem .8rem; text-indent: 0; }
 :is(#ISD-vol1, #ISD-vol2, #ISD-vol3)[collid] .document-area .isd-notice > p.isd-acte-liens a {
   padding: .1rem .5rem; font-size: .8rem; line-height: 1.4; color: #5f004d; background: #fff;

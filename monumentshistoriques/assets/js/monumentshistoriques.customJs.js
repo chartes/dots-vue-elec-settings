@@ -3,29 +3,16 @@
 import '../../../elec/assets/js/elec.customJs.js'
 import './carte-departements.js'
 
-// 2026-12-02 soir (Maxime : « je me suis un peu trop enflammé ») — VERSION SIMPLE.
-// Plus de panneau latéral, de comparateur de cartes ni de filtre des départements (la version modernisée est
-// gardée pour comparaison dans dubourg-propre/settings-mh-moderne, servie sur :5176). Les personnes sont des liens
-// vers l'Index des noms (posés par la XSL), les notes de l'éditeur sont en pied de page.
-// Reste un seul correctif d'affichage : une image remplacée par « content: url() » (feuille customFonts) est
-// dessinée à sa taille en pixels physiques ; sur un écran à 125 % la carte paraît plus petite que son cadre.
-// On lui donne pour src l'adresse réelle (lue dans la règle) : elle redevient une image ordinaire.
+/* Les personnes sont des liens vers l'Index des noms (posés par la XSL) ; les notes de l'éditeur sont en pied de page. */
 
-// 2026-12-07 (Maxime) : la page « departements » retrouve le fonctionnement de la version modernisée (:5176) :
-// frise des années, comparateur de cartes, filtre de la liste des départements.
-// 2026-12-02 (Maxime : cartes « passer d'une carte de la France à l'autre dans le temps ») — CARTES.
-//   - comparateur : la XSL pose sur la figure de chaque carte l'image de la carte précédente (data-mh-precedente) ;
-//     « Comparer avec 1860 » superpose les deux cartes (même cadrage, 542 × 514), une poignée fait glisser la limite ;
-//   - liste des départements : un champ filtre les lignes du tableau (sans accents ni casse).
-// Les images de /images/monumentshistoriques/ sont remplacées par la feuille customFonts (img[src$=…] { content }) :
-// la carte précédente créée ici reçoit donc la même règle.
+/* Page « departements » : frise des années ; « Comparer avec… » superpose la carte précédente (data-mh-precedente),
+   une poignée fait glisser la limite ; un champ filtre la liste des départements (sans accents ni casse). */
 ;(() => {
   if (window.mhCartes) return
   window.mhCartes = true
   const sansAccents = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  // Une image remplac\u00e9e par \u00ab content: url() \u00bb est dessin\u00e9e \u00e0 sa taille en pixels physiques : sur un \u00e9cran \u00e0 125 %,
-  // la carte para\u00eet plus petite que son cadre, cal\u00e9e en bas \u00e0 gauche. On lui donne donc pour src l'adresse r\u00e9elle
-  // (lue dans la r\u00e8gle) : elle redevient une image ordinaire, qui remplit son cadre.
+  /* Image remplacée par « content: url() » : dessinée en pixels physiques, plus petite que son cadre à 125 %.
+     On lui donne pour src l'adresse réelle (lue dans la règle) : elle redevient une image ordinaire. */
   const vraieSource = img => {
     const m = /^url\("?(.*?)"?\)$/.exec(getComputedStyle(img).content || '')
     if (m && m[1] && img.getAttribute('src') !== m[1]) img.setAttribute('src', m[1])
@@ -121,10 +108,8 @@ import './carte-departements.js'
   new MutationObserver(passe).observe(document.documentElement, { childList: true, subtree: true })
 })()
 
-// 2026-12-10 — PANNEAU D'APERÇU LATÉRAL DANS LES INDEX (successeur moderne du #prev historique).
-// Un clic sur un renvoi de séance (a.mh-index-lien vers mh-pv?refId=...) ouvre la séance dans un panneau
-// latéral à droite sans quitter l'index, défile jusqu'à l'affaire citée et la surligne. Un bouton permet
-// d'ouvrir la séance en pleine page ; Ctrl/Cmd/clic milieu conservent la navigation native.
+/* Index : un clic sur un renvoi de séance (a.mh-index-lien) l'ouvre dans un panneau latéral, sur l'affaire citée surlignée ;
+   un bouton ouvre la séance en pleine page ; Ctrl/Cmd/clic milieu gardent la navigation native. */
 ;(() => {
   if (window.mhApercuSeance) return
   window.mhApercuSeance = true

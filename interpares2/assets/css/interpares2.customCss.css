@@ -246,7 +246,7 @@
 }
 #main #article .ip-tableau .ip-vide { color: #c4bdb6; }
 
-/* Écran étroit : le tableau défile de côté dans son cadre (l'en-tête ne colle plus). */
+/* Écran étroit : le tableau défile de côté dans son cadre ; l'en-tête n'est pas collant. */
 @media (max-width: 760px) {
   #main #article .ip-tableau-cadre { overflow-x: auto; }
   #main #article table.ip-tableau { min-width: 48rem; }

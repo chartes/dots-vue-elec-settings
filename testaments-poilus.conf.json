@@ -19,7 +19,7 @@
     "listSection": {
       "displayMode": "toc",
       "browseButtonText": "Consulter les testaments",
-      "singleResourceButtonText": "Ouvrir le document",
+      "singleResourceButtonText": "Accéder au document",
       "openState": true
     }
   },

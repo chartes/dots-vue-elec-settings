@@ -42,10 +42,13 @@
     },
     "descriptionSection": {
       "collectionDescription": "",
-      "customCollectionDescription": ""
+      "customCollectionDescription": {
+        "compName": "HomePageContent"
+      }
     },
     "listSection": {
-      "displayMode": "toc",
+      "displayMode": "search",
+      "searchTitleText": "Commencez la recherche",
       "cardCollectionPerPage": 30,
       "logo": "C._du_Cange.jpg",
       "browseButtonText": "Parcourir le glossaire",
@@ -142,21 +145,34 @@
     "target": "fragment",
     "defaultSort": "corpus_order",
     "displayResultsByDefault": false,
-    "include": { "citeTypes": ["vedette", "sous-vedette"] },
-    "searchType": {
-      "default": "notice",
-      "options": {
-        "notice": { "labels": { "long": "articles", "short": "articles" }, "prefix": true, "minTermLength": 1, "autocomplete": { "minTermLength": 3, "size": 10, "children": true } },
-        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
-      }
-    },
-    "facets": [
-      { "key": "citeType", "enabled": false }
-    ],
+    "include": { "citeTypes": ["vedette", "sous-vedette", "entry"] },
     "countLabel": { "singular": "entrée", "plural": "entrées" },
     "childrenCountLabel": { "singular": "sous-vedette", "plural": "sous-vedettes" },
     "columns": [
       { "key": "dublinCore.title", "label": "Entrée", "sortKey": "corpus_order" }
-    ]
+    ],
+    "searchType": {
+      "default": "notice",
+      "options": {
+        "notice": {
+          "labels": { "long": "articles", "short": "articles" },
+          "prefix": true,
+          "minTermLength": 1,
+          "autocomplete": { "minTermLength": 3, "size": 10, "children": true }
+        },
+        "fulltext": { "labels": { "long": "plein texte", "short": "texte" }, "prefix": false, "minTermLength": 3 }
+      }
+    },
+    "facets": [
+      { "key": "citeType", "enabled": false },
+      { "key": "resources", "enabled": false }
+    ],
+    "facetToggle": {
+      "key": "resources",
+      "values": [
+        { "id": "ducange", "label": "Glossaire latin", "placeholder": "Rechercher dans le glossaire latin" },
+        { "id": "ducange_gloss_fr", "label": "Glossaire français", "placeholder": "Rechercher dans le glossaire français" }
+      ]
+    }
   }
 }

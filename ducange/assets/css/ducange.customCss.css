@@ -93,7 +93,7 @@ a.next {
 }
 /* référence de l'article (« pour citer »), en tête : un encart discret */
 .entry_bibl {
-	margin:0 0 2em;
+	margin: 0px 0px 2em;
 	padding:0.9em 1.1em;
 	border-left:3px solid var(--fill-color);
 	border-radius:0 6px 6px 0;
@@ -156,8 +156,8 @@ div.dictScrap_bibl {
 	margin:0;
 	line-height:100%;
 	text-align:right;
-
 }
+
 div.dictScrap_bibl span {
 	background:#e2ded0;
 	color:#5B5B5B;

@@ -18,6 +18,7 @@
     },
     "listSection": {
       "displayMode": "toc",
+      "logo": "latin-5925-f34v.jpg",
       "browseButtonText": "Lire les chroniques",
       "singleResourceButtonText": "Accéder au document",
       "openState": true
@@ -70,7 +71,7 @@
     "schema:isBasedOn": "Source",
     "dct:language": "Langue",
     "schema:publisher": "Éditeur",
-    "dct:issued": "Date de publication",
+    "dct:issued": "Première édition électronique",
     "dct:bibliographicCitation": "Citer",
     "dct:license": "Licence",
     "dct:rights": "Mentions de droits",

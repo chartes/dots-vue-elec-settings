@@ -16,7 +16,7 @@
   "facsimileAnnotations": true,
   "homePageSettings": {
     "appNavBar": {
-      "collectionShortTitle": "Bellelay"
+      "collectionShortTitle": "Le Graduel de Bellelay"
     },
     "pageHeader": {
       "collectionBannerImg": "banner_bellelay.jpg",
@@ -88,7 +88,7 @@
   "collectionCustomJs": "bellelay",
   "metadataDisplayOrder": [
     "dct:title",
-    "schema:author",
+    "schema:editor",
     "dct:created",
     "schema:exampleOfWork",
     "dct:language",
@@ -112,7 +112,6 @@
   ],
   "metadataRename": {
     "dct:title": "Titre",
-    "schema:author": "Auteur",
     "dct:created": "Date du document",
     "schema:exampleOfWork": "Notice",
     "dct:language": "Langue",

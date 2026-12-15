@@ -7,6 +7,15 @@
 }
 
 /* PART 2 — CSS of specific HTML elements of the collection elec and its children */
+/* Latin 5925, f. 34v : laisser la lettrine entière dans la carte. */
+.card-mode .card-image:has(img[src*="latin-5925-f34v"]) {
+  overflow: hidden;
+}
+.card-mode .card-image img[src*="latin-5925-f34v"] {
+  transform-origin: 50% 50%;
+  transform: translate(-33%, 48%) scale(2.15);
+}
+
 .about > h1 {
   font-style: italic !important;
 }

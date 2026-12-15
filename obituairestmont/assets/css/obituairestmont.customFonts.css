@@ -1,0 +1,5 @@
+/* Illustrations de l'introduction (figure/@rend) : fichiers des réglages, adresses résolues par Vite. */
+img[src$="/images/obituairestmont/salisadetail.jpg"] { content: url("../images/salisadetail.jpg"); }
+img[src$="/images/obituairestmont/salisbdetail.jpg"] { content: url("../images/salisbdetail.jpg"); }
+img[src$="/images/obituairestmont/plan.jpg"] { content: url("../images/plan.jpg"); }
+img[src$="/images/obituairestmont/chapelle.jpg"] { content: url("../images/chapelle.jpg"); }

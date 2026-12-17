@@ -50,6 +50,7 @@
     ]
   },
   "collectionCustomCss": "chroniqueslatines",
+  "collectionCustomFonts": "chroniqueslatines",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

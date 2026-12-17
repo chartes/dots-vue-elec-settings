@@ -1,0 +1,3 @@
+/* Image de la carte (listSection.logo) : pas répétée sur la bannière de la collection. */
+.collection-list .page-header .collection-image > .collection-image-wrapper { display: none; }
+.collection-list.has-image .page-header .collection-image.collection-image { background: none; }

@@ -179,6 +179,35 @@ header {
   border-radius: 1ex; /* sans effet visible sans bordure ni fond */
 }
 
+/* ==== ALINÉAS ET ÉDITIONS D'ACTES ====
+   hteiml retire l'alinéa du premier paragraphe d'une série (après un titre, une figure) : rétabli. */
+#main #article section.div:not(.argument, .tradition) > p.noindent {
+  text-indent: var(--indent);
+}
+/* Actes édités en fin d'article : numéro centré au-dessus de la date, comme dans les Cartulaires. */
+#main #article section.div.act > section.div.front {
+  display: flex;
+  flex-direction: column;
+}
+#main #article section.div.act > section.div.front > .head {
+  order: -1;
+  align-self: center;
+  margin: 0 0 .5ex;
+  text-indent: 0;
+}
+#main #article section.div.act > section.div.front > .docDate {
+  text-align: center;
+}
+/* Tableaux : centrés, ligne d'en-tête (row/@role='label' -> th) soulignée. */
+#main #article table.table {
+  margin: 1.5em auto;
+}
+#main #article table.table th {
+  font-weight: bold;
+  border-bottom: 1px solid #6f6a65;
+}
+/* ==== fin alinéas et éditions ==== */
+
 #main #article p.metamark-separateur {
   text-align: center;
   text-indent: 0;

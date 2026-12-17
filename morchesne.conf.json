@@ -46,6 +46,7 @@
     "displayLeftToc": true
   },
   "collectionCustomCss": "morchesne",
+  "collectionCustomFonts": "morchesne",
   "metadataDisplayOrder": [
     "dct:title",
     "schema:editor",

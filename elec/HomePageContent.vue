@@ -2,7 +2,7 @@
   <article class="home">
     <div class="home-content app-width-padding">
       <p>
-        ELEC est la plateforme d’édition scientifique ouverte de l’École nationale
+        Élec est la plateforme d’édition scientifique ouverte de l’École nationale
         des chartes – PSL. Elle rassemble des corpus documentaires et textuels
         publiés selon les principes FAIR et accessibles pour les usages de la
         recherche via l’<a

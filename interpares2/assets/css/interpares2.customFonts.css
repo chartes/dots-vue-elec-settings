@@ -1,4 +1,0 @@
-/* Figures de l'introduction (InterPARES 2) : copies locales dans assets/images. */
-img[src$="/images/interpares2/img/figure1.png"] { content: url("../images/figure1.png"); }
-img[src$="/images/interpares2/img/figure2.png"] { content: url("../images/figure2.png"); }
-img[src$="/images/interpares2/img/figure3.png"] { content: url("../images/figure3.png"); }

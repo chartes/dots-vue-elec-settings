@@ -362,3 +362,34 @@ function poserCollid () {
 }
 poserCollid()
 new MutationObserver(poserCollid).observe(document.head, { childList: true, subtree: true, characterData: true })
+
+// Images de texte rangées dans <corpus>/assets/images/ : Vite construit leur adresse avec la base de l'application.
+// Un src « …/images/<chemin> » prend celle du fichier de même chemin, sinon du seul fichier de même nom.
+const IMAGES = import.meta.glob('../../../*/assets/images/**/*.{png,jpg,jpeg,gif,svg,webp}', { query: '?url', import: 'default', eager: true })
+
+if (!window.elecImages) {
+  window.elecImages = true
+  const parChemin = Object.create(null)
+  const parNom = Object.create(null)
+  for (const [f, url] of Object.entries(IMAGES)) {
+    const m = /([^/]+)\/assets\/images\/(.+)$/.exec(f)
+    if (!m) continue
+    parChemin[m[2]] = parChemin[m[1] + '/' + m[2]] = url
+    const nom = m[2].split('/').pop()
+    parNom[nom] = nom in parNom ? null : url
+  }
+  const servies = new Set(Object.values(IMAGES).map(u => new URL(u, location.href).pathname))
+  const adresse = src => {
+    let u
+    try { u = new URL(src, location.href) } catch (e) { return null }
+    if (u.origin !== location.origin || servies.has(u.pathname)) return null
+    const p = decodeURIComponent(u.pathname)
+    const i = p.indexOf('/images/')
+    const rel = i === -1 ? '' : p.slice(i + 8).replace(/^\/+/, '')
+    return parChemin[rel] || parNom[p.split('/').pop()] || null
+  }
+  aLAffichage('img[src]', img => {
+    const url = adresse(img.getAttribute('src'))
+    if (url) img.setAttribute('src', url)
+  })
+}

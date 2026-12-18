@@ -1,5 +1,4 @@
-/* Feuille construite par Vite (collectionCustomFonts) : url() relatives résolues et fichiers embarqués.
-   Chaque <img> des TEI pointant vers le public/ de dots-vue est remplacée par sa copie (content: url()). */
+/* Feuille construite par Vite (collectionCustomFonts) : ses url() relatives sont résolues et leurs fichiers embarqués. */
 
 /* Cartes de situation des notices (figure de cartulaires.xsl, légende = source) : sans le cadre centré
    de html.css ; image fluide, jamais plus large que la colonne ni que sa taille réelle. */
@@ -7,48 +6,8 @@ figure.cartu-carte { margin: 1em 0; padding: 0; border: 0; background: none; tex
 .document-views figure.cartu-carte img { display: block; width: auto; max-width: 100%; height: auto; padding: 0; }   /* contre .document-views figure img { width: 100% } de dots-vue, qui agrandirait les Cassini (640 px) */
 figure.cartu-carte figcaption { margin-top: .3em; padding: 0; text-align: left; }
 
-/* Plans de situation des notices (Paris) */
-img[src$="/images/cartulaires/Montmartre.png"] { content: url("../images/Montmartre.png"); }
-img[src$="/images/cartulaires/Paris-S-Martin-des-Champs.png"] { content: url("../images/Paris-S-Martin-des-Champs.png"); }
-img[src$="/images/cartulaires/Paris-S-Merri.png"] { content: url("../images/Paris-S-Merri.png"); }
-
-/* Cartes de Cassini des notices */
-img[src$="/images/cartulaires/cartulaire-blanc-cassini.png"] { content: url("../images/cartulaire-blanc-cassini.png"); }
-img[src$="/images/cartulaires/HDPAR-HD-cassini.png"] { content: url("../images/HDPAR-HD-cassini.png"); }
-img[src$="/images/cartulaires/HDPO-HD-cassini.png"] { content: url("../images/HDPO-HD-cassini.png"); }
-img[src$="/images/cartulaires/MAUB-AB-cassini.png"] { content: url("../images/MAUB-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDCH-EG-cassini.png"] { content: url("../images/NDCH-EG-cassini.png"); }
-img[src$="/images/cartulaires/NDMA-AB-cassini.png"] { content: url("../images/NDMA-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDMT-AB-cassini.png"] { content: url("../images/NDMT-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDMV-AB-cassini.png"] { content: url("../images/NDMV-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDPA-EG-cassini.png"] { content: url("../images/NDPA-EG-cassini.png"); }
-img[src$="/images/cartulaires/NDPR-AB-cassini.png"] { content: url("../images/NDPR-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDRC-AB-cassini.png"] { content: url("../images/NDRC-AB-cassini.png"); }
-img[src$="/images/cartulaires/NDVC-AB-cassini.png"] { content: url("../images/NDVC-AB-cassini.png"); }
-img[src$="/images/cartulaires/SAPC-AB-cassini.png"] { content: url("../images/SAPC-AB-cassini.png"); }
-img[src$="/images/cartulaires/SCCO-AB-cassini.png"] { content: url("../images/SCCO-AB-cassini.png"); }
-img[src$="/images/cartulaires/SCHA-PR-cassini.png"] { content: url("../images/SCHA-PR-cassini.png"); }
-img[src$="/images/cartulaires/SCOR-EG-cassini.png"] { content: url("../images/SCOR-EG-cassini.png"); }
-img[src$="/images/cartulaires/SGDP-AB-cassini.png"] { content: url("../images/SGDP-AB-cassini.png"); }
-img[src$="/images/cartulaires/SGGO-PR-cassini.png"] { content: url("../images/SGGO-PR-cassini.png"); }
-img[src$="/images/cartulaires/SGLY-PR-cassini.png"] { content: url("../images/SGLY-PR-cassini.png"); }
-img[src$="/images/cartulaires/SGPA-AB-cassini.png"] { content: url("../images/SGPA-AB-cassini.png"); }
-img[src$="/images/cartulaires/SLES-PR-cassini.png"] { content: url("../images/SLES-PR-cassini.png"); }
-img[src$="/images/cartulaires/SMCP-PR-cassini.png"] { content: url("../images/SMCP-PR-cassini.png"); }
-img[src$="/images/cartulaires/SMMI-AB-cassini.png"] { content: url("../images/SMMI-AB-cassini.png"); }
-img[src$="/images/cartulaires/SMPA-AB-cassini.png"] { content: url("../images/SMPA-AB-cassini.png"); }
-img[src$="/images/cartulaires/SMPA-EG-cassini.png"] { content: url("../images/SMPA-EG-cassini.png"); }
-img[src$="/images/cartulaires/SMPO-AB-cassini.png"] { content: url("../images/SMPO-AB-cassini.png"); }
-img[src$="/images/cartulaires/SSCO-AB-cassini.png"] { content: url("../images/SSCO-AB-cassini.png"); }
-img[src$="/images/cartulaires/STEP-AB-cassini.png"] { content: url("../images/STEP-AB-cassini.png"); }
-img[src$="/images/cartulaires/VNDP-AB-cassini.png"] { content: url("../images/VNDP-AB-cassini.png"); }
-
 /* Extraits du Cartulaire blanc dans son introduction (Saint-Denis) */
 img.sd-graphic { max-width: 100%; height: auto; }   /* comme saint-denis.customCss.css : l'extrait p. 510 fait 1 300 px */
-img.sd-graphic[src$="/LL1157_page473_extrait.jpg"] { content: url("../images/LL1157_page473_extrait.jpg"); }
-img.sd-graphic[src$="/LL1157_page475_extrait.jpg"] { content: url("../images/LL1157_page475_extrait.jpg"); }
-img.sd-graphic[src$="/LL1157_page510_extrait.jpg"] { content: url("../images/LL1157_page510_extrait.jpg"); }
-img.sd-graphic[src$="/LL1157_pagedouze_extrait.jpg"] { content: url("../images/LL1157_pagedouze_extrait.jpg"); }
 
 /* Inventaire général : ces deux liens-image restent dans le flux, à droite du libellé, et non dans la marge.
    Feuille hors de la portée CSS qui exclut les composants .dots-ui. */
@@ -67,33 +26,3 @@ img.sd-graphic[src$="/LL1157_pagedouze_extrait.jpg"] { content: url("../images/L
 #article a.cartu-biblissima { display: inline-block; width: .55em; height: 1.1em; margin-left: .4em; vertical-align: -.15em;
   background: url("../images/biblissima-temoin.png") center / contain no-repeat; text-decoration: none; border: 0; }
 #article a.cartu-biblissima:hover, #article a.cartu-biblissima:focus { opacity: .7; }
-
-/* Images Saint-Denis (illustrations et inventaire) : copies locales dans assets/images. */
-img[src$="/images/saint-denis/illustrations/beaurain/beaurain_e0000262.jpg"] { content: url("../images/beaurain_e0000262.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000392.jpg"] { content: url("../images/dugny_e0000392.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000394.jpg"] { content: url("../images/dugny_e0000394.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000388.jpg"] { content: url("../images/dugny_e0000388.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000390.jpg"] { content: url("../images/dugny_e0000390.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000384.jpg"] { content: url("../images/dugny_e0000384.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000386.jpg"] { content: url("../images/dugny_e0000386.jpg"); }
-img[src$="/images/saint-denis/illustrations/dugny/dugny_e0000382.jpg"] { content: url("../images/dugny_e0000382.jpg"); }
-img[src$="/images/saint-denis/assets/le-projet/aspects-informatiques/inventaire/tome1_image0477_notice408.jpg"] { content: url("../images/le-projet-tome1_image0477_notice408.jpg"); }
-img[src$="/images/saint-denis/assets/le-projet/aspects-informatiques/inventaire/tome1_image059_regeste4_extrait_physdesc.jpg"] { content: url("../images/tome1_image059_regeste4_extrait_physdesc.jpg"); }
-img[src$="/images/saint-denis/assets/les-textes/inventaire/presentation/tome1_image0477_notice408.jpg"] { content: url("../images/inventaire-textes-tome1_image0477_notice408.jpg"); }
-img[src$="/images/saint-denis/illustrations/rueil/rueil_e0000486.jpg"] { content: url("../images/rueil_e0000486.jpg"); }
-img[src$="/images/saint-denis/illustrations/rueil/rueil_e0000488.jpg"] { content: url("../images/rueil_e0000488.jpg"); }
-img[src$="/images/saint-denis/illustrations/rueil/rueil_e0000490.jpg"] { content: url("../images/rueil_e0000490.jpg"); }
-img[src$="/images/saint-denis/illustrations/rueil/rueil_e0000492.jpg"] { content: url("../images/rueil_e0000492.jpg"); }
-img[src$="/images/saint-denis/illustrations/rueil/rueil_e0000496.jpg"] { content: url("../images/rueil_e0000496.jpg"); }
-img[src$="/images/saint-denis/illustrations/saint-martin/saint-martin_e0000238.jpg"] { content: url("../images/saint-martin_e0000238.jpg"); }
-img[src$="/images/saint-denis/illustrations/saint-martin/saint-martin_e0000240.jpg"] { content: url("../images/saint-martin_e0000240.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000328.jpg"] { content: url("../images/tremblay_e0000328.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000330.jpg"] { content: url("../images/tremblay_e0000330.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000346.jpg"] { content: url("../images/tremblay_e0000346.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000332.jpg"] { content: url("../images/tremblay_e0000332.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000334.jpg"] { content: url("../images/tremblay_e0000334.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000336.jpg"] { content: url("../images/tremblay_e0000336.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000339.jpg"] { content: url("../images/tremblay_e0000339.jpg"); }
-img[src$="/images/saint-denis/illustrations/tremblay/tremblay_e0000342.jpg"] { content: url("../images/tremblay_e0000342.jpg"); }
-img[src$="/images/saint-denis/illustrations/ully/ully_e0000529.jpg"] { content: url("../images/ully_e0000529.jpg"); }
-img[src$="/images/saint-denis/illustrations/ully/ully_e0000531.jpg"] { content: url("../images/ully_e0000531.jpg"); }

@@ -52,7 +52,6 @@
     ]
   },
   "collectionCustomCss": "cjc",
-  "collectionCustomFonts": "cjc",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",

@@ -1,3 +1,0 @@
-/* Stemmas des notices (CJC) : copies locales dans assets/images. */
-img[src$="/images/cjc/justinien_authenticum_notice_stemma.png"] { content: url("../images/justinien_authenticum_notice_stemma.png"); }
-img[src$="/images/cjc/justinien_codex_notice_stemma.png"] { content: url("../images/justinien_codex_notice_stemma.png"); }

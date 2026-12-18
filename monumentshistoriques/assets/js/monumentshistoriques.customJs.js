@@ -11,13 +11,6 @@ import './carte-departements.js'
   if (window.mhCartes) return
   window.mhCartes = true
   const sansAccents = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  /* Image remplacée par « content: url() » : dessinée en pixels physiques, plus petite que son cadre à 125 %.
-     On lui donne pour src l'adresse réelle (lue dans la règle) : elle redevient une image ordinaire. */
-  const vraieSource = img => {
-    const m = /^url\("?(.*?)"?\)$/.exec(getComputedStyle(img).content || '')
-    if (m && m[1] && img.getAttribute('src') !== m[1]) img.setAttribute('src', m[1])
-  }
-
   function comparateur (fig) {
     if (fig.dataset.mhPret) return
     fig.dataset.mhPret = '1'
@@ -57,7 +50,6 @@ import './carte-departements.js'
         cadre.append(base, prec, trait, e1, e2)
         img.hidden = true
         img.after(cadre)
-        vraieSource(prec)
         placer(curseur.value)
         // glisser sur la carte ; le clic ne doit pas ouvrir la loupe de dots-vue pendant la comparaison
         const suivre = ev => { const r = cadre.getBoundingClientRect(); curseur.value = String(Math.round((ev.clientX - r.left) / r.width * 100)); placer(curseur.value) }
@@ -100,7 +92,6 @@ import './carte-departements.js'
 
   const passe = () => {
     if (!document.querySelector('.mh-edition')) return
-    document.querySelectorAll('.mh-edition .mh-carte-notice img:not(.mh-compare img)').forEach(vraieSource)
     document.querySelectorAll('.mh-edition figure.mh-carte-figure[data-mh-precedente]:not([data-mh-pret])').forEach(comparateur)
     document.querySelectorAll('.mh-edition section.mh-carte-index:not([data-mh-pret])').forEach(filtreDepartements)
   }

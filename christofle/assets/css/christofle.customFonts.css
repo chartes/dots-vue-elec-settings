@@ -1,8 +1,0 @@
-/* Images de l'introduction appelées par la XSL en ../../images/christofle/image-N.jpg : chacune est remplacée
-   par sa copie dans assets/images (feuille importée en ?url, Vite construit ses url()). */
-img[src$="/images/christofle/image-1.jpg"] { content: url("../images/image-1.jpg"); }
-img[src$="/images/christofle/image-2.jpg"] { content: url("../images/image-2.jpg"); }
-img[src$="/images/christofle/image-3.jpg"] { content: url("../images/image-3.jpg"); }
-img[src$="/images/christofle/image-4.jpg"] { content: url("../images/image-4.jpg"); }
-img[src$="/images/christofle/image-5.jpg"] { content: url("../images/image-5.jpg"); }
-img[src$="/images/christofle/image-6.jpg"] { content: url("../images/image-6.jpg"); }

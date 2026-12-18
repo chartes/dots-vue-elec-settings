@@ -42,7 +42,6 @@
     "displayLeftToc": true
   },
   "collectionCustomCss": "interpares2",
-  "collectionCustomFonts": "interpares2",
   "collectionCustomJs": "elec",
   "metadataDisplayOrder": [
     "dct:title",
